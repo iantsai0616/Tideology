@@ -31,8 +31,9 @@
 \contentsline {section}{\texttt {Lichao.h}\hspace {0.2em}}{3}{lstnumber.3.4.30}%
 \contentsline {section}{\texttt {Treap.h}\hspace {0.2em}}{3}{lstnumber.3.5.42}%
 \contentsline {section}{\texttt {pre-seg.h}\hspace {0.2em}}{3}{lstnumber.3.6.53}%
-\contentsline {section}{\texttt {MoQueries.h}\hspace {0.2em}}{3}{lstnumber.3.7.27}%
-\contentsline {section}{\texttt {SqrtSum.h}\hspace {0.2em}}{4}{lstnumber.3.8.54}%
+\contentsline {section}{\texttt {FenwickSearch.h}\hspace {0.2em}}{3}{lstnumber.3.7.27}%
+\contentsline {section}{\texttt {MoQueries.h}\hspace {0.2em}}{4}{lstnumber.3.8.12}%
+\contentsline {section}{\texttt {SqrtSum.h}\hspace {0.2em}}{4}{lstnumber.3.9.54}%
 \contentsline {chapter}{\numberline {4}Numerical}{4}{chapter.4}%
 \ttl@stoptoc {chapters@3}
 \ttl@starttoc {chapters@4}
@@ -41,9 +42,9 @@
 \contentsline {subsection}{\texttt {PolyRoots.h}\hspace {0.2em}}{4}{lstnumber.4.1.17}%
 \contentsline {subsection}{\texttt {PolyInterpolate.h}\hspace {0.2em}}{4}{lstnumber.4.2.28}%
 \contentsline {subsection}{\texttt {BerlekampMassey.h}\hspace {0.2em}}{4}{lstnumber.4.3.13}%
-\contentsline {subsection}{\texttt {LinearRecurrence.h}\hspace {0.2em}}{4}{lstnumber.4.4.20}%
+\contentsline {subsection}{\texttt {LinearRecurrence.h}\hspace {0.2em}}{5}{lstnumber.4.4.20}%
 \contentsline {subsection}{\texttt {Operation.h}\hspace {0.2em}}{5}{lstnumber.4.5.26}%
-\contentsline {section}{\numberline {4.2}Optimization}{5}{section.4.2}%
+\contentsline {section}{\numberline {4.2}Optimization}{6}{section.4.2}%
 \contentsline {subsection}{\texttt {GoldenSectionSearch.h}\hspace {0.2em}}{6}{section.4.2}%
 \contentsline {subsection}{\texttt {HillClimbing.h}\hspace {0.2em}}{6}{lstnumber.4.7.14}%
 \contentsline {subsection}{\texttt {Simplex.h}\hspace {0.2em}}{6}{lstnumber.4.8.14}%
@@ -56,7 +57,7 @@
 \contentsline {section}{\numberline {4.4}Fourier transforms}{7}{section.4.4}%
 \contentsline {subsection}{\texttt {FastFourierTransform.h}\hspace {0.2em}}{7}{section.4.4}%
 \contentsline {subsection}{\texttt {FastFourierTransformMod.h}\hspace {0.2em}}{7}{lstnumber.4.15.35}%
-\contentsline {subsection}{\texttt {NumberTheoreticTransform.h}\hspace {0.2em}}{7}{lstnumber.4.16.60}%
+\contentsline {subsection}{\texttt {NumberTheoreticTransform.h}\hspace {0.2em}}{8}{lstnumber.4.16.60}%
 \contentsline {subsection}{\texttt {FastSubsetTransform.h}\hspace {0.2em}}{8}{lstnumber.4.17.39}%
 \contentsline {chapter}{\numberline {5}Number theory}{8}{chapter.5}%
 \ttl@stoptoc {chapters@4}
@@ -102,8 +103,8 @@
 \contentsline {subsection}{\numberline {6.2.2}Lucas' Theorem}{10}{subsection.6.2.2}%
 \contentsline {subsection}{\numberline {6.2.3}Binomials}{10}{subsection.6.2.3}%
 \contentsline {subsection}{\texttt {multinomial.h}\hspace {0.2em}}{10}{subsection.6.2.3}%
-\contentsline {section}{\numberline {6.3}General purpose numbers}{10}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Bernoulli numbers}{10}{subsection.6.3.1}%
+\contentsline {section}{\numberline {6.3}General purpose numbers}{11}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Bernoulli numbers}{11}{subsection.6.3.1}%
 \contentsline {subsection}{\numberline {6.3.2}Stirling numbers of the first kind}{11}{subsection.6.3.2}%
 \contentsline {subsection}{\numberline {6.3.3}Eulerian numbers}{11}{subsection.6.3.3}%
 \contentsline {subsection}{\numberline {6.3.4}Stirling numbers of the second kind}{11}{subsection.6.3.4}%
@@ -116,37 +117,38 @@
 \contentsline {section}{\numberline {7.1}Fundamentals}{11}{section.7.1}%
 \contentsline {subsection}{\texttt {BellmanFord.h}\hspace {0.2em}}{11}{section.7.1}%
 \contentsline {subsection}{\texttt {FloydWarshall.h}\hspace {0.2em}}{11}{lstnumber.7.1.28}%
-\contentsline {section}{\numberline {7.2}Network flow}{11}{section.7.2}%
-\contentsline {subsection}{\texttt {PushRelabel.h}\hspace {0.2em}}{11}{section.7.2}%
-\contentsline {subsection}{\texttt {MinCostMaxFlow.h}\hspace {0.2em}}{11}{lstnumber.7.3.48}%
-\contentsline {subsection}{\texttt {MinCostMaxFlowCostScaling.h}\hspace {0.2em}}{12}{lstnumber.7.4.94}%
-\contentsline {subsection}{\texttt {Dinic.h}\hspace {0.2em}}{13}{lstnumber.7.5.147}%
-\contentsline {subsection}{\texttt {MinCut.h}\hspace {0.2em}}{13}{lstnumber.7.6.42}%
-\contentsline {subsection}{\texttt {GlobalMinCut.h}\hspace {0.2em}}{13}{lstnumber.7.7.1}%
-\contentsline {subsection}{\texttt {GomoryHu.h}\hspace {0.2em}}{13}{lstnumber.7.8.21}%
-\contentsline {section}{\numberline {7.3}Matching}{13}{section.7.3}%
-\contentsline {subsection}{\texttt {hopcroftKarp.h}\hspace {0.2em}}{13}{section.7.3}%
-\contentsline {subsection}{\texttt {DFSMatching.h}\hspace {0.2em}}{14}{lstnumber.7.10.40}%
-\contentsline {subsection}{\texttt {MinimumVertexCover.h}\hspace {0.2em}}{14}{lstnumber.7.11.29}%
-\contentsline {subsection}{\texttt {WeightedMatching.h}\hspace {0.2em}}{14}{lstnumber.7.12.23}%
-\contentsline {subsection}{\texttt {GeneralMatching.h}\hspace {0.2em}}{14}{lstnumber.7.13.21}%
-\contentsline {section}{\numberline {7.4}DFS algorithms}{14}{section.7.4}%
-\contentsline {subsection}{\texttt {SCC.h}\hspace {0.2em}}{14}{section.7.4}%
-\contentsline {subsection}{\texttt {EBCC.h}\hspace {0.2em}}{15}{lstnumber.7.15.44}%
-\contentsline {subsection}{\texttt {Dominatortree.h}\hspace {0.2em}}{15}{lstnumber.7.16.45}%
-\contentsline {subsection}{\texttt {BiconnectedComponents.h}\hspace {0.2em}}{15}{lstnumber.7.17.52}%
-\contentsline {subsection}{\texttt {2sat.h}\hspace {0.2em}}{16}{lstnumber.7.18.56}%
+\contentsline {subsection}{\texttt {KShortestWalk.h}\hspace {0.2em}}{11}{lstnumber.7.2.14}%
+\contentsline {section}{\numberline {7.2}Network flow}{12}{section.7.2}%
+\contentsline {subsection}{\texttt {PushRelabel.h}\hspace {0.2em}}{12}{section.7.2}%
+\contentsline {subsection}{\texttt {MinCostMaxFlow.h}\hspace {0.2em}}{12}{lstnumber.7.4.48}%
+\contentsline {subsection}{\texttt {MinCostMaxFlowCostScaling.h}\hspace {0.2em}}{12}{lstnumber.7.5.94}%
+\contentsline {subsection}{\texttt {Dinic.h}\hspace {0.2em}}{13}{lstnumber.7.6.147}%
+\contentsline {subsection}{\texttt {MinCut.h}\hspace {0.2em}}{13}{lstnumber.7.7.42}%
+\contentsline {subsection}{\texttt {GlobalMinCut.h}\hspace {0.2em}}{13}{lstnumber.7.8.1}%
+\contentsline {subsection}{\texttt {GomoryHu.h}\hspace {0.2em}}{14}{lstnumber.7.9.21}%
+\contentsline {section}{\numberline {7.3}Matching}{14}{section.7.3}%
+\contentsline {subsection}{\texttt {hopcroftKarp.h}\hspace {0.2em}}{14}{section.7.3}%
+\contentsline {subsection}{\texttt {DFSMatching.h}\hspace {0.2em}}{14}{lstnumber.7.11.40}%
+\contentsline {subsection}{\texttt {MinimumVertexCover.h}\hspace {0.2em}}{14}{lstnumber.7.12.29}%
+\contentsline {subsection}{\texttt {WeightedMatching.h}\hspace {0.2em}}{14}{lstnumber.7.13.23}%
+\contentsline {subsection}{\texttt {GeneralMatching.h}\hspace {0.2em}}{14}{lstnumber.7.14.21}%
+\contentsline {section}{\numberline {7.4}DFS algorithms}{15}{section.7.4}%
+\contentsline {subsection}{\texttt {SCC.h}\hspace {0.2em}}{15}{section.7.4}%
+\contentsline {subsection}{\texttt {EBCC.h}\hspace {0.2em}}{15}{lstnumber.7.16.44}%
+\contentsline {subsection}{\texttt {Dominatortree.h}\hspace {0.2em}}{15}{lstnumber.7.17.45}%
+\contentsline {subsection}{\texttt {BiconnectedComponents.h}\hspace {0.2em}}{16}{lstnumber.7.18.52}%
+\contentsline {subsection}{\texttt {2sat.h}\hspace {0.2em}}{16}{lstnumber.7.19.56}%
 \contentsline {section}{\numberline {7.5}Coloring}{16}{section.7.5}%
 \contentsline {subsection}{\texttt {EdgeColoring.h}\hspace {0.2em}}{16}{section.7.5}%
 \contentsline {section}{\numberline {7.6}Heuristics}{16}{section.7.6}%
 \contentsline {subsection}{\texttt {MaximalCliques.h}\hspace {0.2em}}{16}{section.7.6}%
-\contentsline {subsection}{\texttt {MaximumClique.h}\hspace {0.2em}}{16}{lstnumber.7.21.12}%
-\contentsline {subsection}{\texttt {MaximumIndependentSet.h}\hspace {0.2em}}{16}{lstnumber.7.22.43}%
-\contentsline {section}{\numberline {7.7}Trees}{16}{section.7.7}%
-\contentsline {subsection}{\texttt {CompressTree.h}\hspace {0.2em}}{16}{section.7.7}%
-\contentsline {subsection}{\texttt {HLD.h}\hspace {0.2em}}{17}{lstnumber.7.24.22}%
-\contentsline {subsection}{\texttt {LinkCutTree.h}\hspace {0.2em}}{17}{lstnumber.7.25.46}%
-\contentsline {subsection}{\texttt {DirectedMST.h}\hspace {0.2em}}{17}{lstnumber.7.26.95}%
+\contentsline {subsection}{\texttt {MaximumClique.h}\hspace {0.2em}}{17}{lstnumber.7.22.12}%
+\contentsline {subsection}{\texttt {MaximumIndependentSet.h}\hspace {0.2em}}{17}{lstnumber.7.23.43}%
+\contentsline {section}{\numberline {7.7}Trees}{17}{section.7.7}%
+\contentsline {subsection}{\texttt {CompressTree.h}\hspace {0.2em}}{17}{section.7.7}%
+\contentsline {subsection}{\texttt {HLD.h}\hspace {0.2em}}{17}{lstnumber.7.25.22}%
+\contentsline {subsection}{\texttt {LinkCutTree.h}\hspace {0.2em}}{17}{lstnumber.7.26.46}%
+\contentsline {subsection}{\texttt {DirectedMST.h}\hspace {0.2em}}{18}{lstnumber.7.27.41}%
 \contentsline {section}{\numberline {7.8}Math}{18}{section.7.8}%
 \contentsline {subsection}{\numberline {7.8.1}Number of Spanning Trees}{18}{subsection.7.8.1}%
 \contentsline {subsection}{\numberline {7.8.2}Erdős–Gallai theorem}{18}{subsection.7.8.2}%
@@ -157,7 +159,7 @@
 \contentsline {subsection}{\texttt {GeometryTemplate.cpp}\hspace {0.2em}}{18}{section.8.1}%
 \contentsline {subsection}{\texttt {CycTsearch.cpp}\hspace {0.2em}}{18}{lstnumber.8.1.60}%
 \contentsline {subsection}{\texttt {ConvexHull.cpp}\hspace {0.2em}}{18}{lstnumber.8.2.10}%
-\contentsline {subsection}{\texttt {HullDiameter.cpp}\hspace {0.2em}}{18}{lstnumber.8.3.20}%
+\contentsline {subsection}{\texttt {HullDiameter.cpp}\hspace {0.2em}}{19}{lstnumber.8.3.20}%
 \contentsline {subsection}{\texttt {PolarAngleComp.cpp}\hspace {0.2em}}{19}{lstnumber.8.4.9}%
 \contentsline {subsection}{\texttt {MinkowskiSum.cpp}\hspace {0.2em}}{19}{lstnumber.8.5.10}%
 \contentsline {subsection}{\texttt {CircleConvexIntersection.cpp}\hspace {0.2em}}{19}{lstnumber.8.6.18}%
@@ -165,8 +167,8 @@
 \contentsline {subsection}{\texttt {CircleCircleTangent.cpp}\hspace {0.2em}}{19}{lstnumber.8.8.10}%
 \contentsline {subsection}{\texttt {ConvexLineIntersection.cpp}\hspace {0.2em}}{19}{lstnumber.8.9.21}%
 \contentsline {subsection}{\texttt {CircleLineIntersection.cpp}\hspace {0.2em}}{19}{lstnumber.8.10.32}%
-\contentsline {subsection}{\texttt {PointInCircle.cpp}\hspace {0.2em}}{19}{lstnumber.8.11.8}%
-\contentsline {subsection}{\texttt {PointInConvex.cpp}\hspace {0.2em}}{19}{lstnumber.8.12.7}%
+\contentsline {subsection}{\texttt {PointInCircle.cpp}\hspace {0.2em}}{20}{lstnumber.8.11.8}%
+\contentsline {subsection}{\texttt {PointInConvex.cpp}\hspace {0.2em}}{20}{lstnumber.8.12.7}%
 \contentsline {subsection}{\texttt {HalfPlaneIntersection.cpp}\hspace {0.2em}}{20}{lstnumber.8.13.13}%
 \contentsline {subsection}{\texttt {HPIGeneralLine.cpp}\hspace {0.2em}}{20}{lstnumber.8.14.32}%
 \contentsline {subsection}{\texttt {MinimumEnclosingCircle.cpp}\hspace {0.2em}}{20}{lstnumber.8.15.25}%
@@ -175,8 +177,8 @@
 \contentsline {subsection}{\texttt {DelaunayTriangulation.cpp}\hspace {0.2em}}{21}{lstnumber.8.18.65}%
 \contentsline {subsection}{\texttt {VoronoiDiagram.cpp}\hspace {0.2em}}{21}{lstnumber.8.19.60}%
 \contentsline {subsection}{\texttt {PolyUnion.cpp}\hspace {0.2em}}{21}{lstnumber.8.20.12}%
-\contentsline {subsection}{\texttt {TangentPointToHull.cpp}\hspace {0.2em}}{21}{lstnumber.8.21.36}%
-\contentsline {subsection}{\texttt {Heart.cpp}\hspace {0.2em}}{21}{lstnumber.8.22.9}%
+\contentsline {subsection}{\texttt {TangentPointToHull.cpp}\hspace {0.2em}}{22}{lstnumber.8.21.36}%
+\contentsline {subsection}{\texttt {Heart.cpp}\hspace {0.2em}}{22}{lstnumber.8.22.9}%
 \contentsline {subsection}{\texttt {RotatingSweepLine.cpp}\hspace {0.2em}}{22}{lstnumber.8.23.18}%
 \contentsline {subsection}{\texttt {VectorInPoly.cpp}\hspace {0.2em}}{22}{lstnumber.8.24.31}%
 \contentsline {subsection}{\texttt {ConvexHullDP.cpp}\hspace {0.2em}}{22}{lstnumber.8.25.10}%
@@ -185,7 +187,7 @@
 \contentsline {chapter}{\numberline {9}Strings}{22}{chapter.9}%
 \ttl@stoptoc {chapters@8}
 \ttl@starttoc {chapters@9}
-\contentsline {section}{\texttt {Hashing.h}\hspace {0.2em}}{22}{chapter.9}%
+\contentsline {section}{\texttt {Hashing.h}\hspace {0.2em}}{23}{chapter.9}%
 \contentsline {section}{\texttt {KMP.h}\hspace {0.2em}}{23}{lstnumber.9.1.44}%
 \contentsline {section}{\texttt {Zfunc.h}\hspace {0.2em}}{23}{lstnumber.9.2.16}%
 \contentsline {section}{\texttt {Manacher.h}\hspace {0.2em}}{23}{lstnumber.9.3.12}%
@@ -193,14 +195,14 @@
 \contentsline {section}{\texttt {MinRotation.h}\hspace {0.2em}}{23}{lstnumber.9.5.22}%
 \contentsline {section}{\texttt {BitsetLCS.h}\hspace {0.2em}}{23}{lstnumber.9.6.8}%
 \contentsline {section}{\texttt {SuffixArray.h}\hspace {0.2em}}{23}{lstnumber.9.7.17}%
-\contentsline {section}{\texttt {SuffixArraySAIS.h}\hspace {0.2em}}{23}{lstnumber.9.8.26}%
+\contentsline {section}{\texttt {SuffixArraySAIS.h}\hspace {0.2em}}{24}{lstnumber.9.8.26}%
 \contentsline {section}{\texttt {AhoCorasick.h}\hspace {0.2em}}{24}{lstnumber.9.9.66}%
 \contentsline {section}{\texttt {Sam.h}\hspace {0.2em}}{24}{lstnumber.9.10.67}%
-\contentsline {chapter}{\numberline {10}Various}{24}{chapter.10}%
+\contentsline {chapter}{\numberline {10}Various}{25}{chapter.10}%
 \ttl@stoptoc {chapters@9}
 \ttl@starttoc {chapters@10}
-\contentsline {section}{\numberline {10.1}Intervals}{24}{section.10.1}%
-\contentsline {subsection}{\texttt {IntervalContainer.h}\hspace {0.2em}}{24}{section.10.1}%
+\contentsline {section}{\numberline {10.1}Intervals}{25}{section.10.1}%
+\contentsline {subsection}{\texttt {IntervalContainer.h}\hspace {0.2em}}{25}{section.10.1}%
 \contentsline {subsection}{\texttt {IntervalCover.h}\hspace {0.2em}}{25}{lstnumber.10.1.23}%
 \contentsline {subsection}{\texttt {ConstantIntervals.h}\hspace {0.2em}}{25}{lstnumber.10.2.19}%
 \contentsline {section}{\numberline {10.2}Misc. algorithms}{25}{section.10.2}%

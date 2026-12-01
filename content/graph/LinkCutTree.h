@@ -1,109 +1,54 @@
 /**
- * Description: 1-based link-cut tree with path and rooted-subtree aggregates.
- *  Val and SVal need + and -; Val also needs reverse-order aggregation.
- * Usage:
- *  access(u): expose root-u path, splay u, and clear its right child.
- *  chroot(u): make u the represented-tree root.
- *  split(u, v): expose path u-v in v; its aggregate is o[v].sum.
- *  vir stores virtual-child aggregates; access moves preferred children
- *  into/out of vir. sub includes both aux children, vir, and sv.
- * Time: O(log N) amortized
- * Status: stress-tested
+ * Author: Tideology
+ * Description: Link-cut tree (1-based), forest with path sums; other ops: edit up().
+ *  Subtree sums: sub = sub[l] + sub[r] + val + vir; in access vir[y] += sub[ch[y][1]] - sub[last];
+ *  link: makeRoot(x), access(y), p[x] = y, vir[y] += sub[x], up(y).
+ * Usage: LCT t(n); t.link(u, v); t.cut(u, v); t.connected(u, v);
+ *  t.update(u, x); t.query(u, v); // sum on the path u-v
+ *  t.lca(r, u, v); // with root r
+ * Time: O(\log N) amortized
+ * Status: stress-tested, Library Checker dynamic\_tree\_vertex\_add\_path\_sum
  */
 #pragma once
 
-// 1-based
-// == PART HASH ==
-template <typename Val, typename SVal> struct LCT {
-  struct node {
-    int pa, ch[2]; bool rev; int size;
-    Val v, sum, rsum; SVal sv, sub, vir;
-    node() : pa{0}, ch{0, 0}, rev{false}, size{1}, v{},
-      sum{}, rsum{}, sv{}, sub{}, vir{} {}
-  };
-#define cur o[u]
-#define lc cur.ch[0]
-#define rc cur.ch[1]
-  vector<node> o;
-  bool is_root(int u) const {
-    return o[cur.pa].ch[0]!=u && o[cur.pa].ch[1]!=u; }
-  bool is_rch(int u) const {
-    return o[cur.pa].ch[1] == u && !is_root(u); }
-  void down(int u){
-    for(int c : {lc, rc}) if(c){
-      if(cur.rev) set_rev(c);
-    }
-    cur.rev = false;
+struct LCT {
+  vector<array<int, 2>> ch; vi p, rev; vector<ll> val, sum;
+  LCT(int n) : ch(n + 1), p(n + 1), rev(n + 1), val(n + 1), sum(n + 1){}
+  bool isRoot(int x){ return ch[p[x]][0] != x && ch[p[x]][1] != x; }
+  void up(int x){ sum[x] = sum[ch[x][0]] + val[x] + sum[ch[x][1]]; }
+  void push(int x){
+    if(rev[x]) for(int c : ch[x]) if(c) swap(ch[c][0], ch[c][1]), rev[c] ^= 1;
+    rev[x] = 0;
   }
-  void up(int u){
-    cur.sum = o[lc].sum + cur.v + o[rc].sum;
-    cur.rsum = o[rc].rsum + cur.v + o[lc].rsum;
-    cur.sub = cur.vir + o[lc].sub + o[rc].sub + cur.sv;
-    cur.size = o[lc].size + o[rc].size + 1;
+  void rotate(int x){
+    int y = p[x], z = p[y], d = ch[y][1] == x;
+    if(!isRoot(y)) ch[z][ch[z][1] == y] = x;
+    p[x] = z, ch[y][d] = ch[x][!d];
+    if(ch[x][!d]) p[ch[x][!d]] = y;
+    ch[x][!d] = y, p[y] = x, up(y), up(x);
   }
-  void set_rev(int u){
-    swap(lc, rc), swap(cur.sum, cur.rsum);
-    cur.rev ^= 1;
+  void splay(int x){
+    vi st{x};
+    for(int y = x; !isRoot(y); y = p[y]) st.pb(p[y]);
+    while(sz(st)) push(st.back()), st.pop_back();
+    for(int y = p[x]; !isRoot(x); rotate(x), y = p[x])
+      if(!isRoot(y)) rotate((ch[y][1] == x) == (ch[p[y]][1] == y) ? y : x);
   }
-// == PART HASH ==
-  void rotate(int u){
-    int f = cur.pa, g = o[f].pa, l = is_rch(u);
-    if(cur.ch[l ^ 1]) o[cur.ch[l ^ 1]].pa = f;
-    if(not is_root(f)) o[g].ch[is_rch(f)] = u;
-    o[f].ch[l] = cur.ch[l ^ 1], cur.ch[l ^ 1] = f;
-    cur.pa = g, o[f].pa = u; up(f);
+  int access(int x){ int last = 0;
+    for(int y = x; y; last = y, y = p[y]) splay(y), ch[y][1] = last, up(y);
+    splay(x); return last;
   }
-  vector<int> stk;
-  void splay(int u){
-    stk.clear(); stk.pb(u);
-    while(not is_root(stk.back()))
-      stk.push_back(o[stk.back()].pa);
-    while(not stk.empty())
-      down(stk.back()), stk.pop_back();
-    for(int f = cur.pa; not is_root(u); f = cur.pa){
-      if(!is_root(f))
-        rotate(is_rch(u) == is_rch(f) ? f : u);
-      rotate(u);
-    }
-    up(u);
+  void makeRoot(int x){ access(x); swap(ch[x][0], ch[x][1]); rev[x] ^= 1; }
+  int findRoot(int x){ access(x);
+    while(ch[x][0]) push(x), x = ch[x][0];
+    splay(x); return x;
   }
-  void access(int x){
-    for(int u = x, last = 0; u; u = cur.pa){
-      splay(u);
-      cur.vir = cur.vir + o[rc].sub - o[last].sub;
-      rc = last; up(last = u);
-    }
-    splay(x);
+  bool connected(int x, int y){ return findRoot(x) == findRoot(y); }
+  void link(int x, int y){ makeRoot(x); p[x] = y; } // not connected
+  void cut(int x, int y){ // edge x-y must exist
+    makeRoot(x); access(y); ch[y][0] = p[x] = 0; up(y);
   }
-  int find_root(int u){
-    int la = 0;
-    for(access(u); u; u = lc) down(la = u);
-    splay(la);
-    return la;
-  }
-  void split(int x, int y){ chroot(x); access(y); }
-  void chroot(int u){ access(u); set_rev(u); }
-// == PART HASH ==
-  LCT(int n = 0) : o(n + 1){ o[0].size = 0; }
-  void set_val(int u, const Val &v){
-    access(u); cur.v = v; up(u); }
-  void set_sval(int u, const SVal &v){
-    access(u); cur.sv = v; up(u); }
-  Val query(int x, int y){
-    split(x, y); return o[y].sum; }
-  SVal subtree(int p, int u){
-    chroot(p); access(u); return cur.vir + cur.sv; }
-  bool connected(int u, int v){
-    return find_root(u) == find_root(v); }
-  void link(int x, int y){
-    chroot(x); assert(find_root(y) != x); access(y);
-    o[y].vir = o[y].vir + o[x].sub;
-    up(o[x].pa = y);
-  }
-  void cut(int x, int y){
-    split(x, y); assert(o[y].ch[0] == x && !o[x].ch[1]);
-    o[y].ch[0] = o[x].pa = 0; up(y); }
-#undef cur
-#undef lc
-#undef rc
+  void update(int x, ll v){ access(x); val[x] = v; up(x); }
+  ll query(int x, int y){ makeRoot(x); access(y); return sum[y]; }
+  int lca(int r, int x, int y){ makeRoot(r); access(x); return access(y); }
 };

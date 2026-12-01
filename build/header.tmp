@@ -8,6 +8,7 @@ LineContainer.h
 Lichao.h
 Treap.h
 pre-seg.h
+FenwickSearch.h
 MoQueries.h
 SqrtSum.h
 GeometryTemplate.cpp
@@ -40,6 +41,7 @@ CountPointsInTriangle.cpp
 ClosestPair.cpp
 BellmanFord.h
 FloydWarshall.h
+KShortestWalk.h
 PushRelabel.h
 MinCostMaxFlow.h
 MinCostMaxFlowCostScaling.h
