@@ -65,6 +65,6 @@
 \contentsline {section}{\numberline {10.2}Misc. algorithms}{25}{section.10.2}%
 \contentsline {section}{\numberline {10.3}Dynamic programming}{25}{section.10.3}%
 \contentsline {section}{\numberline {10.4}Debugging tricks}{25}{section.10.4}%
-\contentsline {section}{\numberline {10.5}Optimization tricks}{25}{section.10.5}%
-\contentsline {subsection}{\numberline {10.5.1}Bit hacks}{25}{subsection.10.5.1}%
+\contentsline {section}{\numberline {10.5}Optimization tricks}{26}{section.10.5}%
+\contentsline {subsection}{\numberline {10.5.1}Bit hacks}{26}{subsection.10.5.1}%
 \contentsfinish 
