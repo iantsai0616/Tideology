@@ -1,6 +1,7 @@
 /**
  * Description: Computes the intersection points of two non-concentric circles. Returns
- * false when the circles are disjoint or one lies strictly inside the other.
+ * false when the circles are disjoint or one lies strictly inside the other. Standing 
+ * at a.O facing b.O, p1 is on the left (CCW side) and p2 is on the right (CW side).
  * Time: O(1)
  */
 bool CCinter(Cir &a, Cir &b, pdd &p1, pdd &p2) {
