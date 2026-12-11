@@ -29,6 +29,7 @@
 
 	\subsection{Lucas' Theorem}
 		$p$ prime, $n=\sum n_ip^i$, $m=\sum m_ip^i$ (base $p$): $\binom{n}{m}\equiv\prod_i\binom{n_i}{m_i}\pmod p$.
+		$p=2$: $\binom{n}{m}$ is even iff \texttt{(n \& m) != m} (some bit of $m$ not in $n$; Kummer: $\nu_2 = $ \#carries in $m+(n-m)$).
 
 	\subsection{Binomials}
 		\kactlimport{multinomial.h}
