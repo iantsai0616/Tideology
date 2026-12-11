@@ -31,4 +31,4 @@ void mainLorentz(const string& s, vector<array<int, 3>>& res, int sh = 0){
     if(left) res.push_back({sh + c - hi, sh + c - lo, l});
     else res.push_back({sh + c - l - hi + 1, sh + c - l - lo + 1, l});
   }
-} // 9caa75
+} // daa8b8
