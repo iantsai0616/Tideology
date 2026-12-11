@@ -16,6 +16,11 @@
 	\kactlimport{DP1D1D.h}
 	\kactlimport{MinPlusConvex.h}
 	% \kactlimport{DivideAndConquerDP.h}
+	\kactlimport{RerootDP.h}
+	\subsection{Aliens trick (WQS)}
+		$f$ concave, $g(p) = \max_k f(k) - kp$, \texttt{calc}$(p)$ = \textbf{leftmost} argmax. Find the \textbf{smallest}
+		$p$ with \texttt{calc}$(p) \le K$ (\verb@if(calc(m)<=K) r=m;@ \verb@else l=m+1;@), answer $g(p) + Kp$.
+		Not the largest $p$ with \texttt{calc}$(p) \ge K$: wrong when $f$ is linear around $K$.
 
 % \section{Debugging tricks}
 % 	\begin{itemize}
