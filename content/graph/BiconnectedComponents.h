@@ -12,7 +12,7 @@ struct BCC{
   vector<vector<pii>>g;
   vector<vi>tree, comp;
   vi in, low;
-  BCC(int n): n(n), g(n){}
+  BCC(int n_): n(n_), g(n_){}
   void add_edge(int u, int v){ if(u == v) return;
     g[u].pb({v, m});
     g[v].pb({u, m++});

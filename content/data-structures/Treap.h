@@ -13,7 +13,7 @@
 struct Node {
   Node *l = 0, *r = 0;
   int val, y, c = 1;
-  Node(int val) : val(val){ static mt19937 r; y = r(); }
+  Node(int val_) : val(val_){ static mt19937 rd; y = rd(); }
   void recalc();
 };
 

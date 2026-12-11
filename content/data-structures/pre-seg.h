@@ -11,7 +11,7 @@ struct Seg {
   struct Node { int ch[2]{}; ll val=0; };
   vector<Node> t{{}};
   int n;
-  Seg(int n, int q = 0) : n(n){ if(q) t.reserve(1+q*(__lg(n)+1)); }
+  Seg(int n_, int q = 0) : n(n_){ if(q) t.reserve(1+q*(__lg(n)+1)); }
   int modify(int u, int l, int r, int p, ll x){
     int v = sz(t); t.pb(t[u]);
     if(r-l == 1) return t[v].val=x, v;

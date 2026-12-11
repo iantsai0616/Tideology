@@ -1,0 +1,12 @@
+/build/
+*.aux
+*.log
+*.gch
+a.out
+header.tmp
+.vscode
+# LaTeX editor leftovers (latexmk / SyncTeX) and macOS
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store

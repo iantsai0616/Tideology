@@ -21,7 +21,7 @@
 template <class M1, class M2> struct MatroidIntersection{
   int n;
   M1 m1; M2 m2;
-  MatroidIntersection(int n, M1 m1, M2 m2) : n(n), m1(m1), m2(m2){}
+  MatroidIntersection(int n_, M1 m1_, M2 m2_) : n(n_), m1(m1_), m2(m2_){}
   vi calc(){
     auto &[build1, add1, exchange1] = m1;
     auto &[build2, add2, exchange2] = m2;

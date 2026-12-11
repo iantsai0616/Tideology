@@ -45,7 +45,7 @@ struct Maxclique {
     }
   }
   vi maxClique(){ if(V.empty()) return {}; init(V), expand(V); return qmax; }
-  Maxclique(vb e):e(e), C(sz(e)+2), steps(C.size()), old(steps){
+  Maxclique(vb e_):e(e_), C(sz(e_)+2), steps(C.size()), old(steps){
     rep(i, 0, sz(e)) V.pb({i});
   }
 };

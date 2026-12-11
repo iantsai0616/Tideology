@@ -14,7 +14,7 @@ struct GeneralMatching {
   vector<vi> g;
   vi mt, even, groupBuf;
   vector<pii> nx;
-  GeneralMatching(int n) : n(n), g(n), mt(n), even(n), groupBuf(n), nx(n){}
+  GeneralMatching(int n_) : n(n_), g(n_), mt(n_), even(n_), groupBuf(n_), nx(n_){}
   void addEdge(int a, int b){
     g[a].pb(b); g[b].pb(a);
   }

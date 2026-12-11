@@ -21,7 +21,7 @@ struct MCMF{
   vi seen;
   vector<ll>dist, pi;
   vector<edge*>par;
-  MCMF(int N) : N(N), ed(N), seen(N), dist(N), pi(N), par(N){}
+  MCMF(int N_) : N(N_), ed(N_), seen(N_), dist(N_), pi(N_), par(N_){}
   void addEdge(int from, int to, ll cap, ll cost){
     if(from == to) return;
     ed[from].push_back(edge{from, to, sz(ed[to]), cap, cost, 0});

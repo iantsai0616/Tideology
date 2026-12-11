@@ -17,7 +17,7 @@ int knapsack(vi w, int t){
   v[a+m-t] = b;
   rep(i, b, sz(w)){
     u = v;
-    rep(x, 0, m) v[x+w[i]] = max(v[x+w[i]], u[x]);
+    rep(y, 0, m) v[y+w[i]] = max(v[y+w[i]], u[y]);
     for(x = 2*m; --x > m;) rep(j, max<int>(0, u[x]), v[x])
       v[x-w[j]] = max(v[x-w[j]], j);
   }

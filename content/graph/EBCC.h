@@ -11,7 +11,7 @@ struct EBCC{
   int n, m = 0, nbcc = 0, ti = 0;
   vector<vector<pii>>g;
   vi in, low, id, is_bridge;
-  EBCC(int n): n(n), g(n){}
+  EBCC(int n_): n(n_), g(n_){}
   void add_edge(int u, int v){
     g[u].pb({v, m});
     g[v].pb({u, m++});

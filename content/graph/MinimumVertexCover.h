@@ -15,15 +15,15 @@ struct MinimumVertexCover : HopcroftKarp{
     auto [cnt, mt] = calc();
     vector<bool>left(n, 1), seen(m);
     for(int u : mt) if(u != -1) left[u] = 0;
-    vi q, ans;
-    rep(i, 0, n) if(left[i]) q.pb(i);
-    while(sz(q)){
-      int u = q.back();
-      q.pop_back();
+    vi st, ans;
+    rep(i, 0, n) if(left[i]) st.pb(i);
+    while(sz(st)){
+      int u = st.back();
+      st.pop_back();
       left[u] = 1;
       for(int v : g[u]) if(!seen[v] and mt[v] != -1){
         seen[v] = 1;
-        q.pb(mt[v]);
+        st.pb(mt[v]);
       }
     }
     rep(i, 0, n) if(!left[i]) ans.pb(i);

@@ -2,7 +2,8 @@
  * Author: David Rydh, Per Austrin
  * Date: 2003-03-16
  * Description: Mod 998244353 (NumberTheoreticTransform.h); coefficients low to high in [0, mod).
- *  Mul(a, b, k) = first k terms of $ab$. Inverse ($a_0 \ne 0$), Ln ($a_0 = 1$), Exp ($a_0 = 0$),
+ *  Mul(a, b, k) = first k terms of $ab$. kthTerm(a, c, k) = $a_k$, $a_i = \sum_{j=1}^{d} c_j a_{i-j}$ given
+ *  $a_0..a_{d-1}$, $O(d \log d \log k)$. Inverse ($a_0 \ne 0$), Ln ($a_0 = 1$), Exp ($a_0 = 0$),
  *  Sqrt (\{-1\} if none), PolyPow(a, k) (ll $k \ge 0$, may be huge) return the result mod $x^{|a|}$.
  *  Divide(a, b) = \{Q, R\} with $a = bQ + R$, b.back() $\ne 0$. Evaluate(a, x) = \{$a(x_i)$\}.
  *  Interpolate(x, y) passes through $(x_i, y_i)$, x distinct. TaylorShift(a, c) = $a(x + c)$,
@@ -26,6 +27,20 @@ Poly Mul(Poly a, Poly b, int bound = N) {
   ntt(a, true), a.resize(min(m, bound));
   return a;
 } // 8e2e8b
+ll kthTerm(Poly a, Poly c, ll k) { // Bostan-Mori
+  int d = sz(c);
+  Poly Q(d + 1), P; Q[0] = 1;
+  for (int i = 0; i < d; ++i) Q[i + 1] = (mod - c[i]) % mod;
+  for (P = Mul(a, Q, d); k; k >>= 1) {
+    Poly R = Q; // Q(-x)
+    for (int i = 1; i < sz(R); i += 2) R[i] = (mod - R[i]) % mod;
+    Poly U = Mul(P, R), V = Mul(Q, R);
+    P.clear(), Q.clear();
+    for (int i = (int)(k & 1); i < sz(U); i += 2) P.pb(U[i]);
+    for (int i = 0; i < sz(V); i += 2) Q.pb(V[i]);
+  }
+  return P.empty() ? 0 : P[0];
+} // 0d49f5
 Poly Inverse(Poly a) {
   // O(NlogN), a[0] != 0
   int n = sz(a);

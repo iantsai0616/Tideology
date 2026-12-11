@@ -15,10 +15,10 @@ struct LiChao {
   const ll INF = 4e18;
   vector<ll> x; vector<Line> st;
   bool mn;
-  LiChao(vector<ll> x, bool mn=true) : x(x), mn(mn){
-    sort(all(this->x)); this->x.erase(unique(all(this->x)), this->x.end());
-    assert(sz(this->x));
-    st.assign(4*sz(this->x), {0, mn?INF:-INF});
+  LiChao(vector<ll> x_, bool mn_=true) : x(x_), mn(mn_){
+    sort(all(x)); x.erase(unique(all(x)), x.end());
+    assert(sz(x));
+    st.assign(4*sz(x), {0, mn?INF:-INF});
   }
   bool better(Line a, Line b, int p){ return mn ? a(x[p])<b(x[p]) : a(x[p])>b(x[p]); }
   void add(Line f, int l, int r, int p){

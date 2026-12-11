@@ -21,8 +21,8 @@
 template <class M1, class M2> struct WeightedMatroidIntersection{
   int n;
   M1 m1; M2 m2;
-  WeightedMatroidIntersection(int n, M1 m1, M2 m2)
-    : n(n), m1(m1), m2(m2){}
+  WeightedMatroidIntersection(int n_, M1 m1_, M2 m2_)
+    : n(n_), m1(m1_), m2(m2_){}
   template <class T> pair<T, vi> calc(const vector<T> &w){
     auto &[build1, add1, exchange1] = m1;
     auto &[build2, add2, exchange2] = m2;

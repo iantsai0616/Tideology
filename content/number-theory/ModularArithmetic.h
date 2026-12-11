@@ -20,8 +20,8 @@ struct Mod {
   Mod operator*(Mod b){ return {x * b.x % mod, 0}; }
   Mod operator/(Mod b){ return *this * invert(b); }
   Mod invert(Mod a){
-    ll x, y, g = euclid(a.x, mod, x, y);
-    assert(g == 1); return x;
+    ll u, v, g = euclid(a.x, mod, u, v);
+    assert(g == 1); return u;
   }
   Mod operator^(ll e){
     if(!e) return 1;

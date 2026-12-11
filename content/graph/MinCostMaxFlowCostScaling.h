@@ -20,7 +20,7 @@ struct CostScalingMCMF{
   vector<vector<edge>>ed;
   vector<ll>excess, pi;
   vi ptr, inq;
-  CostScalingMCMF(int N) : N(N), ed(N), excess(N), pi(N), ptr(N), inq(N){}
+  CostScalingMCMF(int N_) : N(N_), ed(N_), excess(N_), pi(N_), ptr(N_), inq(N_){}
   // Supports negative edges/cycles with finite capacities.
   // No negative-cost self-loops or unbounded instances.
   void addEdge(int from, int to, ll cap, ll cost){

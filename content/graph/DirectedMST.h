@@ -45,7 +45,7 @@ pair<ll, vi> dmst(int n, int r, vector<Edge>& g){
   ll res = 0;
   vi seen(n, -1), path(n), par(n);
   seen[r] = r;
-  vector<Edge> Q(n), in(n, {-1, -1}), comp;
+  vector<Edge> Q(n), in(n, {-1, -1, 0});
   deque<tuple<int, int, vector<Edge>>> cycs;
   rep(s, 0, n){
     int u = s, qi = 0, w;

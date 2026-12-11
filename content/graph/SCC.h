@@ -11,7 +11,7 @@ struct SCC{
   int n, cnt = 0;
   vector<vi>g, rg;
   vi sccid;
-  SCC(int n): n(n), g(n), rg(n), sccid(n, -1){}
+  SCC(int n_): n(n_), g(n_), rg(n_), sccid(n_, -1){}
   void add_edge(int u, int v){
     g[u].pb(v);
     rg[v].pb(u);

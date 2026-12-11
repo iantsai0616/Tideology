@@ -34,7 +34,7 @@ struct SuffixTree {
       goto suff;
     }
   }
-  SuffixTree(string a) : a(a), t(2*sz(a)+5), l(t.size()), r(t.size(), sz(a)),
+  SuffixTree(string a_) : a(a_), t(2*sz(a_)+5), l(t.size()), r(t.size(), sz(a_)),
       p(t.size()), s(t.size()){
     for(auto &x : t) x.fill(-1);
     t[1].fill(0); s[0] = 1;

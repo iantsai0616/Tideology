@@ -67,3 +67,12 @@
 		% Test: stress-tests/graph/erdos-gallai.cpp
 		A simple graph with node degrees $d_1 \ge \dots \ge d_n$ exists iff $d_1 + \dots + d_n$ is even and for every $k = 1\dots n$,
 		\[ \sum _{i=1}^{k}d_{i}\leq k(k-1)+\sum _{i=k+1}^{n}\min(d_{i},k). \]
+
+	\subsection{Chordal graphs}
+		% Source: https://oi-wiki.org/graph/chord/
+		\emph{Chordal}: every cycle of length $\ge 4$ has a chord.
+		\emph{PEO} $v_1, \dots, v_n$: the later neighbours of each $v_i$ form a clique; $G$ chordal $\iff$ a PEO exists.
+		\textbf{MCS} $O(n+m)$: repeatedly pick the vertex with the most picked neighbours; the reverse pick order
+		is a PEO iff $G$ is chordal. Verify: $u$ = earliest later nbr of $v$, then all later nbrs of $v$ are in $N[u]$.
+		With a PEO: $\omega = \max_v(1 + \#\text{later nbrs})$; greedy colouring in reverse PEO gives $\chi = \omega$;
+		greedy pick in PEO order gives a max independent set, $\alpha$ = min clique cover.

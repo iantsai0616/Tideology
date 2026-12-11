@@ -10,8 +10,8 @@ static int C=((int)(chrono::steady_clock::now().time_since_epoch().count()
              % 999999749)+256)|1;
 template<int M, class B> struct A {
   int x; B b;
-  A(int x=0):x(x), b((B)x){}
-  A(int x, B b):x(x), b(b){}
+  A(int x_=0):x(x_), b((B)x_){}
+  A(int x_, B b_):x(x_), b(b_){}
   A operator+(A o) const {int y=x+o.x;return {y-(y>=M)*M, b+o.b};}
   A operator-(A o) const {int y=x-o.x;return {y+(y<0)*M, b-o.b};}
   A operator*(A o) const {return {(int)(1LL*x*o.x%M), b*o.b};}
