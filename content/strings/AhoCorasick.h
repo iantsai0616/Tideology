@@ -35,7 +35,7 @@ struct AhoCorasick {
     backp.push_back(N[n].end);
     N[n].end = j;
     N[n].nmatches++;
-  }
+  } // b7457f
   AhoCorasick(vector<string>& pat) : N(1, -1){
     rep(i, 0, sz(pat)) insert(pat[i], i);
     N[0].back = sz(N);
@@ -56,7 +56,7 @@ struct AhoCorasick {
         }
       }
     }
-  }
+  } // 5978d4
   vi find(string word){
     int n = 0;
     vi res; // ll count = 0;
@@ -79,4 +79,4 @@ struct AhoCorasick {
     }
     return res;
   }
-};
+}; // cc6196

@@ -29,7 +29,7 @@ auto mo(vector<pii> Q, Add add, Del del, Calc calc, int blk=0){
     ans[i]=calc();
   }
   return ans;
-}
+} // ca5687
 
 template<class Add, class Del, class Calc>
 auto moTree(vector<array<int, 2>> Q, vector<vi> &g, Add add, Del del,
@@ -44,7 +44,7 @@ auto moTree(vector<array<int, 2>> Q, vector<vi> &g, Add add, Del del,
     for(int v:g[u]) if(v!=p) self(self, v, u, !d);
     if(!d) I[u]=ti++;
     R[u]=ti;
-  };
+  }; // dc8339
   dfs(dfs, root, -1, 0); iota(all(ord), 0);
   sort(all(ord), [&](int i, int j){
     auto a=Q[i], b=Q[j];
@@ -63,4 +63,4 @@ auto moTree(vector<array<int, 2>> Q, vector<vi> &g, Add add, Del del,
     if(e) ans[qi]=calc();
   }
   return ans;
-}
+} // 1d7d12

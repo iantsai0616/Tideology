@@ -15,7 +15,7 @@ Point operator+(Point p1, Point p2)
 Point operator*(Point p1, double v)
 { return Point(p1.x * v, p1.y * v, p1.z * v); }
 Point operator/(Point p1, double v)
-{ return Point(p1.x / v, p1.y / v, p1.z / v); }
+{ return Point(p1.x / v, p1.y / v, p1.z / v); } // 8127e0
 Point cross(Point p1, Point p2)
 { return Point(p1.y * p2.z - p1.z * p2.y, p1.z * p2.x - p1.x * p2.z, p1.x * p2.y - p1.y * p2.x); }
 double dot(Point p1, Point p2)
@@ -28,7 +28,7 @@ Point cross3(Point a, Point b, Point c)
 double area(Point a, Point b, Point c)
 { return abs(cross3(a, b, c)); }
 double volume(Point a, Point b, Point c, Point d)
-{ return dot(cross3(a, b, c), d - a); }
+{ return dot(cross3(a, b, c), d - a); } // dcdd03
 //Azimuthal angle (longitude) to x-axis in interval [-pi, pi]
 double phi(Point p) { return atan2(p.y, p.x); } 
 //Zenith angle (latitude) to the z-axis in interval [0, pi]
@@ -49,4 +49,4 @@ Point rotate_around(Point p, double angle, Point axis) {
   double s = sin(angle), c = cos(angle);
   Point u = axis / abs(axis);
   return u * dot(u, p) * (1 - c) + p * c + cross(u, p) * s;
-}
+} // e81af8

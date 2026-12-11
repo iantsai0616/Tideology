@@ -19,7 +19,7 @@ struct Maxclique {
     sort(all(r), [](auto a, auto b){return a.d>b.d;});
     int mx=r[0].d;
     rep(i, 0, sz(r)) r[i].d=min(i, mx)+1;
-  }
+  } // 6948fa
   void expand(vv &R, int lev=1){
     steps[lev]+=steps[lev-1]-old[lev]; old[lev]=steps[lev-1];
     while(sz(R)){
@@ -43,9 +43,9 @@ struct Maxclique {
       } else if(sz(q)>sz(qmax)) qmax=q;
       q.pop_back(), R.pop_back();
     }
-  }
+  } // b49a94
   vi maxClique(){ if(V.empty()) return {}; init(V), expand(V); return qmax; }
   Maxclique(vb e_):e(e_), C(sz(e_)+2), steps(C.size()), old(steps){
     rep(i, 0, sz(e)) V.pb({i});
   }
-};
+}; // 62678d

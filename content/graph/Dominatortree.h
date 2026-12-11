@@ -31,7 +31,7 @@ struct DominatorTree {
       if(vis[u] == -1) dfs(u), pa[vis[u]] = vis[v];
       rg[vis[u]].pb(vis[v]);
     }
-  }
+  } // 4835fa
   void build(int s){
     id = 0;
     for(auto &v : rg) v.clear();
@@ -56,9 +56,9 @@ struct DominatorTree {
       res[rev[i]] = rev[dom[i]];
     res[s] = s;
     for(int i = 0; i < n; ++i) dom[i] = res[i];
-  }
+  } // bb516c
   void add_edge(int u, int v){ g[u].pb(v); }
   DominatorTree (int _n) : n(_n), id(0), g(n), rg(n),
     bucket(n), sdom(n), dom(n, -1), vis(n, -1),
     rev(n), pa(n), rt(n), mn(n), res(n){}
-};
+}; // ff87d9

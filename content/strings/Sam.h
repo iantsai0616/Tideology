@@ -19,7 +19,7 @@ struct exSAM{
   }
   int node(){
     len.pb(0), link.pb(0), cnt.pb(0), go.pb({}); return sz(len) - 1;
-  }
+  } // 4b677b
   void extend(int c){
     int cur = node(), p = last; len[cur] = len[last] + 1, cnt[cur] = 1, last = cur;
     for(; p != -1 and !go[p][c]; p = link[p]) go[p][c] = cur;
@@ -29,7 +29,7 @@ struct exSAM{
     int cl = node(); go[cl] = go[q], len[cl] = len[p] + 1, link[cl] = link[q];
     for(; p != -1 and go[p][c] == q; p = link[p]) go[p][c] = cl;
     link[q] = link[cur] = cl;
-  }
+  } // 20fb9a
   void insert(const string &s){
     for(char c : s) extend(c - 'a');
     extend(26);
@@ -45,4 +45,4 @@ struct exSAM{
       int u = ord[i]; cnt[link[u]] += cnt[u];
     }
   }
-};
+}; // df1040

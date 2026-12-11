@@ -13,12 +13,13 @@
 const ll mod = 17; // change to something else
 struct Mod {
   ll x;
-  Mod(ll y) : Mod(y % mod + mod, 0){}
+  Mod(ll y = 0) : Mod(y % mod + mod, 0){}
   Mod(ll y, int) : x(y < mod ? y : y - mod){}
   Mod operator+(Mod b){ return {x + b.x, 0}; }
   Mod operator-(Mod b){ return {x - b.x + mod, 0}; }
   Mod operator*(Mod b){ return {x * b.x % mod, 0}; }
   Mod operator/(Mod b){ return *this * invert(b); }
+  bool operator==(Mod b){ return x == b.x; }
   Mod invert(Mod a){
     ll u, v, g = euclid(a.x, mod, u, v);
     assert(g == 1); return u;

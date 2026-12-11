@@ -27,7 +27,7 @@ struct LCT {
     p[x] = z, ch[y][d] = ch[x][!d];
     if(ch[x][!d]) p[ch[x][!d]] = y;
     ch[x][!d] = y, p[y] = x, up(y), up(x);
-  }
+  } // 1e3c2f
   void splay(int x){
     vi st{x};
     for(int y = x; !isRoot(y); y = p[y]) st.pb(p[y]);
@@ -43,7 +43,7 @@ struct LCT {
   int findRoot(int x){ access(x);
     while(ch[x][0]) push(x), x = ch[x][0];
     splay(x); return x;
-  }
+  } // c13d88
   bool connected(int x, int y){ return findRoot(x) == findRoot(y); }
   void link(int x, int y){ makeRoot(x); p[x] = y; } // not connected
   void cut(int x, int y){ // edge x-y must exist
@@ -52,4 +52,4 @@ struct LCT {
   void update(int x, ll v){ access(x); val[x] = v; up(x); }
   ll query(int x, int y){ makeRoot(x); access(y); return sum[y]; }
   int lca(int r, int x, int y){ makeRoot(r); access(x); return access(y); }
-};
+}; // 8e491e

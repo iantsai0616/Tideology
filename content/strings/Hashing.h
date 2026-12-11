@@ -25,7 +25,7 @@ struct H {
   ull get() const { return x + !~x; }
   bool operator==(H o) const { return get() == o.get(); }
   bool operator<(H o) const { return get() < o.get(); }
-};
+}; // c6c79d
 static const H C = (ll)1e11+3; // (order ~ 3e9; random also ok)
 
 struct HashInterval {
@@ -39,9 +39,9 @@ struct HashInterval {
   H hashInterval(int a, int b){ // hash [a, b)
     return ha[b] - ha[a] * pw[b - a];
   }
-};
+}; // 7f5fb7
 
-H hashString(string& s){H h{}; for(char c:s) h=h*C+c;return h;} // PART HASH = d099fb
+H hashString(string& s){H h{}; for(char c:s) h=h*C+c;return h;}
 
 vector<H> getHashes(string& str, int length){
   if(sz(str) < length) return {};
@@ -53,6 +53,6 @@ vector<H> getHashes(string& str, int length){
     ret.push_back(h = h * C + str[i] - pw * str[i-length]);
   }
   return ret;
-} // FULL HASH = 3fdef6
+} // a7dced
 
 

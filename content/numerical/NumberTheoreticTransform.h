@@ -32,7 +32,7 @@ struct NTT {
     for (int j = 1, x = 0; j < n - 1; ++j) {
       for (int k = n >> 1; (x ^= k) < k; k >>= 1);
       if (j < x) swap(a[x], a[j]);
-    }
+    } // f6ffe5
     for (int L = 2; L <= n; L <<= 1) {
       int dl = L >> 1;
       for (int i = 0; i < n; i += L) {
@@ -50,4 +50,4 @@ struct NTT {
         a[i] = mul(a[i], invn);
     }
   }
-} ntt;
+} ntt; // 6f7488

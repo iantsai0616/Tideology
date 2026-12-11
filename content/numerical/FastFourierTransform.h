@@ -37,7 +37,7 @@ void fft(vector<C>& a){
       a[i + j + k] = a[i + j] - z;
       a[i + j] += z;
     }
-}
+} // de1acd
 vd conv(const vd& a, const vd& b){
   if(a.empty() || b.empty()) return {};
   vd res(sz(a) + sz(b) - 1);
@@ -51,4 +51,4 @@ vd conv(const vd& a, const vd& b){
   fft(out);
   rep(i, 0, sz(res)) res[i] = imag(out[i]) / (4 * n);
   return res;
-}
+} // 873509

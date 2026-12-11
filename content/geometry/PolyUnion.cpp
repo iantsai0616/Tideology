@@ -27,7 +27,7 @@ ld polyUnion(vector<vector<pll>> &poly) {
             segs.pb({rat(D - A, B - A), -1});
           }
         }
-      }
+      } // 938023
       sort(all(segs));
       for (auto &s : segs) s.X = clamp(s.X, 0.0, 1.0);
       ld sum = 0;
@@ -39,4 +39,4 @@ ld polyUnion(vector<vector<pll>> &poly) {
       res += cross(A, B) * sum;
     }
   return res / 2;
-}
+} // 2ab0c0

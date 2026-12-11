@@ -21,7 +21,7 @@ vector<ll> kShortest(int n, vector<array<ll, 3>>& E, int s, int t, int k){
     ord.pb(u);
     for(auto [v, i] : R[u]) if(du + E[i][2] < d[v])
       d[v] = du + E[i][2], par[v] = i, pq.push({d[v], v});
-  }
+  } // 13dc44
   struct Node { ll key; int32_t to, l, r, rk; };
   vector<Node> h(1); vi H(n);
   auto merge = [&](auto&& self, int a, int b) -> int {
@@ -38,7 +38,7 @@ vector<ll> kShortest(int n, vector<array<ll, 3>>& E, int s, int t, int k){
       h.pb({E[i][2] + d[v] - d[u], (int32_t)v, 0, 0, 1});
       H[u] = merge(merge, H[u], sz(h) - 1);
     }
-  }
+  } // 8541c9
   vector<ll> res;
   if(d[s] < INF){ res.pb(d[s]);
     priority_queue<T, vector<T>, greater<T>> q;
@@ -50,4 +50,4 @@ vector<ll> kShortest(int n, vector<array<ll, 3>>& E, int s, int t, int k){
     }
   }
   res.resize(k, -1); return res;
-}
+} // 6270a9

@@ -26,7 +26,7 @@ struct BCC{
       if(x == v) break;
     }
     tree[id].pb(u), tree[u].pb(id), comp.back().pb(u);
-  }
+  } // 520bdf
   void build(){
     nbcc = ti = 0; in.assign(n, -1); low.resize(n);
     tree.assign(n, {}); comp.clear(); tree.reserve(n + m);
@@ -59,7 +59,7 @@ struct BCC{
       }
       stk.clear();
     }
-  }
+  } // 6708c9
   bool is_cut(int u) const { return sz(tree[u]) > 1; }
   const vi &bcc(int id) const { return comp[id]; }
-};
+}; // c67bcf

@@ -25,7 +25,7 @@ struct HopcroftKarp{
       }
     }
     return 0;
-  }
+  } // 78dfb0
   pair<int, vi> calc(){
     int ans = 0;
     l.assign(n, -1);
@@ -46,4 +46,4 @@ struct HopcroftKarp{
       rep(i, 0, n) if(l[i] == -1) ans += dfs(i);
     }
   }
-};
+}; // fd55ea

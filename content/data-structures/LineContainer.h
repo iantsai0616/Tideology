@@ -11,13 +11,13 @@
  */
 #pragma once
 
-struct Line {
+struct CL {
   mutable ll k, m, p;
-  bool operator<(const Line& o) const { return k < o.k; }
+  bool operator<(const CL& o) const { return k < o.k; }
   bool operator<(ll x) const { return p < x; }
 };
 
-struct LineContainer : multiset<Line, less<>> {
+struct LineContainer : multiset<CL, less<>> {
   // (for doubles, use inf = 1/.0, div(a, b) = a/b)
   static const ll inf = LLONG_MAX;
   ll div(ll a, ll b){ // floored division

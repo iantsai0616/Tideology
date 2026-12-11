@@ -15,7 +15,7 @@ struct EBCC{
   void add_edge(int u, int v){
     g[u].pb({v, m});
     g[v].pb({u, m++});
-  }
+  } // ba55d2
   int build(){
     nbcc = ti = 0; in.assign(n, -1); low.resize(n); id.assign(n, -1);
     is_bridge.assign(m, 0);
@@ -39,7 +39,7 @@ struct EBCC{
           }
         }
       }
-    }
+    } // 8bb013
     rep(s, 0, n) if(id[s] == -1){
       id[s] = nbcc++; stk.pb(s);
       while(sz(stk)){
@@ -51,4 +51,4 @@ struct EBCC{
     }
     return nbcc;
   }
-};
+}; // 489540

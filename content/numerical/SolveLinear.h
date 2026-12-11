@@ -34,7 +34,7 @@ pair<int, vd> solveLinear(vector<vd>A, vd b, int m = -1){
       rep(k, i + 1, m) A[j][k] -= z * A[i][k];
     }
     rank++;
-  }
+  } // f714f5
   vd x(m);
   for(int i = rank; i--;){
     b[i] /= A[i][i];
@@ -42,4 +42,4 @@ pair<int, vd> solveLinear(vector<vd>A, vd b, int m = -1){
     rep(j, 0, i) b[j] -= A[j][i] * b[i];
   }
   return {rank, x};
-}
+} // 6582e6

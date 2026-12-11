@@ -2,7 +2,7 @@
  * Author: Jakob Kogler, chilli, pajenegod
  * Date: 2020-04-12
  * License: CC0
- * Description: eratosthenes(): primes $<$ LIM ascending; fills isPrime.
+ * Description: eratosthenes(): primes $<$ LIM ascending; fills isP.
  * Time: LIM=1e9 $\approx$ 1.5s
  * Status: Stress-tested
  * Details: Despite its n log log n complexity, segmented sieve is still faster
@@ -18,7 +18,7 @@
 #pragma once
 
 const int LIM = 1e6;
-bitset<LIM> isPrime;
+bitset<LIM> isP;
 vi eratosthenes(){
   const int S = (int)round(sqrt(LIM)), R = LIM / 2;
   vi pr = {2}, sieve(S+1); pr.reserve((size_t)(LIM/log(LIM)*1.1));
@@ -34,6 +34,6 @@ vi eratosthenes(){
     rep(i, 0, min(S, R - L))
       if(!block[i]) pr.push_back((L + i) * 2 + 1);
   }
-  for(int i : pr) isPrime[i] = 1;
+  for(int i : pr) isP[i] = 1;
   return pr;
 }

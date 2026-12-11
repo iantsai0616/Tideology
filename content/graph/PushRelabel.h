@@ -33,7 +33,7 @@ struct PushRelabel {
     if(!ec[e.dest] && f) hs[H[e.dest]].push_back(e.dest);
     e.f += f; e.c -= f; ec[e.dest] += f;
     back.f -= f; back.c += f; ec[back.dest] -= f;
-  }
+  } // b328ff
   ll calc(int s, int t){
     int v = sz(g); H[s] = v; ec[t] = 1;
     vi co(2*v); co[0] = v-1;
@@ -58,4 +58,4 @@ struct PushRelabel {
     }
   }
   bool leftOfMinCut(int a){ return H[a] >= sz(g); }
-};
+}; // 679a2d

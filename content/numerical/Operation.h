@@ -26,7 +26,7 @@ Poly Mul(Poly a, Poly b, int bound = N) {
   for (int i = 0; i < n; ++i) a[i] = mul(a[i], b[i]);
   ntt(a, true), a.resize(min(m, bound));
   return a;
-} // 8e2e8b
+} // 1fc363
 ll kthTerm(Poly a, Poly c, ll k) { // Bostan-Mori
   int d = sz(c);
   Poly Q(d + 1), P; Q[0] = 1;
@@ -147,7 +147,7 @@ Poly Exp(Poly a) {
   return q;
 } // 525e8f
 Poly PolyPow(Poly a, ll k) {
-  int n = sz(a), m = 0;
+  int n = sz(a), m = 0; if (!n) return a;
   Poly ans(n, 0);
   while (m < n && a[m] == 0) m++;
   if (k && m && (k >= n || k * m >= n)) return ans;
@@ -164,7 +164,7 @@ Poly PolyPow(Poly a, ll k) {
   for (int i = lead; i < n; ++i)
     ans[i] = mul(b[i - lead], base);
   return ans;
-} // 81b362
+} // 89cbe4
 vector <ll> Evaluate(Poly a, vector <ll> x) {
   if (x.empty()) return {};
   int n = sz(x); a.pb(0);
@@ -182,7 +182,7 @@ vector <ll> Evaluate(Poly a, vector <ll> x) {
   return y;
 } // 3a6c00
 Poly Interpolate(vector <ll> x, vector <ll> y) {
-  int n = sz(x);
+  int n = sz(x); if (!n) return {};
   vector <Poly> up(n * 2);
   for (int i = 0; i < n; ++i)
     up[i + n] = {sub(0, x[i]), 1};
@@ -201,7 +201,7 @@ Poly Interpolate(vector <ll> x, vector <ll> y) {
       down[i][j] = add(lhs[j], rhs[j]);
   }
   return down[1];
-} // 12c6e1
+} // fda64f
 Poly TaylorShift(Poly a, ll c) {
   // return sum a_i(x + c)^i;
   // fac[i] = i!, facp[i] = inv(i!)

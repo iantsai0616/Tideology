@@ -22,7 +22,7 @@ bool circ(pll p, pll a, pll b, pll c){ // p in circumcircle?
   lll p2 = abs2(p), A = abs2(a) - p2,
     B = abs2(b) - p2, C = abs2(c) - p2;
   return cr(p, a, b)*C + cr(p, b, c)*A + cr(p, c, a)*B > 0;
-}
+} // 43cdd4
 Q makeEdge(pll orig, pll dest){
   Q r = H ? H : new Quad{new Quad{new Quad{new Quad{0}}}};
   H = r->o; r->r()->r() = r;
@@ -34,7 +34,7 @@ void splice(Q a, Q b){
 Q connect(Q a, Q b){
   Q q = makeEdge(a->F(), b->p);
   splice(q, a->next()); splice(q->r(), b); return q;
-}
+} // 1418aa
 pair<Q, Q> rec(const vector<pll>& s){
   if(sz(s) <= 3){
     Q a = makeEdge(s[0], s[1]), b = makeEdge(s[1], s.back());
@@ -51,7 +51,7 @@ pair<Q, Q> rec(const vector<pll>& s){
   tie(B, rb) = rec({s.end() - half, s.end()});
   while((cr(B->p, H(A)) < 0 && (A = A->next())) ||
         (cr(A->p, H(B)) > 0 && (B = B->r()->o)));
-  Q base = connect(B->r(), A);
+  Q base = connect(B->r(), A); // e8baa9
   if(A->p==ra->p) ra = base->r(); if(B->p==rb->p) rb = base;
 #define DEL(e, init, dir) Q e = init->dir; if(valid(e)) \
     while(circ(e->dir->F(), H(base), e->F())){ \
@@ -67,7 +67,7 @@ pair<Q, Q> rec(const vector<pll>& s){
     else base = connect(base->r(), LC->r());
   }
   return {ra, rb};
-}
+} // 1b3516
 #undef H
 #undef valid
 #undef DEL
@@ -82,5 +82,5 @@ vector<pll> triangulate(vector<pll> pts){
   ADD; pts.clear();
   while(qi < sz(q)) if(!(e = q[qi++])->mark) ADD;
   return pts;
-}
+} // 0b0615
 #undef ADD

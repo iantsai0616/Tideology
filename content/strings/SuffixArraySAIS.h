@@ -21,7 +21,7 @@ struct SAIS {
     rep(i, 0, lim + 1){
       sumS[i] += sumL[i];
       if(i < lim) sumL[i + 1] += sumS[i];
-    }
+    } // 84ed7f
     auto induce = [&](const vi &lms){
       fill(all(ret), -1);
       vi buf = sumS;
@@ -36,7 +36,7 @@ struct SAIS {
         int x = ret[i] - 1;
         if(x >= 0 && ls[x]) ret[--buf[s[x] + 1]] = x;
       }
-    };
+    }; // adbae7
     vi id(n + 1, -1), lms;
     rep(i, 1, n) if(!ls[i - 1] && ls[i]) id[i] = sz(lms), lms.pb(i);
     induce(lms);
@@ -59,7 +59,7 @@ struct SAIS {
       induce(ord);
     }
     return ret;
-  }
+  } // 2f0c1a
   SAIS(string s){
     int n = sz(s), k = 0;
     vi a(n + 1), rk(n + 1);
@@ -73,4 +73,4 @@ struct SAIS {
       lcp[rk[i]] = k;
     }
   }
-};
+}; // 51bd60

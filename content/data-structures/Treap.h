@@ -22,7 +22,7 @@ void Node::recalc(){ c = cnt(l) + cnt(r) + 1; }
 
 template<class F> void each(Node* n, F f){
   if(n){ each(n->l, f); f(n->val); each(n->r, f); }
-}
+} // 38c284
 
 pair<Node*, Node*> split(Node* n, int k){
   if(!n) return {};
@@ -37,7 +37,7 @@ pair<Node*, Node*> split(Node* n, int k){
     n->recalc();
     return {n, R};
   }
-}
+} // e8be20
 
 Node* merge(Node* l, Node* r){
   if(!l) return r;
@@ -49,7 +49,7 @@ Node* merge(Node* l, Node* r){
     r->l = merge(l, r->l);
     return r->recalc(), r;
   }
-}
+} // 1594e3
 
 Node* ins(Node* t, Node* n, int pos){
   auto [l, r] = split(t, pos);
@@ -62,4 +62,4 @@ void move(Node*& t, int l, int r, int k){
   tie(a, b) = split(t, l); tie(b, c) = split(b, r - l);
   if(k <= l) t = merge(ins(a, b, k), c);
   else t = merge(a, ins(c, b, k - r));
-}
+} // e8cbff

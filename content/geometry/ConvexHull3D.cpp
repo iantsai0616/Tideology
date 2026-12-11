@@ -18,7 +18,7 @@ convex_hull_3D(const vector<Point> &_P): res(), P(_P) {
       : k < 3 ? abs2(cross3(P[j], P[0], P[1]))
       : volume(P[0], P[1], P[2], P[j]))) break;
     if (j >= n) return; else swap(P[k], P[j]);
-  }
+  } // 53f5fa
   vector<vector<int>> flag(n, vector<int>(n));
   res.emplace_back(0, 1, 2); res.emplace_back(2, 1, 0);
   for (int i = 3; i < n; ++i) {
@@ -38,7 +38,7 @@ convex_hull_3D(const vector<Point> &_P): res(), P(_P) {
     }
     res = next;
   }
-}
+} // 75532d
 bool same(Face s, Face t) {
   if (sgn(volume(P[s.a], P[s.b], P[s.c], P[t.a])) != 0) return 0;
   if (sgn(volume(P[s.a], P[s.b], P[s.c], P[t.b])) != 0) return 0;
@@ -56,7 +56,7 @@ double get_volume() {
   for (auto f : res)
     ans += volume(Point(0, 0, 0), P[f.a], P[f.b], P[f.c]);
   return fabs(ans / 6);
-}
+} // 930224
 double get_dis(Point p, Face f) {
   Point p1 = P[f.a], p2 = P[f.b], p3 = P[f.c];                    
   double a = (p2.y - p1.y) * (p3.z - p1.z) - (p2.z - p1.z) * (p3.y - p1.y); 
@@ -65,7 +65,7 @@ double get_dis(Point p, Face f) {
   double d = 0 - (a * p1.x + b * p1.y + c * p1.z); 
   return fabs(a * p.x + b * p.y + c * p.z + d) / sqrt(a * a + b * b + c * c);                    
 }
-};
+}; // 2567fe
 // n^2 delaunay: facets with negative z normal of
 // convexhull of (x, y, x^2 + y^2), use a pseudo-point
 // (0, 0, inf) to avoid degenerate case

@@ -15,7 +15,7 @@ struct SCC{
   void add_edge(int u, int v){
     g[u].pb(v);
     rg[v].pb(u);
-  }
+  } // f6d818
   int build(){
     vi it(n), order, st;
     vector<bool>vis(n);
@@ -32,7 +32,7 @@ struct SCC{
           if(!vis[v]) vis[v] = 1, st.pb(v);
         }
       }
-    }
+    } // 8fe9b3
     cnt = 0;
     sccid.assign(n, -1);
     reverse(all(order));
@@ -50,4 +50,4 @@ struct SCC{
     for(int &x : sccid) x = cnt - 1 - x;
     return cnt;
   }
-};
+}; // 93b703

@@ -32,7 +32,7 @@ struct CostScalingMCMF{
     cost *= N;
     ed[from].push_back(edge{from, to, sz(ed[to]), cap, cost, 0});
     ed[to].push_back(edge{to, from, sz(ed[from]) - 1, 0, -cost, 0});
-  }
+  } // b29956
   ll residual(edge &e){
     return e.cap - e.flow;
   }
@@ -57,7 +57,7 @@ struct CostScalingMCMF{
     }
     assert(ptr[v] != -1);
     pi[v] = best - eps;
-  }
+  } // 58a2d2
   void refine(ll eps){
     fill(all(excess), 0);
     fill(all(ptr), 0);
@@ -94,7 +94,7 @@ struct CostScalingMCMF{
         }
       }
     }
-  }
+  } // 6a43cb
   ll maxFlow(int s, int t){
     vi level(N), work(N);
     auto bfs = [&](){
@@ -133,7 +133,7 @@ struct CostScalingMCMF{
       while(ll fl = dfs(dfs, s, CS_INF)) flow += fl;
     }
     return flow;
-  }
+  } // 1ad4e2
   pair<ll, ll> maxflow(int s, int t){
     // Find any max flow, then reduce cost by circulation.
     ll totflow = s == t ? 0 : maxFlow(s, t);
@@ -156,4 +156,4 @@ struct CostScalingMCMF{
     }
     return {totflow, (ll)(totcost / 2 / N)};
   }
-};
+}; // 169ff7

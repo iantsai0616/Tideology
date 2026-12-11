@@ -28,7 +28,7 @@ struct LPSolver{
     rep(j, 0, n) N[j] = j, D[m][j] = -c[j];
     N[n] = -1;
     D[m + 1][n] = 1;
-  }
+  } // 343602
   void pivot(int r, int s){
     T *a = D[r].data(), inv = 1 / a[s];
     rep(i, 0, m + 2) if(i != r and abs(D[i][s]) > eps){
@@ -40,7 +40,7 @@ struct LPSolver{
     rep(i, 0, m + 2) if(i != r) D[i][s] *= -inv;
     D[r][s] = inv;
     swap(B[r], N[s]);
-  }
+  } // 4bde0c
   bool simplex(int phase){
     int x = m + phase - 1;
     for(;;){
@@ -56,7 +56,7 @@ struct LPSolver{
       if(r == -1) return 0;
       pivot(r, s);
     }
-  }
+  } // 9bd72b
   pair<T, vd> solve(){
     int r = 0;
     rep(i, 1, m) if(D[i][n + 1] < D[r][n + 1]) r = i;
@@ -74,4 +74,4 @@ struct LPSolver{
     rep(i, 0, m) if(B[i] < n) x[B[i]] = D[i][n + 1];
     return {ok ? D[m][n + 1] : inf, x};
   }
-};
+}; // 15fa7b

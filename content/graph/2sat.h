@@ -32,7 +32,7 @@ struct TwoSat {
     gr[f].push_back(j^1);
     gr[j].push_back(f^1);
   }
-  void setValue(int x){ either(x, x); }
+  void setValue(int x){ either(x, x); } // cbc333
 
   void atMostOne(const vi& li){ // (optional)
     if(sz(li) <= 1) return;
@@ -45,7 +45,7 @@ struct TwoSat {
       cur = ~next;
     }
     either(cur, ~li[1]);
-  }
+  } // 10f2ea
 
   bool solve(){
     vector<vi> rg(2*N); vi vis(2*N), ord, comp(2*N, -1);
@@ -59,7 +59,7 @@ struct TwoSat {
           if(!vis[v]) vis[v] = 1, st.pb({v, 0});
         }else ord.pb(u), st.pop_back();
       }
-    }
+    } // 2f615b
     int c = 0;
     for(int oi = sz(ord); oi--;){
       int s = ord[oi]; if(comp[s] != -1) continue;
@@ -77,4 +77,4 @@ struct TwoSat {
     }
     return 1;
   }
-};
+}; // ebb8e1

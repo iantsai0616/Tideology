@@ -32,7 +32,7 @@ struct GeneralMatching {
       rematch(nx[p].F, nx[p].S);
       rematch(nx[p].S, nx[p].F);
     }
-  }
+  } // b81e1d
   bool augment(){
     even[st] = st; groupBuf[st] = -1; nx[st] = {-1, -1};
     queue<int> q; q.push(st);
@@ -70,7 +70,7 @@ struct GeneralMatching {
       }
     }
     return 0;
-  }
+  } // 5cbceb
   pair<int, vi> calc(){
     fill(all(mt), -1); fill(all(even), -1); fill(all(groupBuf), 0);
     int ans = 0;
@@ -80,4 +80,4 @@ struct GeneralMatching {
     }
     return {ans, mt};
   }
-};
+}; // 1d353b

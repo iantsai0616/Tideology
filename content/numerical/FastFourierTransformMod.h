@@ -20,7 +20,7 @@ template<int P, int G> void ntt(vl& a, bool inv){
     for(; j&bit; bit >>= 1) j ^= bit;
     j ^= bit;
     if(i < j) swap(a[i], a[j]);
-  }
+  } // 1016fd
   for(int len = 2; len <= n; len <<= 1){
     ll wl = pw<P>(G, (P-1)/len);
     if(inv) wl = pw<P>(wl, P-2);
@@ -36,7 +36,7 @@ template<int P, int G> void ntt(vl& a, bool inv){
     ll ni = pw<P>(n, P-2);
     for(ll &x : a) x = x*ni%P;
   }
-}
+} // aea3d3
 template<int P, int G> vl conv(const vl& a, const vl& b, int n, int s){
   vl x(n), y(n);
   rep(i, 0, sz(a)) x[i] = a[i]%P;
@@ -46,7 +46,7 @@ template<int P, int G> vl conv(const vl& a, const vl& b, int n, int s){
   ntt<P, G>(x, 1); x.resize(s);
   return x;
 }
-}
+} // cba116
 
 template<int M> vl convMod(const vl& a, const vl& b){
   if(a.empty() || b.empty()) return {};
@@ -65,4 +65,4 @@ template<int M> vl convMod(const vl& a, const vl& b){
     ret[i] = (x[i]+(__int128)p0*b1+(__int128)p01*b2)%M;
   }
   return ret;
-}
+} // bb5b37

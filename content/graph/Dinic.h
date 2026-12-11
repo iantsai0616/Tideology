@@ -23,7 +23,7 @@ struct Dinic{
   void addEdge(int a, int b, ll c, ll rcap = 0){
     adj[a].push_back({b, sz(adj[b]), c, c});
     adj[b].push_back({a, sz(adj[a]) - 1, rcap, rcap});
-  }
+  } // a45d7e
   ll dfs(int v, int t, ll f){
     if(v == t || !f) return f;
     for(int &i = ptr[v]; i < sz(adj[v]); i++){
@@ -35,7 +35,7 @@ struct Dinic{
         }
     }
     return 0;
-  }
+  } // 7d8be8
   ll calc(int s, int t){
     ll flow = 0; q[0] = t; // BFS from t: no dead ends in dfs
     rep(L, 0, 31) do { // 'int L=30' maybe faster for random data
@@ -52,4 +52,4 @@ struct Dinic{
     return flow;
   }
   bool leftOfMinCut(int a){ return lvl[a] == 0; }
-};
+}; // fa9f49

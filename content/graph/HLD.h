@@ -3,7 +3,7 @@
  * Date: 2020-01-12
  * License: CC0
  * Source: https://codeforces.com/blog/entry/53170, https://github.com/bqi343/USACO/blob/master/Implementations/content/graphs%20(12)/Trees%20(10)/HLD%20(10.3).h
- * Description: Heavy-light decomposition, root 0, adj = undirected adjacency list (recursive).
+ * Description: Heavy-light decomposition, root 0, adj = undirected adjacency list (no recursion).
  *  Path/subtree add and max query; VALS\_EDGES: edge (v, par[v]) is stored at v.
  *  Needs segtree Node (not printed): new Node(0, N), add(l, r, x), query(l, r) = max on
  *  [l, r), const inf.
@@ -23,23 +23,23 @@ template <bool VALS_EDGES> struct HLD {
   Node *tree;
   HLD(vector<vi> adj_)
     : N(sz(adj_)), adj(adj_), par(N, -1), siz(N, 1),
-      rt(N), pos(N), tree(new Node(0, N)){ dfsSz(0); dfsHld(0); }
-  void dfsSz(int v){
-    for(int& u : adj[v]){
-      adj[u].erase(find(all(adj[u]), v));
-      par[u] = v;
-      dfsSz(u);
-      siz[v] += siz[u];
-      if(siz[u] > siz[adj[v][0]]) swap(u, adj[v][0]);
+      rt(N), pos(N), tree(new Node(0, N)){
+    vi q{0}; // BFS order, no recursion
+    rep(i, 0, N) for(int u : adj[q[i]]){
+      par[u] = q[i]; q.pb(u);
+      adj[u].erase(find(all(adj[u]), q[i]));
     }
-  }
-  void dfsHld(int v){
-    pos[v] = tim++;
-    for(int u : adj[v]){
-      rt[u] = (u == adj[v][0] ? rt[v] : u);
-      dfsHld(u);
+    for(int i = N; --i > 0;){
+      int v = q[i], p = par[v]; siz[p] += siz[v];
+      if(siz[v] > siz[adj[p][0]])
+        swap(*find(all(adj[p]), v), adj[p][0]);
     }
-  }
+    for(vi st{0}; sz(st);){
+      int v = st.back(); st.pop_back(); pos[v] = tim++;
+      for(int i = sz(adj[v]); i--; st.pb(adj[v][i]))
+        rt[adj[v][i]] = i ? adj[v][i] : rt[v];
+    }
+  } // 1c9535
   template <class B> void process(int u, int v, B op){
     for(;; v = par[rt[v]]){
       if(pos[u] > pos[v]) swap(u, v);
@@ -50,7 +50,7 @@ template <bool VALS_EDGES> struct HLD {
   }
   void modifyPath(int u, int v, ll val){
     process(u, v, [&](int l, int r){ tree->add(l, r, val); });
-  }
+  } // c9aedc
   ll queryPath(int u, int v){ // Modify depending on problem
     ll res = -inf;
     process(u, v, [&](int l, int r){
@@ -61,4 +61,4 @@ template <bool VALS_EDGES> struct HLD {
   ll querySubtree(int v){ // modifySubtree is similar
     return tree->query(pos[v] + VALS_EDGES, pos[v] + siz[v]);
   }
-};
+}; // a42dcc

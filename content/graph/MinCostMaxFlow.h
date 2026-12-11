@@ -26,7 +26,7 @@ struct MCMF{
     if(from == to) return;
     ed[from].push_back(edge{from, to, sz(ed[to]), cap, cost, 0});
     ed[to].push_back(edge{to, from, sz(ed[from]) - 1, 0, -cost, 0});
-  }
+  } // 5b3d0b
   void path(int s){
     fill(all(seen), 0);
     fill(all(dist), MCMF_INF);
@@ -61,7 +61,7 @@ struct MCMF{
         pi[i] = min(pi[i] + dist[i], MCMF_INF);
       }
     }
-  }
+  } // 783bb0
   pair<ll, ll> maxflow(int s, int t){
     ll totflow = 0, totcost = 0;
     while(path(s), seen[t]){
@@ -81,7 +81,7 @@ struct MCMF{
       }
     }
     return {totflow, totcost / 2};
-  }
+  } // 910e06
   // Negative edges: run setpi(s); rerun after changing source or flow.
   // Negative cycles: use CostScalingMCMF.
   void setpi(int s){
@@ -103,4 +103,4 @@ struct MCMF{
     }
     assert(it >= 0); // negative cost cycle
   }
-};
+}; // 1b0c71

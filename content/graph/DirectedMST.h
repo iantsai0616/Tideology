@@ -16,9 +16,9 @@
 #include "../data-structures/UnionFindRollback.h"
 
 struct Edge { int a, b; ll w; };
-struct Node { /// lazy skew heap node
+struct Hp { /// lazy skew heap node
   Edge key;
-  Node *l, *r;
+  Hp *l, *r;
   ll delta;
   void prop(){
     key.w += delta;
@@ -28,25 +28,25 @@ struct Node { /// lazy skew heap node
   }
   Edge top(){ prop(); return key; }
 };
-Node *merge(Node *a, Node *b){
+Hp *merge(Hp *a, Hp *b){
   if(!a || !b) return a ?: b;
   a->prop(), b->prop();
   if(a->key.w > b->key.w) swap(a, b);
   swap(a->l, (a->r = merge(b, a->r)));
   return a;
-}
-void pop(Node*& a){ a->prop(); a = merge(a->l, a->r); }
+} // cc0a8e
+void pop(Hp*& a){ a->prop(); a = merge(a->l, a->r); }
 
 pair<ll, vi> dmst(int n, int r, vector<Edge>& g){
   RollbackUF uf(n);
-  vector<Node*> heap(n);
-  vector<Node> pool(sz(g));
+  vector<Hp*> heap(n);
+  vector<Hp> pool(sz(g));
   rep(i, 0, sz(g)) heap[g[i].b] = merge(heap[g[i].b], &(pool[i] = {g[i], 0, 0, 0}));
   ll res = 0;
   vi seen(n, -1), path(n), par(n);
   seen[r] = r;
   vector<Edge> Q(n), in(n, {-1, -1, 0});
-  deque<tuple<int, int, vector<Edge>>> cycs;
+  deque<tuple<int, int, vector<Edge>>> cycs; // 91af38
   rep(s, 0, n){
     int u = s, qi = 0, w;
     while(seen[u] < 0){
@@ -56,7 +56,7 @@ pair<ll, vi> dmst(int n, int r, vector<Edge>& g){
       Q[qi] = e, path[qi++] = u, seen[u] = s;
       res += e.w, u = uf.find(e.a);
       if(seen[u] == s){ /// found cycle, contract
-        Node* cyc = 0;
+        Hp* cyc = 0;
         int end = qi, time = uf.time();
         do cyc = merge(cyc, heap[w = path[--qi]]);
         while(uf.join(u, w));
@@ -65,7 +65,7 @@ pair<ll, vi> dmst(int n, int r, vector<Edge>& g){
       }
     }
     rep(i, 0, qi) in[uf.find(Q[i].b)] = Q[i];
-  }
+  } // 6425a8
 
   for(auto& [u, t, comp] : cycs){ // restore sol (optional)
     uf.rollback(t);
@@ -75,4 +75,4 @@ pair<ll, vi> dmst(int n, int r, vector<Edge>& g){
   }
   rep(i, 0, n) par[i] = in[i].a;
   return {res, par};
-}
+} // 5b3437
