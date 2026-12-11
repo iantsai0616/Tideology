@@ -1,9 +1,6 @@
 \chapter{Number theory}
 
 \section{Modular arithmetic}
-    \subsection{Nice Primes}
-	For NTT, $m = 9223372036737335297 = 549755813881 \times 2^{24} + 1, g=3$ (very close to long long limit $2^{63} - 1$)
-    For hashing we can also use $\mathit{MOD} = 1000000000000000003, 1000000000000000009, \mathit{BASE} = 911382323$
 	\kactlimport{ModularArithmetic.h}
 	\kactlimport{ModInverse.h}
 	% \kactlimport{ModPow.h}
@@ -39,9 +36,9 @@
  All triples: $a=k(m^2-n^2)$, $b=2kmn$, $c=k(m^2+n^2)$, $m>n>0$, $k>0$, $\gcd(m,n)=1$, $m\not\equiv n\pmod 2$.
 
 \section{Primes}
-	$p=962592769$ is such that $2^{21} \mid p-1$, which may be useful. For hashing
-	use 970592641 (31-bit number), 31443539979727 (45-bit), 3006703054056749
-	(52-bit). There are 78498 primes less than 1\,000\,000.
+	NTT: $962592769$ ($2^{21} \mid p-1$), $9223372036737335297 = 549755813881 \cdot 2^{24}+1$, $g=3$
+	(just below $2^{63}$). Hashing: 970592641 (30-bit), 31443539979727 (45-bit), 3006703054056749
+	(52-bit), $10^{18}+3$, $10^{18}+9$; base 911382323. There are 78498 primes less than 1\,000\,000.
 	Primitive roots exist modulo any prime power $p^a$, except for $p = 2, a > 2$, and there are $\phi(\phi(p^a))$ many.
 	For $p = 2, a > 2$, the group $\mathbb Z_{2^a}^\times$ is instead isomorphic to $\mathbb Z_2 \times \mathbb Z_{2^{a-2}}$.
 

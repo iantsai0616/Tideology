@@ -18,7 +18,7 @@ template<ll P, ll R> vl convP(NTT<P, R>& f, const vl& a, const vl& b, int n){
   rep(i, 0, n) x[i] = x[i] * y[i] % P;
   f(x, true);
   return x;
-} // 9f8242
+} // b3b378
 vl convMod(const vl& a, const vl& b, ll M){
   if(a.empty() || b.empty()) return {};
   const ll p0 = mod, p1 = 1004535809, p2 = 469762049; // all with root 3
