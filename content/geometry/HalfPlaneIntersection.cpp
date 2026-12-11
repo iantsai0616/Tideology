@@ -1,8 +1,8 @@
 /**
- * Description: Region strictly left of every Line $X \to Y$; add a
- *  bounding box. Returns sides CCW. cmp: PolarAngleComp.
+ * Description: Half-planes: Line (X, Y) = points strictly left of $X \to Y$; add a bounding box. Returns the
+ *  boundary lines CCW; corner k = intersect of h[k], h[k+1] (cyclic). sz(h) $< 3$: empty or zero
+ *  area. Uses PolarAngleComp.
  * Usage: auto h = halfPlaneInter(ls); // sz(h) < 3: empty
- *  corner: intersect(h[i].X, h[i].Y, h[j].X, h[j].Y), j=i+1
  * Time: O(N \log N)
  */
 pll area_pair(Line a, Line b) 

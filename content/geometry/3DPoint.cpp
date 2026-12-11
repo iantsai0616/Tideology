@@ -1,6 +1,7 @@
 /**
- * Description: area = 2$\times$triangle, volume = 6$\times$signed tetrahedron ($> 0$ if abc is CCW
- *  seen from d). rotate\_around: right-hand rule, axis via origin.
+ * Description: cross3(a, b, c) = (b - a) $\times$ (c - a). area = 2 $\times$ triangle. volume = 6 $\times$ signed
+ *  tetrahedron, $> 0$ iff abc is CCW seen from d. Point(pdd p) = (x, y, $x^2+y^2$). rotate\_around:
+ *  CCW seen from the axis tip (right-hand rule), axis through the origin.
  * Time: O(1) per operation
  */
 struct Point {

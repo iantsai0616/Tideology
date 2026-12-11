@@ -1,6 +1,7 @@
 /**
- * Description: Argmax over a cyclically unimodal sequence, e.g. cross(d, C[i]) on strictly convex
- *  C. pred(a, b) = a is strictly better than b.
+ * Description: Index in [0, n) of the max of a cyclically unimodal sequence, e.g. f(i) = cross(d, C[i]) on
+ *  strictly convex C (the vertex farthest left of direction d). pred(a, b) = a is strictly better
+ *  than b.
  * Usage: cyc_tsearch(n, [\&](int a, int b){return f(a)>f(b);})
  * Time: O(\log N)
  */

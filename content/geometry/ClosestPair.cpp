@@ -2,7 +2,7 @@
  * Author: Simon Lindholm
  * Source: KACTL ClosestPair.h, adapted to pair points
  * License: CC0
- * Description: Closest pair of points ($n \ge 2$) as indices.
+ * Description: Indices \{i, j\} (i $\ne$ j) of a closest pair in v ($n \ge 2$; duplicates give distance 0).
  * Usage: auto [i, j] = closestPair(pts); // vector<pll>
  * Time: O(n \log n)
  * Status: stress-tested, Library Checker closest\_pair

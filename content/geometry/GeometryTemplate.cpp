@@ -1,6 +1,15 @@
 /**
- * Description: pll exact for $|x| \le 10^9$, pdd: eps. ori $= 1$ iff c is left of $a \to
- *  b$. intersect: lines p1p2, p3p4 (not parallel). project/reflect of p3 on p1p2.
+ * Description: pll exact for $|x| \le 10^9$; pdd uses eps. Line = (X, Y) is the directed line $X \to Y$.\\
+ *  ori(a, b, c): 1 / 0 / -1 = c left of / on / right of the infinite line $a \to b$
+ *  (collinearity: ori = 0).\\
+ *  btw(p, a, b): p on the closed segment [a, b], endpoints included.\\
+ *  seg\_intersect(p1, p2, p3, p4): closed segments [p1, p2], [p3, p4] share a point (touching or
+ *  collinear overlap counts). seg\_strict\_intersect: they cross at one point inside both.\\
+ *  intersect(p1, p2, p3, p4): point of the infinite lines p1p2 and p3p4 (must not be parallel).\\
+ *  perp(v): v rotated $90^\circ$ CCW. projection / reflection(p1, p2, p3): foot / mirror image of p3
+ *  on the infinite line p1p2 (the point is the LAST argument).\\
+ *  linearTransformation(p0, p1, q0, q1, r): the rotation + scaling + shift taking p0 to q0 and p1 to
+ *  q1, applied to r.
  * Time: O(1) per operation
  */
 using ld = double;

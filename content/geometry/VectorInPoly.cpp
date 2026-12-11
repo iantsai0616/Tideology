@@ -1,6 +1,7 @@
 /**
- * Description: Does vector cur$\to$p point into CCW polygon prv, cur, nxt? strict = 1: along an
- *  edge is out, 0: in.
+ * Description: prv, cur, nxt: consecutive vertices of a CCW polygon. Does the ray cur$\to$p start into the
+ *  interior? strict = 1: along an edge is out, 0: in. btwangle: a$\to$p within angle b-a-c (CCW
+ *  from b, $\le 180^\circ$; strict: not on the sides).
  */
 // ori(a, b, c) >= 0, valid: "strict" angle from a-b to a-c
 bool btwangle(pll a, pll b, pll c, pll p, int strict) {

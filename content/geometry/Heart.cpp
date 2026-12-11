@@ -1,6 +1,6 @@
 /**
- * Description: Circumcenter, incenter, centroid, orthocenter of a nondegenerate triangle; radii in
- *  comments, s: perimeter.
+ * Description: Centers of a nondegenerate triangle: circum (R = abs(center - p0)), in (r = 2 $\cdot$ area /
+ *  perimeter), mass (centroid), orth.
  */
 pdd circenter(pdd p0, pdd p1, pdd p2) { // SCOPE HASH
   p1 = p1 - p0, p2 = p2 - p0; // radius = abs(center)

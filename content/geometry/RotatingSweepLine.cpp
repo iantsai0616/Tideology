@@ -1,7 +1,7 @@
 /**
- * Description: Skeleton over directions d = p[j] - p[i], CCW from +x (distinct points). At // do
- *  something, d = e[i].d and ord sorts points by cross(d, p) (pos is its inverse);
- *  pairs of this d are adjacent and swap next. Uses cmp.
+ * Description: Skeleton: rotates direction d through all p[j] - p[i] (distinct points), CCW starting from +x. At
+ *  // do something: d = e[i].d, ord = indices sorted by cross(d, p) ascending (pos = inverse); points
+ *  on a common line parallel to d are consecutive in ord and get reversed right after. Uses cmp.
  * Time: O(N^2 \log N)
  */
 struct Event {

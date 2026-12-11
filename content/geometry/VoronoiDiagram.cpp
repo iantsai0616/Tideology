@@ -1,6 +1,6 @@
 /**
- * Description: vec[u]: Lines with pts[u] on the left; halfPlaneInter(vec[u] + box) = cell of u.
- *  Needs Delaunay triangulate; points distinct, not all collinear.
+ * Description: vec[u]: bisectors of u's Delaunay edges as Lines with pts[u] on the left; halfPlaneInter(vec[u]
+ *  + box) = cell of u. Needs Delaunay; points distinct, not all collinear.
  * Usage: build_voronoi_line(n, pts); // pts *= 2 first; then |x| <= 1e9
  * Time: O(N \log N) for the lines
  */

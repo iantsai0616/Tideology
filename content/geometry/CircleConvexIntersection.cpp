@@ -1,5 +1,5 @@
 /**
- * Description: Area of circle (O, r) $\cap$ simple polygon (any orientation).
+ * Description: Area of disk (O, r) $\cap$ simple polygon (CW or CCW; need not be convex).
  * Usage: double a = areaPolyCircle(poly, O, r); // vector<pdd>
  * Time: O(N)
  */

@@ -1,6 +1,7 @@
 /**
- * Description: Tangents of c1, c2 (distinct centers): 0 or 2 segments \{p1 on c1, p2
- *  on c2\}. sign1 = 1 outer, -1 inner. c2.R = 0: from point c2.O.
+ * Description: Tangent lines of c1, c2 (distinct centers); sign1 = 1: outer, -1: inner. Returns 0 or 2 pairs
+ *  (p1 on c1, p2 on c2) = touch points; the first has p1 left of $c1.O \to c2.O$. Touching
+ *  circles: both pairs equal, p2 = another point on the line. c2.R = 0: tangents from point c2.O.
  * Time: O(1)
  */
 auto CCtang(Cir c1, Cir c2, int sign1){

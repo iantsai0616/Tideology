@@ -1,6 +1,6 @@
 /**
- * Description: Area of the union of simple CCW pll polygons (may be non-convex, overlap, share
- *  edges or repeat).
+ * Description: Area (not doubled) of the union of simple CCW pll polygons (may be non-convex, overlap, share edges
+ *  or repeat).
  * Usage: ld a = polyUnion(polys); // vector<vector<pll>>
  * Time: O(E^2 \log E), E = total number of edges
  */

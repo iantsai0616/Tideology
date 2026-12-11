@@ -1,5 +1,6 @@
 /**
- * Description: Exact: is q strictly inside the circumcircle of CCW triangle p (CW flips)? $|x| \le 10^9$.
+ * Description: Exact, $|x| \le 10^9$. Is q strictly inside the circumcircle of CCW triangle p? CW p: strictly
+ *  outside.
  * Usage: bool in = in_cc({a, b, c}, q);
  */
 // return q's relation with circumcircle of tri(p[0],p[1],p[2])

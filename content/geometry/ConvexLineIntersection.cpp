@@ -1,6 +1,8 @@
 /**
- * Description: Line $a \to b$ vs strictly convex CCW C; cases in comments, hits ordered along $a
- *  \to b$. Uses CycTsearch.
+ * Description: Infinite line $a \to b$ vs strictly convex CCW polygon C; edge i = C[i]C[i+1]. Returns
+ *  (-1, -1): no contact; (i, -1): touches vertex i only; (i, i): contains edge i; (i, j): crosses
+ *  edge i, then edge j, in order along $a \to b$ (going through vertex i counts as edge i); then
+ *  C[j+1..i] (cyclic) is the left side. Uses CycTsearch.
  * Usage: pii r = lineHull(a, b, C); // pll a, b
  * Time: O(\log N)
  */

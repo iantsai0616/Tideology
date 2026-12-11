@@ -1,6 +1,6 @@
 /**
- * Description: Tangents from p to strictly convex C: C is left of $p \to$ C[a] and right of $p \to$
- *  C[b]. Uses CycTsearch.
+ * Description: p strictly outside strictly convex C (CW or CCW). Returns indices (a, b): C is on or left of
+ *  $p \to$ C[a], on or right of $p \to$ C[b]. Uses CycTsearch.
  * Usage: auto [a, b] = get_tangent(C, p); // indices
  * Time: O(\log N)
  */

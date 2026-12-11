@@ -1,5 +1,6 @@
 /**
- * Description: Circle (c, r) $\cap$ line ab: 0, 1 or 2 points in order along $a \to b$.
+ * Description: Circle (c, r) $\cap$ infinite line ab ($a \ne b$; not a segment): 0, 1 (tangent) or 2 points,
+ *  in order along $a \to b$.
  * Time: O(1)
  */
 vector<pdd> circleLineIntersection(pdd c, double r, pdd a, pdd b) {

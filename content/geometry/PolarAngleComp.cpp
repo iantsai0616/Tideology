@@ -1,6 +1,6 @@
 /**
- * Description: Exact angle order, CCW from +x axis. Same direction: shorter first, or -1 if same =
- *  false. No zero vectors.
+ * Description: cmp(a, b) = 1 iff a is before b by exact angle in $[0, 2\pi)$ CCW from +x (+x first, -x at
+ *  $\pi$). Same direction: shorter first if same, else returns -1. No zero vectors.
  * Usage: sort(all(v), [](pll a, pll b){ return cmp(a, b); });
  */
 // -1: a // b (if same), 0/1: a < b

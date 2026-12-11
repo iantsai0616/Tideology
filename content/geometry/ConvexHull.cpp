@@ -1,6 +1,6 @@
 /**
- * Description: Strict convex hull (collinear points dropped) as indices into pts, CCW from the min
- *  (x, y) point. Duplicates are fine.
+ * Description: Indices into pts, CCW from the min (x, y) point; points on hull edges dropped. Duplicates are
+ *  fine; all points equal gives 1 index.
  * Usage: vi h = getConvexHull(pts); // vector<pll> pts
  * Time: O(N \log N)
  */

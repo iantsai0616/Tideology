@@ -1,6 +1,7 @@
 /**
- * Description: Lines $ax+by+c \le 0$ (LN(S, T): left of $S \to T$). In halfPlaneInter use LN as
- *  Line, x.dir() for x.Y - x.X, sort by cmp(a, b). $|a|, |b| \le 10^9$.
+ * Description: LN = \{$ax + by + c < 0$\}; LN(S, T) = left of $S \to T$. In halfPlaneInter: LN as Line, x.dir()
+ *  for x.Y - x.X, sort by cmp(a, b). Safe for $|a|, |b| \le 2\cdot10^9$, $|c| \le 2\cdot10^{18}$
+ *  (LN(S, T) with $|x| \le 10^9$ is ok).
  * Time: O(1) per operation
  */
 // replace corresponding functions in vector HPI

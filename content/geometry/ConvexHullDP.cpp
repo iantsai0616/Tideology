@@ -1,6 +1,7 @@
 /**
- * Description: Snippet (n distinct pts, cmp) for DP over strictly convex polygons:
- *  solve(b) scans edges i$\to$j by angle, CCW chains, lowest vertex b.
+ * Description: Snippet (n distinct pts, cmp) for DP over strictly convex polygons. solve(b): polygons with lowest
+ *  vertex b; edges $i \to j$ come by angle CCW from +x, so a CCW polygon is a chain in that order;
+ *  parallel ties never chain collinear points.
  * Time: O(N^3)
  */
 sort(all(pts), [&](pll x, pll y) {

@@ -1,6 +1,6 @@
 /**
- * Description: Is p in strictly convex polygon C (CW or CCW, no collinear vertices)? strict:
- *  boundary is outside.
+ * Description: Is p inside strictly convex polygon C (CW or CCW, no collinear vertices)? strict = true (default):
+ *  boundary is outside; false: boundary is inside. sz(C) $\le 2$: C is a point / segment.
  * Usage: PointInConvex(C, p, false); // boundary is inside
  * Time: O(\log N)
  */

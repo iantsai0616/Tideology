@@ -1,6 +1,6 @@
 /**
- * Description: Faces (a, b, c) of the 3D hull, CCW seen from outside, as indices into hull.P (=
- *  input with a few swaps). If all coplanar, res is empty.
+ * Description: Triangles (a, b, c), CCW seen from outside, as indices into hull.P (= input with a few swaps). A
+ *  flat face may be several triangles (polygon\_face\_num merges). All coplanar: res is empty.
  * Usage: convex_hull_3D hull(pts); for (auto f : hull.res) ...
  * Time: O(N^2), $8N^2$ bytes of memory
  */

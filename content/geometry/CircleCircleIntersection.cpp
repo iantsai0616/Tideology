@@ -1,6 +1,6 @@
 /**
- * Description: Intersection of circles a, b. False if none or same center; p1 is left of $a.O \to
- *  b.O$; tangent: p1 = p2.
+ * Description: Intersection points of circles a, b. Returns false if they do not meet or have the same center.
+ *  p1 is left of $a.O \to b.O$, p2 is right; tangent: p1 = p2.
  */
 bool CCinter(Cir a, Cir b, pdd &p1, pdd &p2) {
   pdd o1 = a.O, o2 = b.O;

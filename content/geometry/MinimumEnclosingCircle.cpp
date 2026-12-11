@@ -1,5 +1,5 @@
 /**
- * Description: Smallest circle containing all points (non-empty; shuffles pts). circumcenter needs
+ * Description: Smallest circle \{center, radius\} containing pts (non-empty; shuffles pts). circumcenter needs
  *  non-collinear points.
  * Usage: auto [c, r] = MinimumEnclosingCircle(pts); // pdd
  * Time: O(N) expected
