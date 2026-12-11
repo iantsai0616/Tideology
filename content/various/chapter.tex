@@ -15,11 +15,11 @@
 	\kactlimport{KnuthDP.h}
 	% \kactlimport{DivideAndConquerDP.h}
 
-\section{Debugging tricks}
-	\begin{itemize}
-		\item \verb@signal(SIGSEGV, [](int) { _Exit(0); });@ turns segfaults into WA; also SIGABRT, SIGFPE.
-		\item \verb@feenableexcept(29);@ kills on NaN, 0-div, inf, denormal.
-	\end{itemize}
+% \section{Debugging tricks}
+% 	\begin{itemize}
+% 		\item \verb@signal(SIGSEGV, [](int) { _Exit(0); });@ turns segfaults into WA; also SIGABRT, SIGFPE.
+% 		\item \verb@feenableexcept(29);@ kills on NaN, 0-div, inf, denormal.
+% 	\end{itemize}
 
 \section{Optimization tricks}
 	\subsection{Bit hacks}
@@ -33,7 +33,7 @@
 	% 		\item \lstinline{#pragma GCC optimize ("Ofast")} will make GCC auto-vectorize loops and optimizes floating points better.
 	% 		\item \lstinline{#pragma GCC optimize ("trapv")} kills the program on integer overflows (but is really slow).
 	% 	\end{itemize}
-	\kactlimport{FastMod.h}
+	% \kactlimport{FastMod.h}
 	% \kactlimport{FastInput.h}
 	% \kactlimport{BumpAllocator.h}
 	% \kactlimport{SmallPtr.h}
