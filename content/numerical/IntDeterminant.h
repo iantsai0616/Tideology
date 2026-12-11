@@ -1,29 +1,5 @@
 /**
- * Author: Unknown
- * Date: 2014-11-27
- * Source: somewhere on github
- * Description: Determinant mod any m (composite OK), $m^2 <$ 9e18.
- * Time: $O(N^3)$
- * Status: bruteforce-tested for N <= 3, mod <= 7
+ * Description: Merged into Determinant.h (det(a, m) for vector<vector<ll>>).
  */
 #pragma once
-
-ll det(vector<vector<ll>> a, ll mod){
-  int n = sz(a); ll ans = 1;
-  for(auto &r : a) for(ll &x : r) x = (x%mod+mod)%mod;
-  rep(i, 0, n){
-    rep(j, i+1, n){
-      while(a[j][i] != 0){ // gcd step
-        ll t = a[i][i] / a[j][i];
-        if(t){
-          rep(k, i, n) a[i][k] = (a[i][k]-a[j][k]*t)%mod;
-        }
-        swap(a[i], a[j]);
-        ans *= -1;
-      }
-    }
-    ans = ans * a[i][i] % mod;
-    if(!ans) return 0;
-  }
-  return (ans + mod) % mod;
-}
+#include "Determinant.h"

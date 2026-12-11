@@ -15,10 +15,22 @@ int main(){
     rep(i, 1, n) p[i]=rng()%i, g[i].pb(p[i]), g[p[i]].pb(i);
     for(int &x:a)x=rng()%100;
     vector<array<int, 2>> ask(q); for(auto &z:ask) z={(int)(rng()%n), (int)(rng()%n)};
-    ll sum=0; deque<int> path;
-    auto add=[&](int u, int e){sum+=a[u];if(e)path.pb(u);else path.push_front(u);};
-    auto del=[&](int u, int e){sum-=a[u];if(e){assert(path.back()==u);path.pop_back();}else{assert(path.front()==u);path.pop_front();}};
-    auto ans=moTree(ask, g, add, del, [&]{return sum;}, 0, max(1, (int)(n/sqrt(max(q, 1)))));
+    // technique from the description: Euler tour, toggle vertices, lca separately
+    vi st(n), en(n), tour, dep(n); int tm=0;
+    auto dfs=[&](auto self, int u, int f)->void { st[u]=tm++; tour.pb(u);
+      for(int v:g[u]) if(v!=f) dep[v]=dep[u]+1, self(self, v, u);
+      en[u]=tm++; tour.pb(u); };
+    dfs(dfs, 0, -1);
+    auto lca=[&](int u, int v){ while(u!=v){ if(dep[u]<dep[v]) swap(u, v); u=p[u]; } return u; };
+    ll sum=0; vi cnt(n); vector<pii> Q(q); vi extra(q, -1);
+    rep(i, 0, q){
+      int u=ask[i][0], v=ask[i][1]; if(st[u]>st[v]) swap(u, v);
+      int w=lca(u, v);
+      if(w==u) Q[i]={st[u], st[v]+1}; else Q[i]={en[u], st[v]+1}, extra[i]=w;
+    }
+    auto tog=[&](int i, int){ int u=tour[i]; sum+=(cnt[u]^=1) ? a[u] : -a[u]; };
+    auto res=mo(Q, tog, tog, [&]{return sum;}, max(1, (int)(2*n/sqrt(max(q, 1)))));
+    vector<ll> ans(q); rep(i, 0, q) ans[i]=res[i]+(extra[i]>=0 ? a[extra[i]] : 0);
     rep(i, 0, q){
       int u=ask[i][0], v=ask[i][1]; vi seen(n); ll want=0;
       for(int x=u;;x=p[x]){seen[x]=1;if(!x)break;}

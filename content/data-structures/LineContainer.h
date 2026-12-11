@@ -16,7 +16,6 @@ struct CL {
   bool operator<(const CL& o) const { return k < o.k; }
   bool operator<(ll x) const { return p < x; }
 };
-
 struct LineContainer : multiset<CL, less<>> {
   // (for doubles, use inf = 1/.0, div(a, b) = a/b)
   static const ll inf = LLONG_MAX;
