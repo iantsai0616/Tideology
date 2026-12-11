@@ -13,14 +13,14 @@ pair<pdd, ld> MinimumEnclosingCircle(vector<pdd> &pts){
 	pdd c = pts[0];
 	ld r = 0;
 	for(int i = 1; i < sz(pts); i++){
-		if(abs(pts[i] - c) <= r) continue;
+		if(abs(pts[i] - c) <= r + eps) continue;
 		c = pts[i]; r = 0;
 		for(int j = 0; j < i; j++){
-			if(abs(pts[j] - c) <= r) continue;
+			if(abs(pts[j] - c) <= r + eps) continue;
 			c = (pts[i] + pts[j]) / 2;
 			r = abs(pts[i] - c);
 			for(int k = 0; k < j; k++){
-				if(abs(pts[k] - c) > r)
+				if(abs(pts[k] - c) > r + eps)
 					tie(c, r) = circumcenter(pts[i], pts[j], pts[k]);
 			}
 		}

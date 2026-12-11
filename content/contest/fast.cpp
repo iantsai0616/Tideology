@@ -18,9 +18,9 @@ inline int R() {
   return a * s;
 }
 inline void W(int n) {
-  static char buf[20]; int p = 0;
-  if (n < 0) OB[OP++] = '-', n = -n;
-  do buf[p++] = '0' + n % 10, n /= 10; while (n);
+  static char buf[20]; int p = 0; unsigned u = n;
+  if (n < 0) OB[OP++] = '-', u = -u;
+  do buf[p++] = '0' + u % 10, u /= 10; while (u);
   while (p) OB[OP++] = buf[--p];
   if (OP > 65500) write(1, OB, OP), OP = 0;
 }
