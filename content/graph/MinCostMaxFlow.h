@@ -21,18 +21,17 @@ struct MCMF{
   vi seen;
   vector<ll>dist, pi;
   vector<edge*>par;
-  MCMF(int N_) : N(N_), ed(N_), seen(N_), dist(N_), pi(N_), par(N_){}
+  MCMF(int n) : N(n), ed(n), seen(n), dist(n), pi(n), par(n){}
   void addEdge(int from, int to, ll cap, ll cost){
     if(from == to) return;
-    ed[from].push_back(edge{from, to, sz(ed[to]), cap, cost, 0});
-    ed[to].push_back(edge{to, from, sz(ed[from]) - 1, 0, -cost, 0});
-  } // 5b3d0b
+    ed[from].push_back({from, to, sz(ed[to]), cap, cost, 0});
+    ed[to].push_back({to, from, sz(ed[from])-1, 0, -cost, 0});
+  } // c28b84
   void path(int s){
-    fill(all(seen), 0);
-    fill(all(dist), MCMF_INF);
-    fill(all(par), nullptr);
-    dist[s] = 0;
-    using PQ = __gnu_pbds::priority_queue<pair<ll, int>, greater<pair<ll, int>>>;
+    fill(all(seen), 0); fill(all(par), nullptr);
+    fill(all(dist), MCMF_INF); dist[s] = 0;
+    using P = pair<ll, int>;
+    using PQ = __gnu_pbds::priority_queue<P, greater<P>>;
     PQ pq;
     vector<PQ::point_iterator> its(N);
     pq.push({0, s});
@@ -61,7 +60,7 @@ struct MCMF{
         pi[i] = min(pi[i] + dist[i], MCMF_INF);
       }
     }
-  } // 783bb0
+  } // d487e4
   pair<ll, ll> maxflow(int s, int t){
     ll totflow = 0, totcost = 0;
     while(path(s), seen[t]){

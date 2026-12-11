@@ -31,8 +31,8 @@ struct Maxclique {
         int j=0, mx=1, mn=max<int>(sz(qmax)-sz(q)+1, 1);
         C[1].clear(), C[2].clear();
         for(auto v:T){
-          int k=1;
-          while(any_of(all(C[k]), [&](int i){return e[v.i][i];})) ++k;
+          int k=1; auto f=[&](int i){return e[v.i][i];};
+          while(any_of(all(C[k]), f)) ++k;
           if(k>mx) mx=k, C[mx+1].clear();
           if(k<mn) T[j++].i=v.i;
           C[k].pb(v.i);
@@ -43,9 +43,9 @@ struct Maxclique {
       } else if(sz(q)>sz(qmax)) qmax=q;
       q.pop_back(), R.pop_back();
     }
-  } // b49a94
-  vi maxClique(){ if(V.empty()) return {}; init(V), expand(V); return qmax; }
-  Maxclique(vb e_):e(e_), C(sz(e_)+2), steps(C.size()), old(steps){
+  } // 9fce7d
+  vi maxClique(){ if(sz(V)) init(V), expand(V); return qmax; }
+  Maxclique(vb e_):e(e_), C(sz(e)+2), steps(sz(C)), old(steps){
     rep(i, 0, sz(e)) V.pb({i});
   }
-}; // 62678d
+}; // 642fd9

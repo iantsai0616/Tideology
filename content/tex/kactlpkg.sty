@@ -165,10 +165,10 @@
     \fontencoding{T1}%
     \fontfamily{pcr}% Courier
     \selectfont
-    \string^%
+    \makebox[0.6em]{\string^}%
   \endgroup
 }
-\renewcommand*{\tilde}{\raise.17ex\hbox{$\scriptstyle\mathtt{\sim}$}}
+\renewcommand*{\tilde}{\makebox[0.6em]{\raise.17ex\hbox{$\scriptstyle\mathtt{\sim}$}}}
 
 % Fatter {} which are more distinguishable from ()
 % Makes pdf compile time 5-10% slower, but probably worth it still?
@@ -177,7 +177,7 @@
     \fontencoding{T1}%
     \fontfamily{pcr}% Courier
     \selectfont
-	\scalebox{1.5}[1]{\color{black!80}{\{}}%
+	\makebox[0.6em]{\scalebox{1.5}[1]{\color{black!80}{\{}}}%
   \endgroup
 }
 \newcommand*{\nicerbrace}{%
@@ -185,7 +185,7 @@
     \fontencoding{T1}%
     \fontfamily{pcr}% Courier
     \selectfont
-	\scalebox{1.5}[1]{\color{black!80}{\}}}%
+	\makebox[0.6em]{\scalebox{1.5}[1]{\color{black!80}{\}}}}%
   \endgroup
 }
 
@@ -207,6 +207,7 @@
 \lstset{inputencoding=utf8}
 \lstset{aboveskip=3pt}
 \lstset{belowskip=2pt}
+\lstset{columns=flexible,keepspaces=true} % italic comments keep natural width
 
 \lstdefinelanguage{raw}{} % Raw language, no keywords.
 

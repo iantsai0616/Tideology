@@ -8,10 +8,11 @@
  */
 #pragma once
 
-template<class T> pair<T, vi> hungarian(const vector<vector<T>> &C){
+template<class T>
+pair<T, vi> hungarian(const vector<vector<T>> &C){
   int i = sz(C), m = i ? sz(C[0]) : 0, c = 0, s, r;
-  vector<T> dist(m), pot(m); vi match(i), rev(m, -1), cols(m), pre(m);
-  T d = 0, nd, cost = 0;
+  vector<T> dist(m), pot(m); T d = 0, nd, cost = 0;
+  vi match(i), rev(m, -1), cols(m), pre(m);
   while(i--){
     rep(j, 0, m) dist[j] = C[i][j], cols[j] = j, pre[j] = i;
     for(s = 0;;){
@@ -20,7 +21,7 @@ template<class T> pair<T, vi> hungarian(const vector<vector<T>> &C){
         if(j == s or d > nd) d = nd, swap(cols[s], cols[j]);
       }
       if((r = rev[c = cols[s++]]) == -1) break;
-      rep(j, 0, m) if(dist[j] > (nd = C[r][j] - C[r][c] + dist[c]))
+      rep(j, 0, m) if(dist[j] > (nd = C[r][j]-C[r][c]+dist[c]))
         dist[j] = nd, pre[j] = r;
     }
     cost += dist[c];

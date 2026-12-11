@@ -15,6 +15,22 @@
 	\kactlimport{MinCut.h}
 	\kactlimport{GlobalMinCut.h}
 	\kactlimport{GomoryHu.h}
+	\subsection{Flow models}
+		\textbf{Lower bounds} $l \le f_e \le c$ on $u \to v$: edge cap $c-l$, $ex(v) \mathrel{+}= l$, $ex(u) \mathrel{-}= l$;
+		$S \to v$ cap $ex(v)$ if $>0$, else $v \to T$ cap $-ex(v)$. Feasible circulation iff maxflow$(S, T)$ fills every
+		$S$ edge; $f_e = l + $ flow. With $s, t$: add $t \to s$ cap $\infty$, check feasibility, let $F$ = flow on $t \to s$,
+		delete that edge; max $= F + $ maxflow$(s, t)$, min $= F - $ maxflow$(t, s)$ (never use the $S, T$ edges).
+		\textbf{Negative costs / cycles}: saturate each $u \to v$ with $w < 0$: cost $\mathrel{+}= c w$, add $v \to u$ (cap $c$, cost $-w$),
+		$ex(v) \mathrel{+}= c$, $ex(u) \mathrel{-}= c$ (excess as above), add $t \to s$ $(\infty, 0)$, MCMF$(S, T)$ (all costs $\ge 0$).
+		\textbf{Closure}: profit $p_v > 0$: $s \to v$ cap $p_v$, else $v \to t$ cap $-p_v$; $u$ needs $v$: $u \to v$ cap $\infty$
+		(or a penalty $w$ if $u$ is taken without $v$: cap $w$). Best $= \sum_{p_v > 0} p_v - $ mincut, take the $s$ side.
+		\textbf{Max density} $\frac{\sum w_e + \sum w_v}{|V'|}$: guess $g$, $K = \sum w$; $s \to v$ cap $K$,
+		$v \to t$ cap $K + 2g - \deg_w(v) - 2 w_v$, each edge both ways cap $w_e$; density $> g$ exists iff mincut $< K n$.
+		\textbf{Min weight edge cover} (bipartite): $\mu(v)$ = cheapest edge at $v$; answer $= \sum_v \mu(v) - $ max weight
+		matching with weights $\mu(u) + \mu(v) - w(u, v)$ (keep only positive ones).
+		\textbf{Dual}: for $\sum_u b_u = 0$, $\min_{p \in \mathbb{Z}^n} \sum_u b_u p_u + \sum_{u \to v} c_{uv} \max(0, p_v - p_u - w_{uv})$
+		$= -$(min cost flow where $u$ sends out $b_u$ net, edges $u \to v$ cap $c_{uv}$ cost $w_{uv}$); $c = \infty$ forces
+		$p_v - p_u \le w_{uv}$. No feasible flow: unbounded.
 
 \section{Matching}
 	\kactlimport{hopcroftKarp.h}
@@ -42,6 +58,7 @@
 	\kactlimport{MaximalCliques.h}
 	\kactlimport{MaximumClique.h}
 	\kactlimport{MaximumIndependentSet.h}
+	\kactlimport{C3C4.h}
 
 \section{Trees}
 	% \kactlimport{BinaryLifting.h}
@@ -51,6 +68,7 @@
 	\kactlimport{HLD.h}
 	\kactlimport{LinkCutTree.h}
 	\kactlimport{DirectedMST.h}
+	\kactlimport{TreeHash.h}
 
 \section{Math}
 	\subsection{Number of Spanning Trees}
@@ -76,3 +94,14 @@
 		is a PEO iff $G$ is chordal. Verify: $u$ = earliest later nbr of $v$, then all later nbrs of $v$ are in $N[u]$.
 		With a PEO: $\omega = \max_v(1 + \#\text{later nbrs})$; greedy colouring in reverse PEO gives $\chi = \omega$;
 		greedy pick in PEO order gives a max independent set, $\alpha$ = min clique cover.
+
+	\subsection{Matchings, covers, paths}
+		\textbf{Tutte matrix}: $T_{ij} = x_{ij}$, $T_{ji} = -x_{ij}$ for each edge $i < j$ ($x$ random mod $p$), else 0:
+		max matching $= \mathrm{rank}(T)/2$ w.h.p.\ (error $\le n/p$). \textbf{König} (bipartite): max matching $=$ min
+		vertex cover; max independent set $= n -$ matching; no isolated vertex: min edge cover $= n -$ matching.
+		\textbf{Path cover} of a DAG: min vertex-disjoint paths $= n -$ max matching on edges $u_{out} \to v_{in}$; paths may share
+		vertices: do it on the transitive closure. \textbf{Dilworth}: min chains covering a poset $=$ max antichain;
+		\textbf{Mirsky}: min antichains $=$ longest chain.
+		\textbf{LGV}: DAG, sources $a_i$, sinks $b_i$, $M_{ij} = \#$paths $a_i \to b_j$ (or weight sum):
+		$\det M = \sum_\sigma \mathrm{sgn}(\sigma) \cdot \#$(vertex-disjoint systems $a_i \to b_{\sigma(i)}$), $=$ the number of
+		disjoint systems when only $\sigma = \mathrm{id}$ is possible (e.g.\ ordered on a grid).

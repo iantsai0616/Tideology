@@ -8,20 +8,21 @@
  */
 #pragma once
 
-vector<ll> kShortest(int n, vector<array<ll, 3>>& E, int s, int t, int k){
-  const ll INF = LLONG_MAX / 4;
-  vector<vector<pii>> R(n), out(n);
-  rep(i, 0, sz(E)) R[E[i][1]].pb({E[i][0], i}), out[E[i][0]].pb({E[i][1], i});
+vector<ll> kShortest(int n, vector<array<ll, 3>>& E,
+    int s, int t, int k){
+  const ll INF = LLONG_MAX/4; vector<vector<pii>> R(n), out(n);
+  rep(i, 0, sz(E)) R[E[i][1]].pb({E[i][0], i}),
+    out[E[i][0]].pb({E[i][1], i});
   vector<ll> d(n, INF); vi par(n, -1), ord;
-  typedef pair<ll, int> T; priority_queue<T, vector<T>, greater<T>> pq;
-  pq.push({d[t] = 0, t});
-  while(sz(pq)){
+  typedef pair<ll, int> T;
+  priority_queue<T, vector<T>, greater<T>> pq;
+  for(pq.push({d[t] = 0, t}); sz(pq);){
     auto [du, u] = pq.top(); pq.pop();
     if(du > d[u]) continue;
     ord.pb(u);
     for(auto [v, i] : R[u]) if(du + E[i][2] < d[v])
       d[v] = du + E[i][2], par[v] = i, pq.push({d[v], v});
-  } // 13dc44
+  } // 31cc79
   struct Node { ll key; int32_t to, l, r, rk; };
   vector<Node> h(1); vi H(n);
   auto merge = [&](auto&& self, int a, int b) -> int {
@@ -44,10 +45,10 @@ vector<ll> kShortest(int n, vector<array<ll, 3>>& E, int s, int t, int k){
     priority_queue<T, vector<T>, greater<T>> q;
     if(H[s]) q.push({d[s] + h[H[s]].key, H[s]});
     while(sz(q) && sz(res) < k){
-      auto [c, x] = q.top(); q.pop(); res.pb(c);
-      for(int y : {h[x].l, h[x].r}) if(y) q.push({c - h[x].key + h[y].key, y});
-      if(int y = H[h[x].to]) q.push({c + h[y].key, y});
+      auto [c, x] = q.top(); q.pop(); res.pb(c); c -= h[x].key;
+      for(int y:{h[x].l, h[x].r}) if(y) q.emplace(c+h[y].key,y);
+      if(int y = H[h[x].to]) q.push({c+h[x].key+h[y].key, y});
     }
   }
   res.resize(k, -1); return res;
-} // 6270a9
+} // ca35aa

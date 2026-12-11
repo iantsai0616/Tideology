@@ -10,17 +10,16 @@
 #pragma once
 
 struct GeneralMatching {
-  int n, st;
-  vector<vi> g;
-  vi mt, even, groupBuf;
-  vector<pii> nx;
-  GeneralMatching(int n_) : n(n_), g(n_), mt(n_), even(n_), groupBuf(n_), nx(n_){}
+  int n, st; vector<vi> g;
+  vi mt, even, gb; vector<pii> nx;
+  GeneralMatching(int N): n(N), g(N), mt(N), even(N), gb(N),
+    nx(N){}
   void addEdge(int a, int b){
     g[a].pb(b); g[b].pb(a);
   }
   int group(int x){
-    if(groupBuf[x] == -1 || even[groupBuf[x]] != st) return groupBuf[x];
-    return groupBuf[x] = group(groupBuf[x]);
+    if(gb[x] == -1 || even[gb[x]] != st) return gb[x];
+    return gb[x] = group(gb[x]);
   }
   void rematch(int p, int b){
     int d = mt[p]; mt[p] = b;
@@ -32,9 +31,9 @@ struct GeneralMatching {
       rematch(nx[p].F, nx[p].S);
       rematch(nx[p].S, nx[p].F);
     }
-  } // b81e1d
+  } // 03a666
   bool augment(){
-    even[st] = st; groupBuf[st] = -1; nx[st] = {-1, -1};
+    even[st] = st; gb[st] = -1; nx[st] = {-1, -1};
     queue<int> q; q.push(st);
     while(!q.empty()){
       int a = q.front(); q.pop();
@@ -58,21 +57,21 @@ struct GeneralMatching {
           }
           for(int v : {group(a), group(b)}){
             while(v != z){
-              q.push(v); even[v] = st; groupBuf[v] = z;
+              q.push(v); even[v] = st; gb[v] = z;
               v = group(nx[mt[v]].F);
             }
           }
         }else if(even[mt[b]] != st){
           even[mt[b]] = st; nx[b] = {-1, -1};
-          nx[mt[b]] = {a, -1}; groupBuf[mt[b]] = b;
+          nx[mt[b]] = {a, -1}; gb[mt[b]] = b;
           q.push(mt[b]);
         }
       }
     }
     return 0;
-  } // 5cbceb
+  } // 42d081
   pair<int, vi> calc(){
-    fill(all(mt), -1); fill(all(even), -1); fill(all(groupBuf), 0);
+    fill(all(mt), -1); fill(all(even), -1); fill(all(gb), 0);
     int ans = 0;
     rep(i, 0, n){
       st = i;
@@ -80,4 +79,4 @@ struct GeneralMatching {
     }
     return {ans, mt};
   }
-}; // 1d353b
+}; // 5b4ee9

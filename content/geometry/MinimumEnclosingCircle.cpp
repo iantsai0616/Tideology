@@ -5,13 +5,13 @@
  * Time: O(N) expected
  */
 pair<pdd, ld> circumcenter(pdd A, pdd B, pdd C){
-	pdd b = C - A, c = B - A, o = A + perp(b * abs2(c) - c * abs2(b)) / cross(b, c) / 2;
+	pdd b = C - A, c = B - A;
+	pdd o = A + perp(b * abs2(c) - c * abs2(b)) / cross(b, c) / 2;
 	return {o, abs(o - A)};
 }
 pair<pdd, ld> MinimumEnclosingCircle(vector<pdd> &pts){
 	shuffle(all(pts), mt19937(1));
-	pdd c = pts[0];
-	ld r = 0;
+	pdd c = pts[0]; ld r = 0;
 	for(int i = 1; i < sz(pts); i++){
 		if(abs(pts[i] - c) <= r + eps) continue;
 		c = pts[i]; r = 0;

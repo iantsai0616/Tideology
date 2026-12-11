@@ -41,9 +41,9 @@ struct SCC{
       st.pb(s);
       sccid[s] = cnt;
       while(sz(st)){
-        int u = st.back();
-        st.pop_back();
-        for(int v : rg[u]) if(sccid[v] == -1) sccid[v] = cnt, st.pb(v);
+        int u = st.back(); st.pop_back();
+        for(int v : rg[u]) if(sccid[v] == -1)
+          sccid[v] = cnt, st.pb(v);
       }
       cnt++;
     }

@@ -20,7 +20,7 @@ void rotatingSweepLine(const vector<pll> &p) {
   vector<int> ord(n), pos(n);
   iota(all(ord), 0);
   sort(all(ord), [&](int i, int j) { // initial order
-      return p[i].Y != p[j].Y ? p[i].Y < p[j].Y : p[i].X < p[j].X; });
+      return pll(p[i].Y, p[i].X) < pll(p[j].Y, p[j].X); });
   for (int i = 0; i < n; i++) pos[ord[i]] = i;
   // initialize
   for (int i = 0, j = 0; i < sz(e); i = j) {
@@ -29,7 +29,7 @@ void rotatingSweepLine(const vector<pll> &p) {
     for (; j < sz(e) && !(e[i] < e[j]); j++)
       tmp.pb(pii(e[j].u, e[j].v));
     sort(all(tmp), [&](pii x, pii y){
-        return pii(pos[x.F], pos[x.S]) < pii(pos[y.F], pos[y.S]); });
+      return pii(pos[x.F],pos[x.S])<pii(pos[y.F],pos[y.S]); });
     for (auto [x, y] : tmp) // pos[x] + 1 == pos[y]
       tie(ord[pos[x]], ord[pos[y]], pos[x], pos[y]) = 
         make_tuple(ord[pos[y]], ord[pos[x]], pos[y], pos[x]);

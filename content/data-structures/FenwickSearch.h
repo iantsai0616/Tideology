@@ -12,12 +12,12 @@
 struct BIT {
   int n; vector<ll> t;
   BIT(int N) : n(N), t(N + 1){}
-  void add(int i, ll x){ for(i++; i <= n; i += i & -i) t[i] += x; }
-  ll sum(int r){ ll s = 0; for(; r; r -= r & -r) s += t[r]; return s; }
+  void add(int i, ll x){ for(i++; i<=n; i += i&-i) t[i] += x; }
+  ll sum(int r){ ll s=0; for(; r; r &= r-1) s+=t[r]; return s; }
   int lower_bound(ll k){
     int pos = 0;
     for(int pw = n ? 1LL << __lg(n) : 0; pw; pw >>= 1)
-      if(pos + pw <= n && t[pos + pw] < k) pos += pw, k -= t[pos];
+      if(pos+pw <= n && t[pos+pw] < k) pos += pw, k -= t[pos];
     return pos;
   }
 };

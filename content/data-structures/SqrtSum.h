@@ -9,7 +9,7 @@
 
 struct SqrtSum {
   int n, B; vector<ll> a, blk;
-  SqrtSum(int n_) : n(n_), B((int)sqrt(n_)+1), a(n_), blk(n_/B+1){}
+  SqrtSum(int n_) : n(n_), B(sqrt(n_)+1), a(n_), blk(n_/B+1){}
   void add(int i, ll v){ a[i]+=v, blk[i/B]+=v; } // a[i] += v
   ll query(int l, int r){
     ll s=0;

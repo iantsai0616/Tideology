@@ -34,6 +34,24 @@
 	\subsection{Binomials}
 		\kactlimport{multinomial.h}
 
+	\subsection{Identities}
+		Vandermonde: $\sum_i \binom{n}{i}\binom{m}{k-i} = \binom{n+m}{k}$.
+		\textbf{Cycle lemma}: integers $x_1..x_N \le 1$ with sum $k > 0$: exactly $k$ cyclic shifts have all prefix sums $> 0$.
+		Ballot: $a$ votes for A, $b$ for B, A always $> t$ times B ($a > tb$): $\frac{a - tb}{a + b}\binom{a+b}{a}$.
+		\textbf{Min-max}: $\max S = \sum_{\emptyset \ne T \subseteq S} (-1)^{|T|+1} \min T$;
+		$k$-th max $= \sum_{|T| \ge k} (-1)^{|T|-k} \binom{|T|-1}{k-1} \min T$ (swap max/min freely; holds for $E[\cdot]$).
+
+\section{Games}
+	Player to move loses iff:
+	\textbf{Staircase Nim} (move coins from step $i$ to $i-1$, step 0 is out): xor of odd steps $= 0$.
+	\textbf{Moore's Nim$_k$} (take from up to $k$ piles): every bit is set in a multiple of $k+1$ piles.
+	\textbf{Wythoff} (one pile, or the same from both; $a \le b$): $a = \lfloor k\varphi \rfloor$, $b = a + k$, $\varphi = \frac{1+\sqrt5}2$.
+	\textbf{Misère Nim} (last move loses): (some pile $> 1$ and xor $= 0$) or (all $\le 1$ and xor $\ne 0$).
+	\textbf{SJ theorem} (misère sum where a component with SG $0$ is terminal): (some SG$_i > 1$ and $\oplus$SG$_i = 0$) or
+	(all SG$_i \le 1$ and $\oplus$SG$_i \ne 0$).
+	\textbf{Green Hackenbush} (cut an edge, parts off the ground vanish): rooted tree has SG $g(r)$,
+	$g(v) = \bigoplus_{c} (g(c) + 1)$; several trees: xor.
+
 \section{General purpose numbers}
 	\subsection{Bernoulli numbers}
 		EGF $B(t)=\frac{t}{e^t-1}$ (FFT-able), $B_{0..}=1,-\frac12,\frac16,0,-\frac1{30},0,\frac1{42},\dots$
@@ -59,7 +77,7 @@
 		All partitions of $n$ elements: $1,1,2,5,15,52,203,877,4140,21147,\dots$; $p$ prime: $B(p^m+n)\equiv mB(n)+B(n+1)\pmod p$.
 
 	\subsection{Labeled unrooted trees}
-		$n$ vertices: $n^{n-2}$; joining $k$ trees of sizes $n_i$: $n_1\cdots n_kn^{k-2}$; degrees $d_i$: $\frac{(n-2)!}{(d_1-1)!\cdots(d_n-1)!}$.
+		$n$ vertices: $n^{n-2}$; joining $k$ trees of sizes $n_i$: $n_1\cdots n_kn^{k-2}$; degrees $d_i$: $\frac{(n-2)!}{(d_1-1)!\cdots(d_n-1)!}$; forests of $k$ trees with $1..k$ in different trees: $kn^{n-k-1}$.
 
 	\subsection{Catalan numbers}
 		$C_n=\frac{1}{n+1}\binom{2n}{n}=\binom{2n}{n}-\binom{2n}{n+1}$, $C_0=1$, $C_{n+1}=\frac{2(2n+1)}{n+2}C_n=\sum C_iC_{n-i}$.

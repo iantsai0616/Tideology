@@ -4,7 +4,7 @@
  * Usage: PointInConvex(C, p, false); // boundary is inside
  * Time: O(\log N)
  */
-bool PointInConvex(const vector<pll> &C, pll p, bool strict = true) {
+bool PointInConvex(const vector<pll>& C, pll p, bool strict=1){
   int a = 1, b = sz(C) - 1, r = !strict;
   if (sz(C) == 0) return false;
   if (sz(C) < 3) return r && btw(p, C[0], C.back());

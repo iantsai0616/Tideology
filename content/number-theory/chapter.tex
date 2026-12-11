@@ -50,3 +50,9 @@
   $g(n)=\sum_{d|n}f(d)\Leftrightarrow f(n)=\sum_{d|n}\mu(d)g(n/d)$;
   $g(n)=\sum_{n|d}f(d)\Leftrightarrow f(n)=\sum_{n|d}\mu(d/n)g(d)$;
   $g(n)=\sum_{m=1}^n f(\lfloor\frac nm\rfloor)\Leftrightarrow f(n)=\sum_{m=1}^n\mu(m)g(\lfloor\frac nm\rfloor)$.
+
+\section{Fibonacci}
+  $F_{m+n} = F_mF_{n+1} + F_{m-1}F_n$, $F_{2n} = F_n(2F_{n+1} - F_n)$, $F_{2n+1} = F_{n+1}^2 + F_n^2$,
+  $F_{n-1}F_{n+1} - F_n^2 = (-1)^n$, $\gcd(F_m, F_n) = F_{\gcd(m, n)}$. \textbf{Pisano}: $F \bmod m$ is periodic with
+  period $\pi(m) \le 6m$; $\pi(p) \mid p - 1$ if $p \equiv \pm 1 \pmod 5$, $\pi(p) \mid 2(p + 1)$ if $p \equiv \pm 2$;
+  $\pi(\mathrm{lcm}(a, b)) = \mathrm{lcm}(\pi(a), \pi(b))$.

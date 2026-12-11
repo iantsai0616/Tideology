@@ -27,5 +27,5 @@ bool isin(LN l, LN A, LN B) {
 }
 int cmp(LN a, LN b) {
   if (int c = cmp(a.dir(), b.dir(), false); c != -1) return c;
-  return i128(abs(b.a) + abs(b.b)) * a.c > i128(abs(a.a) + abs(a.b)) * b.c;
-}
+  return i128(abs(b.a) + abs(b.b)) * a.c >
+    i128(abs(a.a) + abs(a.b)) * b.c; }

@@ -14,7 +14,7 @@ struct Seg2D {
   static constexpr T unit = 0;
   T f(T a, T b){ return a + b; }
   int n, m; vector<vector<T>> s;
-  Seg2D(int n_, int m_) : n(n_), m(m_), s(2*n_, vector<T>(2*m_, unit)){}
+  Seg2D(int a, int b) : n(a), m(b), s(2*a, vector(2*b, unit)){}
   void set(int x, int y, T v){
     x += n, y += m, s[x][y] = v;
     for(int j = y; j >>= 1;) s[x][j] = f(s[x][2*j], s[x][2*j+1]);

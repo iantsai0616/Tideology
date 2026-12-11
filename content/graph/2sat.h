@@ -66,7 +66,7 @@ struct TwoSat {
       vi st = {s}; comp[s] = c;
       while(!st.empty()){
         int u = st.back(); st.pop_back();
-        for(int v : rg[u]) if(comp[v] == -1) comp[v] = c, st.pb(v);
+        for(int v : rg[u]) if(comp[v]<0) comp[v] = c, st.pb(v);
       }
       ++c;
     }
@@ -77,4 +77,4 @@ struct TwoSat {
     }
     return 1;
   }
-}; // ebb8e1
+}; // e4e70e

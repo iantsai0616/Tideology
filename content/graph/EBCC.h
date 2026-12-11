@@ -17,8 +17,8 @@ struct EBCC{
     g[v].pb({u, m++});
   } // ba55d2
   int build(){
-    nbcc = ti = 0; in.assign(n, -1); low.resize(n); id.assign(n, -1);
-    is_bridge.assign(m, 0);
+    nbcc = ti = 0; in.assign(n, -1); id.assign(n, -1);
+    low.resize(n); is_bridge.assign(m, 0);
     vi it(n), par(n, -1), pe(n, -1), stk;
     rep(s, 0, n) if(in[s] == -1){
       in[s] = low[s] = ti++; stk.pb(s);
@@ -27,9 +27,9 @@ struct EBCC{
         if(it[u] < sz(g[u])){
           auto [v, e] = g[u][it[u]++];
           if(e == pe[u]) continue;
-          if(in[v] == -1){
-            par[v] = u; pe[v] = e; in[v] = low[v] = ti++; stk.pb(v);
-          }else low[u] = min(low[u], in[v]);
+          if(in[v] != -1) low[u] = min(low[u], in[v]);
+          else par[v] = u, pe[v] = e,
+            in[v] = low[v] = ti++, stk.pb(v);
         }else{
           stk.pop_back();
           if(pe[u] != -1){
@@ -39,16 +39,15 @@ struct EBCC{
           }
         }
       }
-    } // 8bb013
+    } // 8d9fa2
     rep(s, 0, n) if(id[s] == -1){
       id[s] = nbcc++; stk.pb(s);
       while(sz(stk)){
         int u = stk.back(); stk.pop_back();
-        for(auto [v, e] : g[u]) if(!is_bridge[e] and id[v] == -1){
-          id[v] = id[s]; stk.pb(v);
-        }
+        for(auto [v, e] : g[u]) if(!is_bridge[e] && id[v] < 0)
+          id[v] = id[s], stk.pb(v);
       }
     }
     return nbcc;
   }
-}; // 489540
+}; // e614f1

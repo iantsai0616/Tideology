@@ -6,7 +6,7 @@
  * Time: O(N \log N)
  */
 pll area_pair(Line a, Line b) 
-{ return pll(cross(a.Y - a.X, b.X - a.X), cross(a.Y - a.X, b.Y - a.X)); }
+{ return {cross(a.Y-a.X, b.X-a.X), cross(a.Y-a.X, b.Y-a.X)}; }
 bool isin(Line l0, Line l1, Line l2) {
   // Check inter(l1, l2) strictly in l0
   auto [a02X, a02Y] = area_pair(l0, l2);

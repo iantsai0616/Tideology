@@ -7,9 +7,18 @@
   \kactlimport{BerlekampMassey.h}
   \kactlimport{LinearRecurrence.h}
   \kactlimport{Operation.h}
+  \subsection{Power series tricks}
+    \textbf{Newton}: if $F(Q) \equiv 0 \pmod{x^k}$ then $Q - F(Q)/F'(Q)$ solves it mod $x^{2k}$ (e.g.\ $P = 1 + xP^2$:
+    $F(Q) = 1 + xQ^2 - Q$, $Q_0 = 1$). \textbf{Lagrange inversion}: $F(G(x)) = x$, $F(0) = 0 \ne F'(0)$:
+    $[x^n]G^k = \frac kn [x^{n-k}] \left(\frac{x}{F}\right)^n$, $[x^n]H(G) = \frac1n [x^{n-1}] H'(x) \left(\frac{x}{F}\right)^n$.
 
 \section{Optimization}
   \kactlimport{GoldenSectionSearch.h}
+  \subsection{LP duality}
+    $\max c^\top x$, $Ax \le b$, $x \ge 0$ $\iff$ $\min b^\top y$, $A^\top y \ge c$, $y \ge 0$. A free $x_i$ makes dual row $i$
+    an equality; an equality row $j$ makes $y_j$ free. Optimal iff for all $i$: $x_i = 0$ or $(A^\top y)_i = c_i$, and for
+    all $j$: $y_j = 0$ or $(Ax)_j = b_j$. Rewrite: min $\to$ max of $-c$; $\ge$ row $\to$ negate; $=$ row $\to$ two rows;
+    free $x_i \to x_i^+ - x_i^-$.
   % \kactlimport{HillClimbing.h}
   % \kactlimport{Simplex.h}
 
@@ -29,3 +38,6 @@
 	\kactlimport{FastFourierTransformMod.h}
 	\kactlimport{NumberTheoreticTransform.h}
 	\kactlimport{FastSubsetTransform.h}
+	\textbf{FWT}: OR $\hat a_S = \sum_{T \subseteq S} a_T$, inverse with sign $(-1)^{|S \setminus T|}$; AND: same over $T \supseteq S$;
+	XOR $\hat a_S = \sum_T (-1)^{|S \cap T|} a_T$, inverse: same then $/n$. Conv: $\hat c = \hat a \hat b$.
+	Subset conv ($S = A \sqcup B$): OR-transform per popcount, multiply ranks, $O(2^n n^2)$.

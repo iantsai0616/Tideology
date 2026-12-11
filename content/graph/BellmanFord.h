@@ -24,8 +24,8 @@ struct BellmanFord{
     for(int i = 0, ch = 1; i < n && ch; i++){
       ch = 0;
       for(auto [u, v, w] : ed) if(d[u] != INF){
-        ll nd = max(-INF, d[u] + w);
-        if(nd < d[v]) d[v] = i == n - 1 ? -INF : nd, par[v] = u, ch = 1;
+        ll x = max(-INF, d[u] + w);
+        if(x<d[v]) d[v] = i<n-1 ? x : -INF, par[v] = u, ch = 1;
       }
     }
     for(int i = 0, ch = 1; i < n && ch; i++){

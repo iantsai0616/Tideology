@@ -47,8 +47,8 @@ bool same(Face s, Face t) {
 }
 int polygon_face_num() {
   int ans = 0;
-  for (int i = 0; i < sz(res); ++i)
-    ans += none_of(res.begin(), res.begin() + i, [&](Face g) { return same(res[i], g); });
+  rep(i, 0, sz(res)) ans += none_of(res.begin(), res.begin()+i,
+    [&](Face g) { return same(res[i], g); });
   return ans;
 }
 double get_volume() {
@@ -56,14 +56,14 @@ double get_volume() {
   for (auto f : res)
     ans += volume(Point(0, 0, 0), P[f.a], P[f.b], P[f.c]);
   return fabs(ans / 6);
-} // 930224
+} // ff1ce3
 double get_dis(Point p, Face f) {
-  Point p1 = P[f.a], p2 = P[f.b], p3 = P[f.c];                    
-  double a = (p2.y - p1.y) * (p3.z - p1.z) - (p2.z - p1.z) * (p3.y - p1.y); 
-  double b = (p2.z - p1.z) * (p3.x - p1.x) - (p2.x - p1.x) * (p3.z - p1.z); 
-  double c = (p2.x - p1.x) * (p3.y - p1.y) - (p2.y - p1.y) * (p3.x - p1.x); 
-  double d = 0 - (a * p1.x + b * p1.y + c * p1.z); 
-  return fabs(a * p.x + b * p.y + c * p.z + d) / sqrt(a * a + b * b + c * c);                    
+  Point p1 = P[f.a], p2 = P[f.b], p3 = P[f.c];
+  double a = (p2.y-p1.y)*(p3.z-p1.z) - (p2.z-p1.z)*(p3.y-p1.y);
+  double b = (p2.z-p1.z)*(p3.x-p1.x) - (p2.x-p1.x)*(p3.z-p1.z);
+  double c = (p2.x-p1.x)*(p3.y-p1.y) - (p2.y-p1.y)*(p3.x-p1.x);
+  double d = 0 - (a * p1.x + b * p1.y + c * p1.z);
+  return fabs(a*p.x + b*p.y + c*p.z + d) / sqrt(a*a+b*b+c*c);
 }
 }; // 2567fe
 // n^2 delaunay: facets with negative z normal of

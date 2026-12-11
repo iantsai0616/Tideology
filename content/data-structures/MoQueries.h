@@ -13,10 +13,10 @@
 
 template<class Add, class Del, class Calc>
 auto mo(vector<pii> Q, Add add, Del del, Calc calc, int blk=0){
-  if(!blk){ int R = 1; for(auto [l, r] : Q) R = max(R, r); blk = max<int>(1, R / sqrt(sz(Q) + 1)); }
-  using T=decltype(calc());
-  int L=0, R=0; vi ord(sz(Q)); vector<T> ans(sz(Q));
-  iota(all(ord), 0);
+  if(!blk){ int R = 1; for(auto [l, r] : Q) R = max(R, r);
+    blk = max<int>(1, R / sqrt(sz(Q) + 1)); }
+  using T=decltype(calc()); vector<T> ans(sz(Q));
+  int L=0, R=0; vi ord(sz(Q)); iota(all(ord), 0);
   sort(all(ord), [&](int i, int j){
     auto [a, b]=Q[i]; auto [c, d]=Q[j];
     return pii(a/blk, b^-(a/blk&1)) < pii(c/blk, d^-(c/blk&1));
@@ -30,4 +30,4 @@ auto mo(vector<pii> Q, Add add, Del del, Calc calc, int blk=0){
     ans[i]=calc();
   }
   return ans;
-} // ca5687
+} // 8ed30a

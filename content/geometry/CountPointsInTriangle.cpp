@@ -18,7 +18,7 @@ struct TriCount {
       eq[i] = s - (lower_bound(all(B), A[i]) - B.begin());
       rep(j, 0, sz(A)) if(A[i] < A[j])
         for(int k = s; k < sz(B) && B[k] < A[j]; k++){
-          int o = ori(A[i], A[j], B[k]); // lo: strictly below, on: on the open segment
+          int o = ori(A[i], A[j], B[k]); // lo: below, on: on seg
           lo[i][j] += o < 0, on[i][j] += o == 0;
         }
     }
@@ -29,7 +29,7 @@ struct TriCount {
     if(A[b] < A[a]) swap(a, b);
     int o = ori(A[a], A[c], A[b]);
     if(o > 0) return lo[a][b] + lo[b][c] - lo[a][c] - on[a][c];
-    if(o < 0) return lo[a][c] - lo[a][b] - on[a][b] - lo[b][c] - on[b][c] - eq[b];
-    return 0;
+    return o < 0 ? lo[a][c] - lo[a][b] - on[a][b] - lo[b][c]
+      - on[b][c] - eq[b] : 0;
   }
 };

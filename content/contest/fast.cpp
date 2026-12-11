@@ -8,7 +8,7 @@ char OB[65536]; int OP;
 struct Fl{ ~Fl(){ write(1, OB, OP); } } fl_;
 inline int RC() {
   static char buf[65536], *p = buf, *q = buf;
-  return p == q && (q = (p = buf) + read(0, buf, 65536)) == buf ? -1 : *p++;
+  return p==q && (q=(p=buf)+read(0,buf,65536))==buf ? -1 : *p++;
 }
 inline int R() {
   int c = RC(), s = 1, a = 0;

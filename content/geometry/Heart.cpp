@@ -7,8 +7,8 @@ pdd circenter(pdd p0, pdd p1, pdd p2) { // SCOPE HASH
   double x1 = p1.X, y1 = p1.Y, x2 = p2.X, y2 = p2.Y;   
   double m = 2. * (x1 * y2 - y1 * x2);
   pdd center;
-  center.X = (x1 * x1 * y2 - x2 * x2 * y1 + y1 * y2 * (y1 - y2)) / m;
-  center.Y = (x1 * x2 * (x2 - x1) - y1 * y1 * x2 + x1 * y2 * y2) / m;
+  center.X = (x1*x1*y2 - x2*x2*y1 + y1*y2*(y1-y2)) / m;
+  center.Y = (x1*x2*(x2-x1) - y1*y1*x2 + x1*y2*y2) / m;
   return center + p0;
 }
 pdd incenter(pdd p1, pdd p2, pdd p3) { // radius = area / s * 2
@@ -18,5 +18,5 @@ pdd incenter(pdd p1, pdd p2, pdd p3) { // radius = area / s * 2
 }
 pdd masscenter(pdd p1, pdd p2, pdd p3) 
 { return (p1 + p2 + p3) / 3; }
-pdd orthcenter(pdd p1, pdd p2, pdd p3) 
-{ return masscenter(p1, p2, p3) * 3.0 - circenter(p1, p2, p3) * 2.0; }
+pdd orthcenter(pdd a, pdd b, pdd c)
+{ return masscenter(a, b, c) * 3.0 - circenter(a, b, c) * 2.0; }

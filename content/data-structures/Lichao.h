@@ -13,16 +13,16 @@ struct LF {
 };
 struct LiChao {
   const ll INF = 4e18;
-  vector<ll> x; vector<LF> st;
-  bool mn;
+  vector<ll> x; vector<LF> st; bool mn;
   LiChao(vector<ll> x_, bool mn_=true) : x(x_), mn(mn_){
     sort(all(x)); x.erase(unique(all(x)), x.end());
     assert(sz(x));
     st.assign(4*sz(x), {0, mn?INF:-INF});
   } // 7b7a21
-  bool better(LF a, LF b, int p){ return mn ? a(x[p])<b(x[p]) : a(x[p])>b(x[p]); }
+  bool cmp(LF a, LF b, int p){
+    ll u=a(x[p]), v=b(x[p]); return mn ? u<v : u>v; }
   void add(LF f, int l, int r, int p){
-    int m=(l+r)/2; bool a=better(f, st[p], l), b=better(f, st[p], m);
+    int m=(l+r)/2; bool a=cmp(f, st[p], l), b=cmp(f, st[p], m);
     if(b) swap(f, st[p]);
     if(r-l==1) return;
     if(a!=b) add(f, l, m, p*2); else add(f, m, r, p*2+1);
@@ -33,19 +33,19 @@ struct LiChao {
     if(a<=l and r<=b) return add(f, l, r, p);
     int m=(l+r)/2;
     add(f, a, b, l, m, p*2); add(f, a, b, m, r, p*2+1);
-  } // 95b2b1
+  } // fb1af2
   void add(LF f, ll l, ll r){ // x in [l, r]
-    int a=lower_bound(all(x), l)-x.begin(), b=upper_bound(all(x), r)-x.begin();
-    if(a<b) add(f, a, b, 0, sz(x), 1);
-  }
+    int a=lower_bound(all(x), l)-x.begin();
+    int b=upper_bound(all(x), r)-x.begin();
+    if(a<b) add(f, a, b, 0, sz(x), 1); }
   ll query(int p, int l, int r, int q){
     ll ans=st[p](x[q]);
     if(r-l==1) return ans;
-    int m=(l+r)/2; ll z=q<m?query(p*2, l, m, q):query(p*2+1, m, r, q);
+    int m=(l+r)/2; ll z=q<m?query(2*p,l,m,q):query(2*p+1,m,r,q);
     return mn?min(ans, z):max(ans, z);
   }
   ll query(ll q){
     int i=lower_bound(all(x), q)-x.begin();
     return assert(x.at(i)==q), query(1, 0, sz(x), i);
   }
-}; // 8ab875
+}; // 77e6df

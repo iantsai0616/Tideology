@@ -32,7 +32,7 @@ void bug__(int c, auto ...a){
   (..., (cerr << a << " "));
   cerr << "\e[0m\n";
 }
-#define bug_(c, x...) bug__(c, __LINE__, "[" + string(#x) + "]", x)
+#define bug_(c, x...) bug__(c, __LINE__, "["+string(#x)+"]", x)
 #define bug(x...) bug_(32, x)
 #define bugv(x...) bug_(36, vector(x))
 #define safe bug_(33, "safe")

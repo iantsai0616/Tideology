@@ -13,9 +13,17 @@
 \kactlimport{Treap.h}
 \kactlimport{pre-seg.h}
 \kactlimport{SegTree2D.h}
+\kactlimport{SegTreeBeats.h}
 % \kactlimport{FenwickTree.h}
 \kactlimport{FenwickSearch.h}
 % \kactlimport{FenwickTree2d.h}
 % \kactlimport{RMQ.h}
 \kactlimport{MoQueries.h}
 \kactlimport{SqrtSum.h}
+\section{Mo variants}
+	\textbf{Add only} (rollback): sort by (block of $l$, $r$). Same block for $l, r$: brute force. Otherwise per block
+	$B$ of $l$, $r$ only grows from the end of $B$; for each query add $[l, \text{end of } B]$, answer, undo it. $O(N\sqrt Q)$.
+	\textbf{Offline twice}: moving $r \to r+1$ changes the answer by $f([l, r], r+1) = f([1, r], r+1) - f([1, l), r+1)$.
+	Precompute every $f([1, r], r+1)$; store each pointer run (prefix $l-1$, range of $x$) and answer all runs in one sweep
+	that adds $a_1, a_2, \dots$ to a structure with $O(1)$ query $f(\text{prefix}, x)$: $O(N\sqrt N)$ time, $O(N)$
+	memory. Do the same for $l$ moves, then prefix sums over the query order.

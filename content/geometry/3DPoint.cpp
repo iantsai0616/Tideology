@@ -6,7 +6,7 @@
  */
 struct Point {
   double x, y, z;
-  Point(double _x = 0, double _y = 0, double _z = 0): x(_x), y(_y), z(_z){}
+  Point(double a=0, double b=0, double c=0) : x(a), y(b), z(c){}
   Point(pdd p) { x = p.X, y = p.Y, z = abs2(p); }
 };
 Point operator-(Point p1, Point p2)
@@ -16,9 +16,9 @@ Point operator+(Point p1, Point p2)
 Point operator*(Point p1, double v)
 { return Point(p1.x * v, p1.y * v, p1.z * v); }
 Point operator/(Point p1, double v)
-{ return Point(p1.x / v, p1.y / v, p1.z / v); } // 8127e0
-Point cross(Point p1, Point p2)
-{ return Point(p1.y * p2.z - p1.z * p2.y, p1.z * p2.x - p1.x * p2.z, p1.x * p2.y - p1.y * p2.x); }
+{ return Point(p1.x / v, p1.y / v, p1.z / v); } // 3b61f9
+Point cross(Point a, Point b){ return Point(a.y*b.z - a.z*b.y,
+  a.z*b.x - a.x*b.z, a.x*b.y - a.y*b.x); }
 double dot(Point p1, Point p2)
 { return p1.x * p2.x + p1.y * p2.y + p1.z * p2.z; }
 double abs2(Point a){ return dot(a, a); }
@@ -29,11 +29,10 @@ Point cross3(Point a, Point b, Point c)
 double area(Point a, Point b, Point c)
 { return abs(cross3(a, b, c)); }
 double volume(Point a, Point b, Point c, Point d)
-{ return dot(cross3(a, b, c), d - a); } // dcdd03
-//Azimuthal angle (longitude) to x-axis in interval [-pi, pi]
-double phi(Point p) { return atan2(p.y, p.x); } 
-//Zenith angle (latitude) to the z-axis in interval [0, pi]
-double theta(Point p) { return atan2(sqrt(p.x * p.x + p.y * p.y), p.z); }
+{ return dot(cross3(a, b, c), d - a); } // ecccc3
+double phi(Point p){ return atan2(p.y, p.x); } // azimuth, [-pi, pi]
+double theta(Point p) // zenith (from z-axis), [0, pi]
+{ return atan2(sqrt(p.x * p.x + p.y * p.y), p.z); }
 Point masscenter(Point a, Point b, Point c, Point d)
 { return (a + b + c + d) / 4; }
 pdd proj(Point a, Point b, Point c, Point u) {

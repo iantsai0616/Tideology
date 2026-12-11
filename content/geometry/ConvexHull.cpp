@@ -11,16 +11,16 @@ template<class P> vector<int> getConvexHull(vector<P>& pts){
 	sort(all(id), [&](int x, int y){ return pts[x] < pts[y]; });
 	vector<int> hull;
 	for(int tt = 0; tt < 2; tt++){
-		int sz = sz(hull);
+		int k = sz(hull);
 		for(int j : id){
 			P p = pts[j];
-			while(sz(hull) - sz >= 2 && ori(pts[hull.end()[-2]], pts[hull.back()], p) <= 0)
-				hull.pop_back();
+			while(sz(hull) - k >= 2 && ori(pts[hull.end()[-2]],
+				pts[hull.back()], p) <= 0) hull.pop_back();
 			hull.pb(j);
 		}
 		hull.pop_back();
 		reverse(all(id));
 	}
-	if(sz(hull) == 2 && pts[hull[0]] == pts[hull[1]]) hull.pop_back();
+	if(sz(hull)==2 && pts[hull[0]]==pts[hull[1]]) hull.pop_back();
 	return hull;
 }

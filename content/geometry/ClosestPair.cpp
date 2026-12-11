@@ -15,9 +15,9 @@ pii closestPair(const vector<pll>& v){
   for(int i : id){
     pll p = v[i]; ll d = 1 + (ll)sqrtl(ret.F);
     while(v[id[j]].Y <= p.Y - d) S.erase({v[id[j]], id[j]}), j++;
-    auto lo = S.lower_bound({{p.X - d, LLONG_MIN}, -1});
-    auto hi = S.upper_bound({{p.X + d, LLONG_MAX}, n});
-    for(; lo != hi; ++lo) ret = min(ret, {abs2(lo->F - p), {lo->S, i}});
+    auto l = S.lower_bound({{p.X - d, LLONG_MIN}, -1});
+    auto h = S.upper_bound({{p.X + d, LLONG_MAX}, n});
+    for(; l!=h; ++l) ret = min(ret, {abs2(l->F-p), {l->S, i}});
     if(!ret.F) break; // else O(n^2) on equal points
     S.insert({p, i});
   }
