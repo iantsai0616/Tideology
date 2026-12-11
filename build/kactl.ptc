@@ -193,11 +193,12 @@
 \contentsline {section}{\texttt {Manacher.h}\hspace {0.2em}}{23}{lstnumber.9.3.12}%
 \contentsline {section}{\texttt {Eertree.h}\hspace {0.2em}}{23}{lstnumber.9.4.13}%
 \contentsline {section}{\texttt {MinRotation.h}\hspace {0.2em}}{23}{lstnumber.9.5.22}%
-\contentsline {section}{\texttt {BitsetLCS.h}\hspace {0.2em}}{23}{lstnumber.9.6.8}%
-\contentsline {section}{\texttt {SuffixArray.h}\hspace {0.2em}}{23}{lstnumber.9.7.17}%
-\contentsline {section}{\texttt {SuffixArraySAIS.h}\hspace {0.2em}}{24}{lstnumber.9.8.26}%
-\contentsline {section}{\texttt {AhoCorasick.h}\hspace {0.2em}}{24}{lstnumber.9.9.66}%
-\contentsline {section}{\texttt {Sam.h}\hspace {0.2em}}{24}{lstnumber.9.10.67}%
+\contentsline {section}{\texttt {LyndonFactorization.h}\hspace {0.2em}}{23}{lstnumber.9.6.8}%
+\contentsline {section}{\texttt {BitsetLCS.h}\hspace {0.2em}}{23}{lstnumber.9.7.10}%
+\contentsline {section}{\texttt {SuffixArray.h}\hspace {0.2em}}{24}{lstnumber.9.8.17}%
+\contentsline {section}{\texttt {SuffixArraySAIS.h}\hspace {0.2em}}{24}{lstnumber.9.9.26}%
+\contentsline {section}{\texttt {AhoCorasick.h}\hspace {0.2em}}{24}{lstnumber.9.10.66}%
+\contentsline {section}{\texttt {Sam.h}\hspace {0.2em}}{24}{lstnumber.9.11.67}%
 \contentsline {chapter}{\numberline {10}Various}{25}{chapter.10}%
 \ttl@stoptoc {chapters@9}
 \ttl@starttoc {chapters@10}
@@ -214,5 +215,5 @@
 \contentsline {section}{\numberline {10.4}Debugging tricks}{25}{section.10.4}%
 \contentsline {section}{\numberline {10.5}Optimization tricks}{25}{section.10.5}%
 \contentsline {subsection}{\numberline {10.5.1}Bit hacks}{25}{subsection.10.5.1}%
-\contentsline {subsection}{\texttt {FastMod.h}\hspace {0.2em}}{25}{subsection.10.5.1}%
+\contentsline {subsection}{\texttt {FastMod.h}\hspace {0.2em}}{26}{subsection.10.5.1}%
 \contentsfinish 

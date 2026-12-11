@@ -108,6 +108,7 @@ Zfunc.h
 Manacher.h
 Eertree.h
 MinRotation.h
+LyndonFactorization.h
 BitsetLCS.h
 SuffixArray.h
 SuffixArraySAIS.h

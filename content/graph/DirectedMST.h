@@ -40,7 +40,8 @@ void pop(Node*& a){ a->prop(); a = merge(a->l, a->r); }
 pair<ll, vi> dmst(int n, int r, vector<Edge>& g){
   RollbackUF uf(n);
   vector<Node*> heap(n);
-  for(Edge e : g) heap[e.b] = merge(heap[e.b], new Node{e});
+  vector<Node> pool(sz(g));
+  rep(i, 0, sz(g)) heap[g[i].b] = merge(heap[g[i].b], &(pool[i] = {g[i], 0, 0, 0}));
   ll res = 0;
   vi seen(n, -1), path(n), par(n);
   seen[r] = r;
