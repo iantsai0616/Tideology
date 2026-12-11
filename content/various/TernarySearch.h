@@ -3,9 +3,8 @@
  * Date: 2015-05-12
  * License: CC0
  * Source: own work
- * Description: Smallest integer i in [a, b] maximizing f(i), if
- *  $f(a) < \dots < f(i) \ge \dots \ge f(b)$. For min, change < to > at (A), (B). To swap
- *  which side may be non-strict, change (A) to <= and reverse loop (B).
+ * Description: Smallest i in [a, b] maximizing f, if $f(a) < \dots < f(i) \ge \dots \ge f(b)$.
+ *  For min: < to > at (A), (B). Non-strict left side instead: (A) to <=, reverse (B).
  * Usage: ternSearch(0, n-1, [\&](int i){return a[i];});
  * Time: O(\log(b-a))
  * Status: tested

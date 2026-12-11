@@ -1,6 +1,6 @@
 /**
  * Description: Directed, 0-based shortest paths from s, negative weights OK. d[v] = INF if
- *  unreachable, -INF if a negative cycle is on an s-v walk; par = parent.
+ *  unreachable, -INF if a negative cycle is on an s-v walk.
  * Usage: BellmanFord g(n); g.addEdge(u, v, w);
  *  auto [d, par] = g.calc(s);
  * Time: O(VE)

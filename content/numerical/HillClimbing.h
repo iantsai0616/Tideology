@@ -3,7 +3,7 @@
  * Date: 2015-02-04
  * License: CC0
  * Source: Johan Sannemo
- * Description: Local search minimizing f(P), P = array<double, 2>; returns \{f(p), p\}. Unimodal f only.
+ * Description: Minimizes unimodal f(P), P = array<double, 2>; returns \{f(p), p\}.
  * Status: used with great success
  */
 #pragma once

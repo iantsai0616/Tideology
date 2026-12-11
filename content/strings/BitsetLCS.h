@@ -2,8 +2,7 @@
  * Author: Tideology
  * Source: Hyyro, Bit-parallel LCS-length computation revisited (2004)
  * License: CC0
- * Description: lcs(a, b) = length of a longest common subsequence; any bytes,
- *  no reconstruction.
+ * Description: lcs(a, b) = LCS length (no reconstruction); any bytes.
  * Time: $O(|a| |b| / 64)$, $O(256 |b| / 64)$ memory
  * Status: stress-tested
  */

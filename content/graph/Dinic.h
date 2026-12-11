@@ -3,8 +3,8 @@
  * Date: 2019-04-26
  * License: CC0
  * Source: https://cp-algorithms.com/graph/dinic.html
- * Description: Max flow, 0-based. addEdge(a, b, c, rc = 0), rc = reverse cap. leftOfMinCut(v)
- *  = v on s side; e.flow() = flow on edge e. hopcroftKarp.h is 5x faster for matching.
+ * Description: Max flow. addEdge(a, b, c, rc = 0), rc = reverse cap. leftOfMinCut(v):
+ *  v on s side; e.flow(): flow on e. Use hopcroftKarp for matching.
  * Usage: Dinic g(n); g.addEdge(u, v, c); ll f = g.calc(s, t);
  * Time: O(VE\log U), U = max cap; O(E\sqrt V) for matching
  * Status: Tested on SPOJ FASTFLOW and SPOJ MATCHING, stress-tested

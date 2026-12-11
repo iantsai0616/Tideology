@@ -1,7 +1,6 @@
 /**
  * Description: Intersection of circles a, b. False if none or same center; p1 is left of $a.O \to
  *  b.O$; tangent: p1 = p2.
- * Time: O(1)
  */
 bool CCinter(Cir a, Cir b, pdd &p1, pdd &p2) {
   pdd o1 = a.O, o2 = b.O;

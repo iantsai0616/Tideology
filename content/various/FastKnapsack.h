@@ -2,8 +2,7 @@
  * Author: Mårten Wiman
  * License: CC0
  * Source: Pisinger 1999, "Linear Time Algorithms for Knapsack Problems with Bounded Weights"
- * Description: knapsack(w, t) = maximum subset sum $S \le t$ of non-negative integer
- *  weights w ($t \ge 0$).
+ * Description: knapsack(w, t) = max subset sum $\le t$; integer $w_i \ge 0$, $t \ge 0$.
  * Time: O(N \max(w_i))
  * Status: Tested on kattis:eavesdropperevasion, stress-tested
  */

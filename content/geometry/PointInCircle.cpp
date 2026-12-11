@@ -1,7 +1,6 @@
 /**
  * Description: Exact: is q strictly inside the circumcircle of CCW triangle p (CW flips)? $|x| \le 10^9$.
  * Usage: bool in = in_cc({a, b, c}, q);
- * Time: O(1)
  */
 // return q's relation with circumcircle of tri(p[0],p[1],p[2])
 bool in_cc(const array<pll, 3> &p, pll q) {

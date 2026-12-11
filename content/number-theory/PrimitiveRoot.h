@@ -2,7 +2,7 @@
  * Author: Tideology
  * Source: https://cp-algorithms.com/algebra/primitive-root.html
  * License: CC0
- * Description: Smallest primitive root of $n$, or 0 if none (exists iff $n = 2, 4, p^k, 2p^k$, p odd prime).
+ * Description: Smallest primitive root of $n$; 0 unless $n = 2, 4, p^k, 2p^k$ (p odd prime).
  * Time: Pollard-rho on $n$ and $\phi(n)$, plus a few modpow per candidate
  * Status: tested for all $n < 3000$, Library Checker primitive\_root
  */

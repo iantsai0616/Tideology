@@ -2,8 +2,8 @@
  * Author: Tideology
  * Source: Duval's algorithm, https://cp-algorithms.com/string/lyndon_factorization.html
  * License: CC0
- * Description: Lyndon factorization: splits s into $s = w_0 w_1 \dots w_{k-1}$ with
- * $w_0 \ge w_1 \ge \dots \ge w_{k-1}$, where each $w_i$ is strictly smaller than all its proper suffixes.
+ * Description: Duval: $s = w_0 w_1 \dots w_{k-1}$, $w_0 \ge w_1 \ge \dots \ge w_{k-1}$,
+ *  each $w_i$ strictly smaller than all its proper suffixes.
  * Time: O(N)
  * Status: stress-tested
  */

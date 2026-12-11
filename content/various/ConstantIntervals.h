@@ -3,11 +3,9 @@
  * Date: 2015-03-20
  * License: CC0
  * Source: me
- * Description: For f monotone on [from, to), calls g(lo, hi, val) for each maximal
- *  [lo, hi) with f = val, in order.
- * Usage: auto f = [\&](int x){ return v[x]; };
- *  constantIntervals(0, n, f, [\&](int lo, int hi, T val){...});
- * Time: O(k\log\frac{n}{k})
+ * Description: Calls g(lo, hi, val) per maximal [lo, hi) with f = val; f monotone.
+ * Usage: constantIntervals(0, n, [\&](int x){return v[x];}, g);
+ * Time: O(k \log(n/k))
  * Status: tested
  */
 #pragma once

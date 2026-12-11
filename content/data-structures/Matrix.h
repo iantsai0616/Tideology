@@ -3,8 +3,7 @@
  * Date: 2009-08-03
  * License: CC0
  * Source: My head
- * Description: $N \times N$ matrix over T: A*B, A*v, $A^p$ ($p \ge 0$). d starts at 0;
- *  no modulo, so use a mod-int T.
+ * Description: $N \times N$ matrix: A*B, A*v, $A^p$ ($p \ge 0$); d is zeroed. No mod: use a mod-int T.
  * Usage: Matrix<int, 3> A; A.d[0][1] = 1;
  *  array<int, 3> v{1, 2, 3}; v = (A^k) * v; // ^ needs ()
  * Time: O(N^3) per product, O(N^3 \log p) for $A^p$

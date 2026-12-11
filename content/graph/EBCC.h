@@ -1,6 +1,6 @@
 /**
- * Description: Bridges and 2-edge-connected components of an undirected multigraph, 0-based.
- *  build() returns count; id[v] = component, is\_bridge[i] for the i-th added edge.
+ * Description: Bridges and 2-edge-connected components, undirected multigraph.
+ *  build() returns count; id[v]: component; is\_bridge[i]: i-th added edge.
  * Usage: EBCC g(n); g.add_edge(u, v); int k = g.build();
  * Time: O(V+E)
  * Status: stress-tested, including parallel edges

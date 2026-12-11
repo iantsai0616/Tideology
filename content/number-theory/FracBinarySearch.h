@@ -2,7 +2,7 @@
  * Author: Lucian Bicsi, Simon Lindholm
  * Date: 2017-10-31
  * License: CC0
- * Description: Smallest $p/q \in [0, 1]$, $p, q \le N$, with f(p/q) true; f monotone, f(1/1) true (asserted).
+ * Description: Smallest $p/q \in [0, 1]$ with $p, q \le N$ and f(p/q) true; f monotone, f(1) true.
  * Usage: fracBS([](Frac f){ return 3*f.p>=f.q; }, 10) // {1,3}
  * Time: O(\log(N))
  * Status: stress-tested for n <= 300

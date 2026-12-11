@@ -1,5 +1,5 @@
 /**
- * Description: Contest template. Debug with ./run (defines tsao); check typing with ./hash template.
+ * Description: ./run debugs (defines tsao); ./hash template checks typing.
  */
 #include <bits/stdc++.h> /// keep-include
 #include <bits/extc++.h> /// keep-include

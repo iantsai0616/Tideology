@@ -1,7 +1,6 @@
 /**
- * Description: Point add, range sum on [0, n); suits Mo (many adds, few sums).
- *  kth(k) = min p with $a_0+\dots+a_p > k$, else n (0-indexed k-th smallest of
- *  counts; needs $a \ge 0$).
+ * Description: Point add, range sum on [0, n); suits Mo. kth(k) = min p with
+ *  $a_0+\dots+a_p > k$, else n (k-th smallest of counts, 0-indexed; $a \ge 0$).
  * Usage: SqrtSum s(n); s.add(i, v); s.query(l, r); // [l, r)
  * Time: O(1) add, O(\sqrt N) query/kth
  * Status: stress-tested

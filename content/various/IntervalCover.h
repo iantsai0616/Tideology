@@ -1,9 +1,8 @@
 /**
  * Author: Johan Sannemo
  * License: CC0
- * Description: cover(G, I) = indices into I of a minimum set of intervals covering G,
- *  left to right. Intervals half-open [l, r), any T. Empty if impossible or G empty. For
- *  closed intervals add \texttt{|| R.empty()} at (A).
+ * Description: cover(G, I): indices of a min cover of G by intervals in I; half-open, any T;
+ *  empty if impossible. Closed: add \texttt{|| R.empty()} at (A).
  * Time: O(N \log N)
  * Status: Tested on kattis:intervalcover
  */

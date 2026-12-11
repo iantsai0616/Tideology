@@ -1,6 +1,6 @@
 /**
  * Description: Minkowski sum of strictly convex CCW polygons with $\ge 1$ point each (no collinear
- *  points, e.g. from ConvexHull). Result: CCW, strictly convex.
+ *  points, e.g. from ConvexHull).
  * Usage: vector<pll> S = minkowski(P, Q);
  * Time: O(N + M)
  */

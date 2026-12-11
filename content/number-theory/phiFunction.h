@@ -7,7 +7,7 @@
  *  multiplicative; $\sum_{d|n}\phi(d) = n$; $\sum_{k \le n, \gcd(k, n)=1} k = n\phi(n)/2$ for $n > 1$.
  *  \textbf{Euler}: $\gcd(a, n) = 1 \Rightarrow a^{\phi(n)} \equiv 1 \pmod n$; for any a,
  *  $a^e \equiv a^{e \bmod \phi(n) + \phi(n)}$ if $e \ge \phi(n)$.
- *  \textbf{Fermat}: $a^{p-1} \equiv 1 \pmod p$ for prime $p \nmid a$.
+ *  \textbf{Fermat}: $a^{p-1} \equiv 1 \pmod p$ if $p \nmid a$.
  * Status: Tested
  */
 #pragma once

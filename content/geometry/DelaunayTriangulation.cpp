@@ -3,8 +3,8 @@
  * Date: 2016
  * License: MIT
  * Source: https://github.com/Bathlamos/delaunay-triangulation/, KACTL FastDelaunay
- * Description: Delaunay triangulation of distinct pll points ($|x| \le 10^9$): returns
- *  triangles t[3i], t[3i+1], t[3i+2], each CCW; none if all points are collinear.
+ * Description: Delaunay triangulation of distinct pll points ($|x| \le 10^9$): triangles
+ *  t[3i..3i+2], each CCW; none if all collinear.
  * Usage: vector<pll> t = triangulate(pts);
  * Time: O(N \log N)
  * Status: stress-tested against brute force

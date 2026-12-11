@@ -2,7 +2,7 @@
  * Author: Simon Lindholm
  * Date: 2018-07-06
  * License: CC0
- * Description: Permutation of $0, \ldots, n-1$ to a unique integer in $[0, n!)$, not its lex rank; $n \le 20$ (ll).
+ * Description: Bijection: permutations of $0..n-1$ $\to [0, n!)$, not lex rank; $n \le 20$.
  * Time: O(n)
  */
 #pragma once

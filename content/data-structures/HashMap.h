@@ -3,9 +3,8 @@
  * Date: 2018-07-23
  * License: CC0
  * Source: http://codeforces.com/blog/entry/60737
- * Description: Faster unordered\_map<ll, int> (\tilde{}3x, 1.5x memory): h[k], find,
- *  erase. Capacity must be a power of 2. Against anti-hash tests xor x with a random
- *  seed in chash.
+ * Description: Faster unordered\_map<ll, int> (\tilde{}3x): h[k], find,
+ *  erase. Capacity: power of 2. Anti-hash: xor x with a random seed in chash.
  */
 #pragma once
 

@@ -2,7 +2,6 @@
  * Description: Exact angle order, CCW from +x axis. Same direction: shorter first, or -1 if same =
  *  false. No zero vectors.
  * Usage: sort(all(v), [](pll a, pll b){ return cmp(a, b); });
- * Time: O(1)
  */
 // -1: a // b (if same), 0/1: a < b
 int cmp(pll a, pll b, bool same = true){

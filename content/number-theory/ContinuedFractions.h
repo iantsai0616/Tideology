@@ -4,7 +4,7 @@
  * License: CC0
  * Source: Wikipedia
  * Description: approximate(x, N): closest $p/q$ to real $x \ge 0$ with $p, q \le N$; $|p/q - x| \le 1/qN$.
- *  Consecutive convergents satisfy $p_{k+1}q_k - q_{k+1}p_k = (-1)^k$ and alternate around x.
+ *  Convergents alternate around x, $p_{k+1}q_k - q_{k+1}p_k = (-1)^k$.
  * Time: O(\log N)
  * Status: stress-tested for n <= 300
  */

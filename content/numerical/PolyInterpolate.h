@@ -3,8 +3,8 @@
  * Date: 2017-05-10
  * License: CC0
  * Source: Wikipedia
- * Description: Coefficients a[0..n-1] (low to high) of the degree $n-1$ polynomial through the points
- *  $(x_i, y_i)$, x distinct. For precision pick $x_k = c\cos(k\pi/(n-1))$.
+ * Description: Coefficients a[0..n-1] (low to high) of the degree $n-1$ polynomial through
+ *  $(x_i, y_i)$, x distinct. Precision: $x_k = c\cos(k\pi/(n-1))$.
  * Time: O(n^2)
  */
 #pragma once
