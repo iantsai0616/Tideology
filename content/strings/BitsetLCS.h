@@ -2,7 +2,8 @@
  * Author: Tideology
  * Source: Hyyro, Bit-parallel LCS-length computation revisited (2004)
  * License: CC0
- * Description: Length of the longest common subsequence, 64 columns per word operation.
+ * Description: lcs(a, b) = length of a longest common subsequence; any bytes,
+ *  no reconstruction.
  * Time: $O(|a| |b| / 64)$, $O(256 |b| / 64)$ memory
  * Status: stress-tested
  */

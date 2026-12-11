@@ -1,6 +1,7 @@
 /**
- * Description: Randomized incremental algorithm for the minimum enclosing circle of a
- * non-empty point set. Requires a circumcenter routine for three boundary points.
+ * Description: Smallest circle containing all points (non-empty; shuffles pts). circumcenter needs
+ *  non-collinear points.
+ * Usage: auto [c, r] = MinimumEnclosingCircle(pts); // pdd
  * Time: O(N) expected
  */
 pair<pdd, ld> circumcenter(pdd A, pdd B, pdd C){

@@ -2,9 +2,10 @@
  * Author: Tideology
  * Description: Link-cut tree (1-based), forest with path sums; other ops: edit up().
  *  Subtree sums: sub = sub[l] + sub[r] + val + vir; in access vir[y] += sub[ch[y][1]] - sub[last];
- *  link: makeRoot(x), access(y), p[x] = y, vir[y] += sub[x], up(y).
- * Usage: LCT t(n); t.link(u, v); t.cut(u, v); t.connected(u, v);
- *  t.update(u, x); t.query(u, v); // sum on the path u-v
+ *  link: also vir[y] += sub[x] after access(y).
+ * Usage: LCT t(n); t.link(u, v); t.cut(u, v);
+ *  t.connected(u, v); t.update(u, x); // val[u] = x
+ *  t.query(u, v); // sum on the path u-v
  *  t.lca(r, u, v); // with root r
  * Time: O(\log N) amortized
  * Status: stress-tested, Library Checker dynamic\_tree\_vertex\_add\_path\_sum

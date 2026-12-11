@@ -2,7 +2,7 @@
  * Author: Jakob Kogler, chilli, pajenegod
  * Date: 2020-04-12
  * License: CC0
- * Description: Prime sieve for generating all primes smaller than LIM.
+ * Description: eratosthenes(): primes $<$ LIM ascending; fills isPrime.
  * Time: LIM=1e9 $\approx$ 1.5s
  * Status: Stress-tested
  * Details: Despite its n log log n complexity, segmented sieve is still faster

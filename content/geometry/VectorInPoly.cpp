@@ -1,6 +1,6 @@
 /**
- * Description: Tests whether a directed vector from a polygon vertex lies inside the
- * local angle formed by the previous and next vertices, with optional strict boundaries.
+ * Description: Does vector cur$\to$p point into CCW polygon prv, cur, nxt? strict = 1: along an
+ *  edge is out, 0: in.
  * Time: O(1)
  */
 // ori(a, b, c) >= 0, valid: "strict" angle from a-b to a-c

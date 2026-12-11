@@ -1,17 +1,18 @@
 /**
- * Description: Builds the perpendicular-bisector half-planes of every Voronoi cell from
- * a Delaunay triangulation. Run half-plane intersection to obtain the actual cells.
- * Time: O(N^2) including Delaunay construction
+ * Description: vec[u]: Lines whose left sides contain pts[u]; halfPlaneInter of vec[u] plus a box
+ *  is the cell of u. Needs triangulate (Delaunay); points distinct, not all collinear.
+ * Usage: build_voronoi_line(n, pts); // pts *= 2 first; then |x| <= 1e9
+ * Time: O(N \log N) for the lines
  */
-// all coord. is even, you may want to call halfPlaneInter after then
 vector<vector<Line>> vec;
 void build_voronoi_line(int n, vector<pll> &pts) {
-  Delaunay tool(n, pts); // Delaunay
-  vec.clear(), vec.resize(n);
-  for (int i = 0; i < n; ++i)
-    for (auto e : tool.head[i]) {
-      int u = tool.oidx[i], v = tool.oidx[e.id];
-      pll m = (pts[v] + pts[u]) / 2LL, d = perp(pts[v] - pts[u]);
-      vec[u].pb(Line(m, m + d));
+  vector<pll> t = triangulate(pts); map<pll, int> id;
+  rep(i, 0, n) id[pts[i]] = i; vec.assign(n, {});
+  rep(i, 0, sz(t)) {
+    pll a = t[i], b = t[i / 3 * 3 + (i + 1) % 3];
+    for (auto [u, v] : {pair(a, b), pair(b, a)}) {
+      pll m = (u + v) / 2LL, d = perp(v - u);
+      vec[id[u]].pb(Line(m, m + d));
     }
+  }
 }

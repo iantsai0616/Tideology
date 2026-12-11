@@ -4,8 +4,10 @@
  * License: CC0
  * Source: https://github.com/spaghetti-source/algorithm/blob/master/graph/arborescence.cc
  * and https://github.com/bqi343/USACO/blob/42d177dfb9d6ce350389583cfa71484eb8ae614c/Implementations/content/graphs%20(12)/Advanced/DirectedMST.h for the reconstruction
- * Description: Finds a minimum spanning
- * tree/arborescence of a directed graph, given a root node. If no MST exists, returns -1.
+ * Description: Min-cost arborescence rooted at r; edge \{a, b, w\} is $a \to b$. Returns
+ *  \{cost, par\} (par[r] = -1), \{-1, \{\}\} if none. Needs RollbackUF (not printed):
+ *  find (no path compression), join, time(), rollback(t).
+ * Usage: auto [cost, par] = dmst(n, r, g); // vector<Edge> g
  * Time: O(E \log V)
  * Status: Stress-tested, also tested on NWERC 2018 fastestspeedrun
  */

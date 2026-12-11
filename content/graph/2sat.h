@@ -3,18 +3,12 @@
  * Date: 2011-11-29
  * License: CC0
  * Source: folklore
- * Description: Calculates a valid assignment to boolean variables a, b, c, ... to a 2-SAT problem,
- * so that an expression of the type $(a||b)\&\&(!a||c)\&\&(d||!b)\&\&...$
- * becomes true, or reports that it is unsatisfiable.
- * Negated variables are represented by bit-inversions (\texttt{\tilde{}x}).
- * Usage:
- *  TwoSat ts(number of boolean variables);
- *  ts.either(0, \tilde3); // Var 0 is true or var 3 is false
- *  ts.setValue(2); // Var 2 is true
- *  ts.atMostOne({0, \tilde1, 2}); // <= 1 of vars 0, \tilde1 and 2 are true
- *  ts.solve(); // Returns true iff it is solvable
- *  ts.values[0..N-1] holds the assigned values to the vars
- * Time: O(N+E), where N is the number of boolean variables, and E is the number of clauses.
+ * Description: 2-SAT on vars [0, N), literal \texttt{\tilde{}x} = not x. solve() returns false if
+ *  unsatisfiable, else values[i] (0/1) satisfies all clauses.
+ * Usage: TwoSat ts(N); ts.either(0, \tilde3); // x0 or not x3
+ *  ts.setValue(2); ts.atMostOne({0, \tilde1, 2});
+ *  bool ok = ts.solve(); // ts.addVar() adds a var
+ * Time: O(N+E), N = vars, E = clauses
  * Status: stress-tested
  */
 #pragma once

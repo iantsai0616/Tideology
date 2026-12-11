@@ -1,6 +1,5 @@
 /**
- * Description: Returns the zero, one, or two intersection points between a circle and
- * the infinite line through points a and b.
+ * Description: Circle (c, r) $\cap$ line ab: 0, 1 or 2 points in order along $a \to b$.
  * Time: O(1)
  */
 vector<pdd> circleLineIntersection(pdd c, double r, pdd a, pdd b) {

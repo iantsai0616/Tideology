@@ -1,6 +1,7 @@
 /**
- * Description: Tests whether a point lies inside a convex polygon in logarithmic time.
- * The strict flag controls whether boundary points are accepted.
+ * Description: Is p in strictly convex polygon C (CW or CCW, no collinear vertices)? strict:
+ *  boundary is outside.
+ * Usage: PointInConvex(C, p, false); // boundary is inside
  * Time: O(\log N)
  */
 bool PointInConvex(const vector<pll> &C, pll p, bool strict = true) {

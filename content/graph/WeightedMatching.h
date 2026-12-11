@@ -1,6 +1,8 @@
 /**
  * Author: Jeremy Lim, Joshua Andersson
- * Description: Minimum-cost matching of every row to a distinct column. N<=M.
+ * Description: Min-cost matching of rows of C ($N \times M$, N <= M) to a distinct column;
+ *  negative costs OK. Returns \{cost, match\}, match[row] = col.
+ * Usage: auto [cost, mt] = hungarian(C); // vector<vector<ll>>
  * Time: O(N^2 M)
  * Status: stress-tested
  */

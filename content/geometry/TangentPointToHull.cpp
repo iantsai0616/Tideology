@@ -1,6 +1,7 @@
 /**
- * Description: Finds one contact vertex for each tangent from a point strictly outside
- * a convex polygon. The polygon must be stored in cyclic order.
+ * Description: Tangents from p to strictly convex C: C is left of $p \to$ C[a] and right of $p \to$
+ *  C[b]. Uses CycTsearch.
+ * Usage: auto [a, b] = get_tangent(C, p); // indices
  * Time: O(\log N)
  */
 /* The point should be strictly out of hull

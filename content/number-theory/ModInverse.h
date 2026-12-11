@@ -1,6 +1,6 @@
 /**
  * Author: Simon Lindholm
- * Description: Inverses of [1, n) modulo a prime, assuming n <= mod.
+ * Description: inverses(n, mod)[i] $= i^{-1}$ for $1 \le i < n$; mod prime, $n \le$ mod.
  * Time: O(n)
  * Status: stress-tested
  */

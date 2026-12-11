@@ -2,7 +2,7 @@
  * Author: Mattias de Zalenski, Fredrik Niemelä, Per Austrin, Simon Lindholm
  * Date: 2002-09-26
  * Source: Max Bennedich
- * Description: Computes $\displaystyle \binom{k_1 + \dots + k_n}{k_1, k_2, \dots, k_n} = \frac{(\sum k_i)!}{k_1!k_2!...k_n!}$.
+ * Description: multinomial(v) $= (\sum v_i)! / \prod v_i!$, exact (no mod) while result $\cdot \sum v_i <$ 9e18.
  * Status: Tested on kattis:lexicography
  */
 #pragma once

@@ -3,7 +3,8 @@
  * Date: 2015-05-12
  * License: CC0
  * Source: own work
- * Description:
+ * Description: Minimizing; accepts neighbor value nw w.p. $e^{(ans-nw)/factor}$;
+ *  ans = current (not best) value.
  * Status: tested
  */
 #pragma once

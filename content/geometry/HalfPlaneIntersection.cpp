@@ -1,6 +1,8 @@
 /**
- * Description: Intersects directed half-planes and returns the boundary lines of the
- * resulting convex region. Assumes the intersection is non-empty and checks strict inclusion.
+ * Description: Region strictly left of every Line $X \to Y$; add a
+ *  bounding box. Returns sides CCW. cmp: PolarAngleComp.
+ * Usage: auto h = halfPlaneInter(ls); // sz(h) < 3: empty
+ *  corner: intersect(h[i].X, h[i].Y, h[j].X, h[j].Y), j=i+1
  * Time: O(N \log N)
  */
 pll area_pair(Line a, Line b) 

@@ -1,5 +1,5 @@
 /**
- * Description: Solves A*x=b over F2. Returns {rank, x}, or {-1, {}}.
+ * Description: SolveLinear over $\mathbb{F}_2$: A = n bitset rows, m $\le$ bitset size.
  * Time: O(N^2M)
  * Status: stress-tested
  */

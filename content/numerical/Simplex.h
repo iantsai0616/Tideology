@@ -2,10 +2,10 @@
  * Author: Stanford
  * Source: Stanford Notebook
  * License: MIT
- * Description: Maximizes $c^T x$ subject to $Ax \le b$ and $x \ge 0$.
- * Duality: min $b^T y$ subject to $A^T y \ge c$, $y \ge 0$; finite optima agree.
- * Returns \{value, x\}; value is -inf if infeasible and inf if unbounded.
+ * Description: Max $c^T x$, $Ax \le b$, $x \ge 0$. -inf: infeasible, inf: unbounded.
+ * Usage: auto [val, x] = LPSolver(A, b, c).solve();
  * Time: O(NM * \#pivots), exponential in the worst case
+ * Duality: min $b^T y$ subject to $A^T y \ge c$, $y \ge 0$; finite optima agree.
  * Status: stress-tested
  */
 #pragma once

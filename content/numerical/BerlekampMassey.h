@@ -3,11 +3,8 @@
  * Date: 2017-10-31
  * License: CC0
  * Source: Wikipedia
- * Description: Recovers any $n$-order linear recurrence relation from the first
- * $2n$ terms of the recurrence.
- * Useful for guessing linear recurrences after brute-forcing the first terms.
- * Should work on any field, but numerical stability for floats is not guaranteed.
- * Output will have size $\le n$.
+ * Description: Shortest c with $s_i = \sum_j c_j s_{i-j-1}$, modulo the prime global mod (ModPow.h);
+ *  $2n$ terms suffice for order $n$. Feed c to linearRec as tr.
  * Usage: berlekampMassey({0, 1, 1, 3, 5, 11}) // {1, 2}
  * Time: O(N^2)
  * Status: bruteforce-tested mod 5 for n <= 5 and all s

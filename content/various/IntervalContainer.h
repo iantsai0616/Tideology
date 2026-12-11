@@ -1,10 +1,10 @@
 /**
  * Author: Simon Lindholm
  * License: CC0
- * Description: Add and remove intervals from a set of disjoint intervals.
- * Will merge the added interval with any overlapping intervals in the set when adding.
- * Intervals are [inclusive, exclusive).
- * Time: O(\log N)
+ * Description: Disjoint half-open intervals [L, R) in set<pii> is. addInterval(is, L, R)
+ *  merges [L, R) with overlapping or touching intervals, returns an iterator to it
+ *  (end() if L = R); removeInterval cuts [L, R) out.
+ * Time: O(\log N) amortized
  * Status: stress-tested
  */
 #pragma once

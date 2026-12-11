@@ -1,6 +1,7 @@
 /**
- * Description: Rotates a sweep direction through all pairwise point directions while
- * maintaining the order of points and grouping simultaneous collinear events.
+ * Description: Skeleton over directions d = p[j] - p[i], CCW from +x (distinct points). At // do
+ *  something, d = e[i].d and ord sorts points by cross(d, p) (pos is its inverse);
+ *  pairs of this d are adjacent and swap next. Uses cmp.
  * Time: O(N^2 \log N)
  */
 struct Event {

@@ -1,7 +1,9 @@
 /**
  * Author: Takanori Maehara
  * Source: Library Checker
- * Description: Maximum matching in a general undirected graph.
+ * Description: Max matching in a general undirected graph, 0-based. calc() returns \{size, mt\},
+ *  mt[v] = partner or -1.
+ * Usage: GeneralMatching g(n); g.addEdge(u, v); g.calc();
  * Time: O(N^3)
  * Status: stress-tested, Library Checker
  */

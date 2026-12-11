@@ -1,6 +1,6 @@
 /**
- * Description: Computes the circumcenter, incenter, centroid, and orthocenter of a
- * non-degenerate triangle.
+ * Description: Circumcenter, incenter, centroid, orthocenter of a nondegenerate triangle; radii in
+ *  comments, s: perimeter.
  * Time: O(1)
  */
 pdd circenter(pdd p0, pdd p1, pdd p2) { // SCOPE HASH

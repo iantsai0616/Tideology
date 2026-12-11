@@ -1,7 +1,8 @@
 /**
- * Description: Li Chao tree on known x-coordinates; supports line/segment add.
- * Usage: LiChao tr(xs); tr.add({m, b}); tr.add({m, b}, l, r); tr.query(x);
- * Time: O(log N) per line/query, O(log^2 N) per segment
+ * Description: Min of lines $mx+b$ (mn = false: max) at fixed x-coords xs. add(f, l, r): f
+ *  only on $l \le x \le r$. query(x): x in xs; $\pm$4e18 if uncovered.
+ * Usage: LiChao tr(xs); tr.add({m, b}); tr.query(x);
+ * Time: O(\log N) per line/query, O(\log^2 N) per segment
  * Status: stress-tested
  */
 #pragma once
@@ -44,7 +45,7 @@ struct LiChao {
     return mn?min(ans, z):max(ans, z);
   }
   ll query(ll q){
-    q=lower_bound(all(x), q)-x.begin(); assert(q<sz(x));
-    return query(1, 0, sz(x), q);
+    int i=lower_bound(all(x), q)-x.begin();
+    return assert(x.at(i)==q), query(1, 0, sz(x), i);
   }
 };

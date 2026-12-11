@@ -1,8 +1,8 @@
 /**
  * Author: User adamant on CodeForces
  * Source: http://codeforces.com/blog/entry/12143
- * Description: For each position in a string, computes p[0][i] = half length of
- *  longest even palindrome around pos i, p[1][i] = longest odd (half rounded down).
+ * Description: p[0][i] = max k with s[i-k, i+k) a palindrome (even), p[1][i] = max k
+ *  with s[i-k, i+k] one (odd). Longest = max of $2p[0][i]$, $2p[1][i]+1$.
  * Time: O(N)
  * Status: Stress-tested
  */

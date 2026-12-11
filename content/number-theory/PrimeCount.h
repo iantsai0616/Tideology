@@ -2,7 +2,7 @@
  * Author: Benjamin Qi
  * Source: https://github.com/bqi343/cp-notebook (PrimeCnt.h)
  * License: CC0
- * Description: Number of primes $\le N$ (Lucy-style). countPrimes(1e13) = 346065536839.
+ * Description: $\pi(N)$, primes $\le N$; countPrimes(1e13) = 346065536839.
  * Time: $O(N^{3/4} / \log N)$, about 0.03s for $N = 10^{11}$
  * Status: tested against sieve for $N \le 2 \cdot 10^6$, Library Checker counting\_primes
  */

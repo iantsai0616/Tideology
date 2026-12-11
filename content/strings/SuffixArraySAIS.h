@@ -1,7 +1,8 @@
 /**
  * Author: AtCoder Library
  * License: CC0
- * Description: Linear suffix array by SA-IS. Includes the empty suffix.
+ * Description: SAIS S(s): same output as SuffixArray (sa, lcp of size n+1, sa[0] = n),
+ *  linear time. No nul chars.
  * Time: O(n)
  * Status: stress-tested, yosupo
  */

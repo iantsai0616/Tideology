@@ -2,8 +2,8 @@
  * Author: Tideology
  * Source: inclusion-exclusion over "points below a segment"; ties in x are broken by y,
  * which is a shear and keeps every orientation, so vertical edges need no special case.
- * Description: Number of points of B strictly inside triangle A[a], A[b], A[c]
- * (points on the border or equal to a vertex do not count). A = B is fine.
+ * Description: Number of points of B strictly inside triangle A[a], A[b], A[c] (border excluded).
+ *  A = B is fine.
  * Usage: TriCount tc(A, B); tc.query(a, b, c);
  * Time: O(N^2 M) preprocessing, O(1) per query
  * Status: stress-tested, Library Checker count\_points\_in\_triangle

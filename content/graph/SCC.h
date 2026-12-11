@@ -1,5 +1,7 @@
 /**
- * Description: Iterative Kosaraju SCC. sccid is in reverse topological order.
+ * Description: Kosaraju SCC, directed, 0-based. build() returns count k; sccid[v] in [0, k) is
+ *  reverse topological: edge u->v implies sccid[u] >= sccid[v].
+ * Usage: SCC s(n); s.add_edge(u, v); int k = s.build();
  * Time: O(V+E)
  * Status: stress-tested, Library Checker
  */

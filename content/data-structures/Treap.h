@@ -2,10 +2,10 @@
  * Author: someone on Codeforces
  * Date: 2017-03-14
  * Source: folklore
- * Description: A short self-balancing tree. It acts as a
- *  sequential container with log-time splits/joins, and
- *  is easy to augment with additional data.
- * Time: $O(\log N)$
+ * Description: Implicit treap. split(t, k) $\to$ (first k nodes, rest); merge(l, r)
+ *  concatenates; ins(t, n, i) puts n at index i; each(t, f) visits in order.
+ * Usage: Node* t = 0; t = ins(t, new Node(x), i);
+ * Time: O(\log N) expected
  * Status: stress-tested
  */
 #pragma once

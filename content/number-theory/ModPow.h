@@ -3,7 +3,7 @@
  * Date: 2019-04-24
  * License: CC0
  * Source: folklore
- * Description:
+ * Description: $b^e \bmod m$, $b, e \ge 0$, $m^2$ fits in ll.
  * Status: tested
  */
 #pragma once

@@ -1,5 +1,6 @@
 /**
- * Description: Simple bipartite matching. r[v] is the left match of right v.
+ * Description: Same as HopcroftKarp but simpler; no l array.
+ * Usage: DFSMatching g(N, M); g.addEdge(u, v); g.calc();
  * Time: O(VE)
  * Status: stress-tested
  */

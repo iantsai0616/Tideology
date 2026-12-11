@@ -1,8 +1,9 @@
 /**
  * Author: chilli
  * License: CC0
- * Description: z[i] computes the length of the longest common prefix of s[i:] and s,
- * except z[0] = 0. (abacaba -> 0010301)
+ * Description: z[i] = length of the longest common prefix of s[i..] and s,
+ *  z[0] = 0 (abacaba $\to$ 0010301).
+ * Usage: Z(p+'\#'+s)[i] == sz(p) iff p occurs at i-sz(p)-1
  * Time: O(n)
  * Status: stress-tested
  */

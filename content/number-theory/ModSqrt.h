@@ -3,7 +3,8 @@
  * Date: 2016-08-31
  * License: CC0
  * Source: http://eli.thegreenplace.net/2009/03/07/computing-modular-square-roots-in-python/
- * Description: Tonelli-Shanks algorithm for modular square roots. Finds $x$ s.t. $x^2 = a \pmod p$ ($-x$ gives the other solution).
+ * Description: sqrt(a, p): x with $x^2 \equiv a \pmod p$ ($p - x$ is the other), p prime, any a; asserts if a
+ *  is a non-residue (check $a^{(p-1)/2} \equiv 1$ first).
  * Time: O(\log^2 p) worst case, O(\log p) for most $p$
  * Status: Tested for all a, p <= 10000
  */

@@ -1,6 +1,7 @@
 /**
- * Description: Given a predicate over adjacent values of a cyclically shifted unimodal
- * sequence, returns an index for which pred(x, index) is false for every x.
+ * Description: Argmax over a cyclically unimodal sequence, e.g. cross(d, C[i]) on strictly convex
+ *  C. pred(a, b) = a is strictly better than b.
+ * Usage: cyc_tsearch(n, [\&](int a, int b){return f(a)>f(b);})
  * Time: O(\log N)
  */
 int cyc_tsearch(int n, auto pred) {

@@ -1,8 +1,8 @@
 /**
  * Author: Tideology
  * Source: Eppstein, Finding the k shortest paths (1998)
- * Description: Lengths of the k shortest s-t walks (may repeat vertices), -1 if fewer.
- *  E[i] = \{u, v, w\}, w >= 0.
+ * Description: Lengths of the k shortest s-t walks (repeats OK), -1 if fewer.
+ *  Directed E[i] = \{u, v, w\}, w >= 0.
  * Time: O((N + M) \log M + K \log K)
  * Status: stress-tested, Library Checker k\_shortest\_walk
  */

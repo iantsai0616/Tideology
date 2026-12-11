@@ -2,8 +2,8 @@
  * Author: Oleksandr Bacherikov, chilli
  * Source: KACTL HullDiameter.h (rotating calipers), adapted to pair points
  * License: Boost Software License
- * Description: Squared diameter (farthest pair) of a convex polygon given in CCW order
- * without collinear points.
+ * Description: Farthest pair of a strictly convex CCW polygon.
+ * Usage: auto [d2, ij] = hullDiameter(h); // d2: squared
  * Time: O(n)
  * Status: stress-tested, Library Checker furthest\_pair
  */

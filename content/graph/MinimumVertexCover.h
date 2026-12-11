@@ -1,6 +1,7 @@
 /**
- * Description: Minimum vertex cover in a bipartite graph.
- * Returns left vertices as u and right vertices as n+v.
+ * Description: Bipartite min vertex cover (size = max matching). cover() lists left u as u,
+ *  right v as N+v.
+ * Usage: MinimumVertexCover g(N, M); g.addEdge(u, v);
  * Time: O(E sqrt(V))
  * Status: stress-tested
  */

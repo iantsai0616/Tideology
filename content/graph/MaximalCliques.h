@@ -3,9 +3,9 @@
  * Date: 2018-07-18
  * License: CC0
  * Source: https://en.wikipedia.org/wiki/Bron%E2%80%93Kerbosch_algorithm
- * Description: Runs a callback for all maximal cliques in a graph (given as a
- * symmetric bitset matrix; self-edges not allowed). Callback is given a bitset
- * representing the maximal clique.
+ * Description: Calls f(B clique) for each maximal clique; eds = symmetric adjacency bitsets,
+ *  no self-loops, n <= 128.
+ * Usage: cliques(eds, [\&](B c){ ... });
  * Time: O(3^{n/3}), much faster for sparse graphs
  * Status: stress-tested
  */

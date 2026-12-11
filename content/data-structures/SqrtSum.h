@@ -1,8 +1,8 @@
 /**
- * Description: Sqrt decomposition: point add and range sum on [0, n).
- * Pair with Mo (many adds, few queries), e.g. on the value domain.
- * kth: min p with sum [0, p] > k, needs all a >= 0; n if none.
- * Usage: SqrtSum s(n); s.add(i, v); s.query(l, r) = sum [l, r); s.kth(k);
+ * Description: Point add, range sum on [0, n); suits Mo (many adds, few sums).
+ *  kth(k) = min p with $a_0+\dots+a_p > k$, else n (0-indexed k-th smallest of
+ *  counts; needs $a \ge 0$).
+ * Usage: SqrtSum s(n); s.add(i, v); s.query(l, r); // [l, r)
  * Time: O(1) add, O(\sqrt N) query/kth
  * Status: stress-tested
  */

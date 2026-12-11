@@ -1,6 +1,8 @@
 /**
- * Description: Single-source shortest paths with negative cycles.
- * Unreachable vertices have INF; vertices after a negative cycle have -INF.
+ * Description: Directed, 0-based shortest paths from s, negative weights OK. d[v] = INF if
+ *  unreachable, -INF if a negative cycle is on an s-v walk; par = parent.
+ * Usage: BellmanFord g(n); g.addEdge(u, v, w);
+ *  auto [d, par] = g.calc(s);
  * Time: O(VE)
  * Status: stress-tested
  */

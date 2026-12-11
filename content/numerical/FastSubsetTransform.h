@@ -3,9 +3,8 @@
  * Date: 2015-06-25
  * License: GNU Free Documentation License 1.2
  * Source: csacademy
- * Description: Transform to a basis with fast convolutions of the form
- * $\displaystyle c[z] = \sum\nolimits_{z = x \oplus y} a[x] \cdot b[y]$,
- * where $\oplus$ is one of AND, OR, XOR. The size of $a$ must be a power of two.
+ * Description: conv(a, b): $c_z = \sum_{x \& y = z} a_x b_y$, sizes equal powers of 2. For OR/XOR use the
+ *  commented lines (XOR: divide by n in inverse). With mod: entries in [0, mod), AND only.
  * Time: O(N \log N)
  * Status: stress-tested
  */

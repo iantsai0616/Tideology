@@ -2,7 +2,8 @@
  * Author: Simon Lindholm
  * Source: KACTL ClosestPair.h, adapted to pair points
  * License: CC0
- * Description: Indices of a closest pair of points ($n \ge 2$). Needs GeometryTemplate.
+ * Description: Closest pair of points ($n \ge 2$) as indices.
+ * Usage: auto [i, j] = closestPair(pts); // vector<pll>
  * Time: O(n \log n)
  * Status: stress-tested, Library Checker closest\_pair
  */

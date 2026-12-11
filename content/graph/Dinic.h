@@ -3,9 +3,10 @@
  * Date: 2019-04-26
  * License: CC0
  * Source: https://cp-algorithms.com/graph/dinic.html
- * Description: Flow algorithm with complexity $O(VE\log U)$ where $U = \max |\text{cap}|$.
- * $O(\min(E^{1/2}, V^{2/3})E)$ if $U = 1$; $O(\sqrt{V}E)$ for bipartite matching,
- * but hopcroftKarp.h is 5x faster there (yosupo bipartitematching: 0.63s vs 3.05s).
+ * Description: Max flow, 0-based. addEdge(a, b, c, rc = 0), rc = reverse cap. leftOfMinCut(v)
+ *  = v on s side; e.flow() = flow on edge e. hopcroftKarp.h is 5x faster for matching.
+ * Usage: Dinic g(n); g.addEdge(u, v, c); ll f = g.calc(s, t);
+ * Time: O(VE\log U), U = max cap; O(E\sqrt V) for matching
  * Status: Tested on SPOJ FASTFLOW and SPOJ MATCHING, stress-tested
  */
 #pragma once

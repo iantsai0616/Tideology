@@ -1,6 +1,6 @@
 /**
- * Description: Orders directed point pairs by angle and provides an $O(N^3)$ transition
- * skeleton for dynamic programming over convex polygons.
+ * Description: Snippet (n distinct pts, cmp) for DP over strictly convex polygons:
+ *  solve(b) scans edges i$\to$j by angle, CCW chains, lowest vertex b.
  * Time: O(N^3)
  */
 sort(all(pts), [&](pll x, pll y) {

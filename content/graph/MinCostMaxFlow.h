@@ -1,14 +1,11 @@
 /**
  * Author: Stanford, KACTL
  * Source: Stanford notebook, https://github.com/kth-competitive-programming/kactl
- * Description: Successive shortest path min-cost max-flow using potentials and a PBDS heap.
- *  Call setpi before maxflow if initial residual edges can have negative costs.
- *  Negative-cost cycles are not supported.
- * Usage: Prefer when the number of augmentations is small, or each shortest path can push
- *  a large bottleneck flow. Usually the simplest and fastest default for ordinary MCMF.
- *  Initial negative edges need setpi; negative cycles need the lower-bound transformation
- *  described below, or CostScalingMCMF. PBDS requires GNU GCC/libstdc++.
- * Time: O(F E log V), and O(V E) for setpi
+ * Description: Min-cost max-flow, successive shortest paths; fast for few augmentations.
+ *  Negative costs: call setpi(s) first; negative cycles: use CostScalingMCMF. Uses GNU PBDS.
+ * Usage: MCMF g(n); g.addEdge(u, v, cap, cost);
+ *  auto [flow, cost] = g.maxflow(s, t);
+ * Time: O(F E \log V), setpi O(VE)
  * Status: Stress-tested by KACTL
  */
 #pragma once

@@ -1,6 +1,8 @@
 /**
  * Author: chilli, SJTU, Janez Konc
- * Description: Fast maximum clique for a symmetric bitset graph, n <= 200.
+ * Description: Max clique, fast in practice; e = symmetric adjacency bitsets, no self-loops,
+ *  n <= 200.
+ * Usage: vi q = Maxclique(e).maxClique(); // vertices
  * Status: stress-tested
  */
 #pragma once

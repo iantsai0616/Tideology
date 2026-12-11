@@ -1,5 +1,6 @@
 /**
- * Description: Solves A*x=b. Returns {rank, x}, or {-1, {}} if inconsistent.
+ * Description: Solves $Ax = b$, A is $n \times m$. Returns \{rank, x\} (free variables 0; unique iff
+ *  rank = m) or \{-1, \{\}\} if inconsistent.
  * Time: O(N^2M)
  * Status: stress-tested
  */

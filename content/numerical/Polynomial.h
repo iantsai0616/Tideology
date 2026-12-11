@@ -1,7 +1,8 @@
 /**
  * Author: David Rydh, Per Austrin
  * Date: 2003-03-16
- * Description:
+ * Description: Coefficients a[i] of $x^i$; p(x) evaluates, diff() differentiates,
+ *  divroot(x0) divides by $x - x_0$.
  */
 #pragma once
 

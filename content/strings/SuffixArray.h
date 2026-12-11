@@ -4,14 +4,10 @@
  * License: Unknown
  * Source: Suffix array - a powerful tool for dealing with strings
  * (Chinese IOI National team training paper, 2009)
- * Description: Builds suffix array for a string.
- * \texttt{sa[i]} is the starting index of the suffix which
- * is $i$'th in the sorted suffix array.
- * The returned vector is of size $n+1$, and \texttt{sa[0] = n}.
- * The \texttt{lcp} array contains longest common prefixes for
- * neighbouring strings in the suffix array:
- * \texttt{lcp[i] = lcp(sa[i], sa[i-1])}, \texttt{lcp[0] = 0}.
- * The input string must not contain any nul chars.
+ * Description: Includes the empty suffix: sa, lcp have size n+1, sa[0] = n; sa[i] =
+ *  start of the i-th smallest suffix, lcp[i] = LCP(sa[i-1], sa[i]), lcp[0] = 0. No nul
+ *  chars. For vi input: values in [1, lim), drop the (unsigned char) cast.
+ * Usage: SuffixArray S(s); int i = S.sa[1]; // least non-empty
  * Time: O(n \log n)
  * Status: stress-tested, yosupo
  */

@@ -1,9 +1,16 @@
 /**
  * Author: David Rydh, Per Austrin
  * Date: 2003-03-16
- * Description: Polynomial operations from std\_abs codebook. Uses NumberTheoreticTransform.h.
- * Sqrt needs QuadraticResidue(a, mod) returning -1 if none (ModSqrt.h asserts instead);
- * TaylorShift/SamplingShift need fac[i] = i!, facp[i] = 1/i!.
+ * Description: Mod 998244353 (NumberTheoreticTransform.h); coefficients low to high in [0, mod).
+ *  Mul(a, b, k) = first k terms of $ab$. Inverse ($a_0 \ne 0$), Ln ($a_0 = 1$), Exp ($a_0 = 0$),
+ *  Sqrt (\{-1\} if none), PolyPow(a, k) (ll $k \ge 0$, may be huge) return the result mod $x^{|a|}$.
+ *  Divide(a, b) = \{Q, R\} with $a = bQ + R$, b.back() $\ne 0$. Evaluate(a, x) = \{$a(x_i)$\}.
+ *  Interpolate(x, y) passes through $(x_i, y_i)$, x distinct. TaylorShift(a, c) = $a(x + c)$,
+ *  needs fac[i] $= i!$, facp[i] $= 1/i!$. Sqrt needs QuadraticResidue (Usage; sqrt from ModSqrt.h).
+ *  Mul needs $|a|+|b|-1 \le N$, the others $|a| \le N/2$.
+ * Usage: ll QuadraticResidue(ll v, ll p){ // a root of v, or -1
+ *  return Pow(v, (p-1)/2) == 1 ? sqrt(v, p) : -1; }
+ * Time: O(n \log n); Evaluate, Interpolate O(n \log^2 n)
  */
 #pragma once
 
@@ -129,7 +136,7 @@ Poly PolyPow(Poly a, ll k) {
   Poly ans(n, 0);
   while (m < n && a[m] == 0) m++;
   if (k && m && (k >= n || k * m >= n)) return ans;
-  if (m == n) return ans[0] = 1, ans;
+  if (m == n || !k) return ans[0] = 1, ans;
   int lead = m * k;
   Poly b(a.begin() + m, a.end());
   ll base = Pow(b[0], k), inv = Pow(b[0], mod - 2);
@@ -142,10 +149,10 @@ Poly PolyPow(Poly a, ll k) {
   for (int i = lead; i < n; ++i)
     ans[i] = mul(b[i - lead], base);
   return ans;
-} // 429212
+} // 81b362
 vector <ll> Evaluate(Poly a, vector <ll> x) {
   if (x.empty()) return {};
-  int n = sz(x);
+  int n = sz(x); a.pb(0);
   vector <Poly> up(n * 2);
   for (int i = 0; i < n; ++i)
     up[i + n] = {sub(0, x[i]), 1};
@@ -158,7 +165,7 @@ vector <ll> Evaluate(Poly a, vector <ll> x) {
   Poly y(n);
   for (int i = 0; i < n; ++i) y[i] = down[i + n][0];
   return y;
-} // 84b37b
+} // 3a6c00
 Poly Interpolate(vector <ll> x, vector <ll> y) {
   int n = sz(x);
   vector <Poly> up(n * 2);

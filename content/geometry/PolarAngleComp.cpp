@@ -1,6 +1,7 @@
 /**
- * Description: Compares integer vectors by polar angle without trigonometry. Equal
- * directions can be ordered by squared length or reported as equivalent.
+ * Description: Exact angle order, CCW from +x axis. Same direction: shorter first, or -1 if same =
+ *  false. No zero vectors.
+ * Usage: sort(all(v), [](pll a, pll b){ return cmp(a, b); });
  * Time: O(1)
  */
 // -1: a // b (if same), 0/1: a < b

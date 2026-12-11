@@ -1,7 +1,8 @@
 /**
  * Author: Per Austrin
- * Description: Finds the distinct real roots of a polynomial in [xmin, xmax].
- * Time: O(n^2 log(1/epsilon))
+ * Description: Distinct real roots in [xmin, xmax], ascending, no repeats.
+ * Usage: polyRoots({{2, -3, 1}}, -9, 9) // {1, 2}
+ * Time: O(n^2 \log(1/\epsilon))
  */
 #pragma once
 

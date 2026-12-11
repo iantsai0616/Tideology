@@ -1,12 +1,14 @@
 /**
- * Description: Common 2D geometry primitives for pair-based points, including vector
- * arithmetic, orientation, segment tests, line intersection, projection, and reflection.
+ * Description: pll exact for $|x| \le 10^9$, pdd: eps. ori $= 1$ iff c is left of $a \to
+ *  b$. intersect: lines p1p2, p3p4 (not parallel). project/reflect of p3 on p1p2.
  * Time: O(1) per operation
  */
 using ld = double;
 using pdd = pair<ld, ld>;
 #define X first
 #define Y second
+using Line = pair<pll, pll>; // HPI, Voronoi
+struct Cir { pdd O; ld R; };
 const ld eps = 1e-9;
 
 #define TEMP template<class T>

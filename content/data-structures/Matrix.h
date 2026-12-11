@@ -3,11 +3,11 @@
  * Date: 2009-08-03
  * License: CC0
  * Source: My head
- * Description: Basic operations on square matrices.
- * Usage: Matrix<int, 3> A;
- *  A.d = {{{{1, 2, 3}}, {{4, 5, 6}}, {{7, 8, 9}}}};
- *  array<int, 3> vec = {1, 2, 3};
- *  vec = (A^N) * vec;
+ * Description: $N \times N$ matrix over T: A*B, A*v, $A^p$ ($p \ge 0$). d starts at 0;
+ *  no modulo, so use a mod-int T.
+ * Usage: Matrix<int, 3> A; A.d[0][1] = 1;
+ *  array<int, 3> v{1, 2, 3}; v = (A^k) * v; // ^ needs ()
+ * Time: O(N^3) per product, O(N^3 \log p) for $A^p$
  * Status: tested
  */
 #pragma once

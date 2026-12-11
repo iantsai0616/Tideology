@@ -1,6 +1,6 @@
 /**
- * Description: Computes the area of intersection between a circle and a polygon whose
- * vertices are given in boundary order.
+ * Description: Area of circle (O, r) $\cap$ simple polygon (any orientation).
+ * Usage: double a = areaPolyCircle(poly, O, r); // vector<pdd>
  * Time: O(N)
  */
 const double PI = acos(-1);

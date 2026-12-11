@@ -1,7 +1,9 @@
 /**
- * Description: Generalized suffix automaton for lowercase strings.
- * Construct with total length, insert strings, build, then solve for cnt.
- * Time: O(N alphabet)
+ * Description: Suffix automaton of $s_1\#s_2\#\dots$ (over 'a'..'z', \# = 26), root 0,
+ *  go[u][c] = 0: no edge. After build() (ord = states by len) and solve(), cnt[u] =
+ *  \#occurrences of state u's substrings. exSAM(n): n = total length.
+ * Usage: exSAM a(n); a.insert(s); a.build(); a.solve();
+ * Time: O(27 N)
  * Status: stress-tested
  */
 #pragma once

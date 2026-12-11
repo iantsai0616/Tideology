@@ -1,7 +1,8 @@
 /**
- * Description: Computes the area of the union of counter-clockwise integer polygons by
- * splitting each edge into covered and uncovered parameter intervals.
- * Time: O(E^2 \log E), where E is the total number of polygon edges
+ * Description: Area of the union of simple CCW pll polygons (may be non-convex, overlap, share
+ *  edges or repeat).
+ * Usage: ld a = polyUnion(polys); // vector<vector<pll>>
+ * Time: O(E^2 \log E), E = total number of edges
  */
 ld rat(pll a, pll b) {
   return sgn(b.X) ? (ld)a.X / b.X : (ld)a.Y / b.Y;

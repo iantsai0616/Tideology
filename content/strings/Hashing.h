@@ -3,7 +3,9 @@
  * Date: 2015-03-15
  * License: CC0
  * Source: own work
- * Description: Self-explanatory methods for string hashing.
+ * Description: Polynomial hash mod $2^{64}-1$. hashInterval(a, b) hashes s[a, b), like
+ *  hashString; getHashes(s, L)[i] hashes s[i, i+L).
+ * Usage: HashInterval hi(s); H x = hi.hashInterval(a, b);
  * Status: stress-tested
  */
 #pragma once

@@ -1,7 +1,11 @@
 /**
  * Author: Simon Lindholm
- * Description: Mo ordering for half-open intervals. add/del get (index, end).
- * Time: O(N sqrt(Q)) moves
+ * Description: mo(Q, add, del, calc): Q[i] = [l, r), 0-indexed; add/del(i, e) insert
+ *  or remove index i at the left (e = 0) or right (e = 1) end; returns calc() per query,
+ *  in input order. moTree: Q[i] = \{u, v\}, keeps the vertices of path u--v inclusive,
+ *  e = 0 at u's end.
+ * Usage: auto ans = mo(Q, add, del, [\&]{ return cur; });
+ * Time: O(N \sqrt Q) moves
  * Status: stress-tested
  */
 #pragma once

@@ -1,6 +1,7 @@
 /**
- * Description: Finds the sides or vertex where an infinite directed line intersects a
- * convex polygon. Returns {-1, -1} when there is no intersection.
+ * Description: Line $a \to b$ vs strictly convex CCW C; cases in comments, hits ordered along $a
+ *  \to b$. Uses CycTsearch.
+ * Usage: pii r = lineHull(a, b, C); // pll a, b
  * Time: O(\log N)
  */
 int TangentDir(vector<pll> &C, pll dir) {

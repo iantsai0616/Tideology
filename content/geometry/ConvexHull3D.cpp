@@ -1,7 +1,8 @@
 /**
- * Description: Incrementally constructs the triangular faces of a 3D convex hull and
- * provides its coplanar face count, volume, and point-to-face distance.
- * Time: O(N^2) construction
+ * Description: Faces (a, b, c) of the 3D hull, CCW seen from outside, as indices into hull.P (=
+ *  input with a few swaps). If all coplanar, res is empty.
+ * Usage: convex_hull_3D hull(pts); for (auto f : hull.res) ...
+ * Time: O(N^2), $8N^2$ bytes of memory
  */
 struct convex_hull_3D {
 struct Face {
@@ -11,13 +12,13 @@ struct Face {
 vector<Face> res;
 vector<Point> P;
 convex_hull_3D(const vector<Point> &_P): res(), P(_P) {
-// all points coplanar case will WA, O(n^2)
-  int n = sz(P);
-  if (n <= 2) return; // be careful about edge case
-  // ensure first 4 points are not coplanar
-  swap(P[1], *find_if(all(P), [&](auto p) { return sgn(abs2(P[0] - p)) != 0; }));
-  swap(P[2], *find_if(all(P), [&](auto p) { return sgn(abs2(cross3(p, P[0], P[1]))) != 0; }));
-  swap(P[3], *find_if(all(P), [&](auto p) { return sgn(volume(P[0], P[1], P[2], p)) != 0; }));
+  int n = sz(P), j;
+  rep(k, 1, 4) { // make P[0..3] non-coplanar
+    for (j = k; j < n; j++) if (sgn(k < 2 ? abs2(P[0] - P[j])
+      : k < 3 ? abs2(cross3(P[j], P[0], P[1]))
+      : volume(P[0], P[1], P[2], P[j]))) break;
+    if (j >= n) return; else swap(P[k], P[j]);
+  }
   vector<vector<int>> flag(n, vector<int>(n));
   res.emplace_back(0, 1, 2); res.emplace_back(2, 1, 0);
   for (int i = 3; i < n; ++i) {

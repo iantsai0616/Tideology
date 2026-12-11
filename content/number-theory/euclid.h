@@ -2,9 +2,9 @@
  * Author: Unknown
  * Date: 2002-09-15
  * Source: predates tinyKACTL
- * Description: Finds two integers $x$ and $y$, such that $ax+by=\gcd(a, b)$. If
- * you just need gcd, use the built in \texttt{\_\_gcd} instead.
- * If $a$ and $b$ are coprime, then $x$ is the inverse of $a \pmod{b}$.
+ * Description: Returns $g = \gcd(a, b)$ and sets $ax + by = g$. If $g = 1$, x is $a^{-1} \bmod b$ but may be
+ *  negative: use $(x \% b + b) \% b$. For gcd alone use \texttt{\_\_gcd}.
+ * Time: O(\log \min(a, b))
  */
 #pragma once
 

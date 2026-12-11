@@ -1,7 +1,7 @@
 /**
- * Description: Exact convolution modulo M using three NTT primes and CRT.
- * Supports transform lengths up to $2^{21}$.
- * Time: O(N log N)
+ * Description: Convolution mod any $M < 2^{31}$ (3 NTTs + CRT), inputs in $[0, M)$, $|a|+|b| \le 2^{21}$.
+ * Usage: convMod<1000000007>(a, b) // size |a|+|b|-1
+ * Time: O(N \log N)
  * Status: stress-tested, Library Checker
  */
 #pragma once

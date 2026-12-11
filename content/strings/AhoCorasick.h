@@ -3,16 +3,12 @@
  * Date: 2015-02-18
  * License: CC0
  * Source: marian's (TC) code
- * Description: Aho-Corasick automaton, used for multiple pattern matching.
- * Initialize with AhoCorasick ac(patterns); the automaton start node will be at index 0.
- * find(word) returns for each position the index of the longest word that ends there, or -1 if none.
- * findAll($-$, word) finds all words (up to $N \sqrt N$ many if no duplicate patterns)
- * that start at each position (shortest first).
- * Duplicate patterns are allowed; empty patterns are not.
- * To find the longest words that start at each position, reverse all input.
- * For large alphabets, split each symbol into chunks, with sentinel bits for symbol boundaries.
- * Time: construction takes $O(26N)$, where $N =$ sum of length of patterns.
- * find(x) is $O(N)$, where N = length of x. findAll is $O(NM)$.
+ * Description: Patterns over chars [first, first+alpha) (enum, default 'A'..'Z'),
+ *  non-empty, duplicates ok. find(w)[i] = index of the longest pattern ending at w[i],
+ *  or -1. findAll(pat, w)[i] = all patterns starting at w[i], shortest first. To count
+ *  all matches, use nmatches (comments in find).
+ * Usage: AhoCorasick ac(pat); vi r = ac.find(w);
+ * Time: O(26N) build, N = total pattern length; O(|w|) find
  * Status: stress-tested
  */
 #pragma once

@@ -1,6 +1,7 @@
 /**
- * Description: Vertex-biconnected components and the block-cut forest.
- *  Original vertices are [0, n), component nodes are [n, n+nbcc).
+ * Description: Blocks and block-cut tree, undirected, 0-based: node n+k = block k with
+ *  vertices bcc(k); is\_cut(v) = articulation point. Self-loops OK.
+ * Usage: BCC b(n); b.add_edge(u, v); b.build(); // b.nbcc
  * Time: O(V+E)
  * Status: stress-tested, including parallel edges
  */
@@ -12,7 +13,7 @@ struct BCC{
   vector<vi>tree, comp;
   vi in, low;
   BCC(int n): n(n), g(n){}
-  void add_edge(int u, int v){
+  void add_edge(int u, int v){ if(u == v) return;
     g[u].pb({v, m});
     g[v].pb({u, m++});
   }

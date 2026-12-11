@@ -1,8 +1,9 @@
 /**
  * Author: David Rydh, Per Austrin
  * Date: 2003-03-16
- * Description: NTT/convolution mod 998244353; inputs in $[0, mod)$, size up to $2^{23}$.
- * Time: O(N log N)
+ * Description: In-place NTT mod 998244353, helpers mul/add/sub/Pow. sz(a): power of 2, $\le$ N (max $2^{23}$);
+ *  entries in [0, mod). ntt(a, true) inverts, incl. $1/n$. Product: Mul in Operation.h.
+ * Time: O(N \log N)
  * Status: stress-tested and benchmarked
  * //(2^16)+1, 65537, 3
  * 7*17*(2^23)+1, 998244353, 3

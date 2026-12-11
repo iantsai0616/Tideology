@@ -1,14 +1,12 @@
 /**
  * Author: dacin21, adapted to Tideology style
  * Source: https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/master/Graph/MaxFlow/MinCostMaxFlowPR.h
- * Description: Min-cost max-flow using Dinic followed by epsilon cost-scaling push-relabel.
- *  Supports negative costs and negative-cost cycles. Costs are multiplied by N internally;
- *  make sure this and the final answer fit in ll.
- * Usage: Prefer for large total flow, many unit-capacity edges, integer costs, negative
- *  edges/cycles, or min-cost circulation. SSP is usually faster for only a few augmentations.
- *  Not suitable for floating-point costs. For pure circulation, start with any feasible flow
- *  and run only the cost-scaling phase; do not invent s, t or run maxFlow.
- * Time: O(V^2 E + V E log(V C)), where C is the maximum absolute cost
+ * Description: Min-cost max-flow by Dinic + cost-scaling push-relabel; negative costs and
+ *  cycles OK, good for large flow. Needs $N \max|c|$ to fit in ll.
+ * Usage: CostScalingMCMF g(n); g.addEdge(u, v, cap, cost);
+ *  auto [flow, cost] = g.maxflow(s, t);
+ *  // min-cost circulation: maxflow(0, 0)
+ * Time: O(V^2 E + V E \log(VC)), C = max abs cost
  * Status: Stress-tested against brute force
  */
 #pragma once
@@ -138,7 +136,7 @@ struct CostScalingMCMF{
   }
   pair<ll, ll> maxflow(int s, int t){
     // Find any max flow, then reduce cost by circulation.
-    ll totflow = maxFlow(s, t);
+    ll totflow = s == t ? 0 : maxFlow(s, t);
     ll eps = 0;
     rep(i, 0, N){
       for(edge &e : ed[i]){

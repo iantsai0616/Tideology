@@ -1,7 +1,8 @@
 /**
- * Description: Persistent segment tree: point assign and range sum on [0, n).
- * Usage: Seg st(n); int root2=st.modify(root1, p, x); st.query(root2, l, r);
- * Time: O(log n) per operation
+ * Description: Persistent segment tree on [0, n): point assign, sum of [l, r). modify
+ *  returns a new root, old roots stay valid; root 0 = all zeros.
+ * Usage: int v = st.modify(0, p, x); st.query(v, l, r);
+ * Time: O(\log n) per operation
  * Status: stress-tested
  */
 #pragma once

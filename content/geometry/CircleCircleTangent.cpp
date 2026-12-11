@@ -1,10 +1,10 @@
 /**
- * Description: Returns the common tangent lines of two distinct circles. Use sign1 = 1
- * for outer tangents and sign1 = -1 for inner tangents.
+ * Description: Tangents of c1, c2 (distinct centers): 0 or 2 segments \{p1 on c1, p2
+ *  on c2\}. sign1 = 1 outer, -1 inner. c2.R = 0: from point c2.O.
  * Time: O(1)
  */
-vector<Line> CCtang( const Cir& c1 , const Cir& c2 , int sign1 ){
-  vector<Line> ret;
+auto CCtang(Cir c1, Cir c2, int sign1){
+  vector<pair<pdd, pdd>> ret;
   double d_sq = abs2( c1.O - c2.O );
   if (sgn(d_sq) == 0) return ret;
   double d = sqrt(d_sq);
@@ -20,7 +20,7 @@ vector<Line> CCtang( const Cir& c1 , const Cir& c2 , int sign1 ){
     if (sgn(p1.X - p2.X) == 0 and
         sgn(p1.Y - p2.Y) == 0)
       p2 = p1 + perp(c2.O - c1.O);
-    ret.pb(Line(p1, p2));
+    ret.pb({p1, p2});
   }
   return ret;
 }

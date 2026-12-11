@@ -1,65 +1,86 @@
 /**
- * Description: Constructs an undirected Delaunay triangulation of 2D integer points by
- * divide and conquer. No point may lie strictly inside a resulting circumcircle.
- * Time: O(N^2)
+ * Author: Philippe Legault
+ * Date: 2016
+ * License: MIT
+ * Source: https://github.com/Bathlamos/delaunay-triangulation/, KACTL FastDelaunay
+ * Description: Delaunay triangulation of distinct pll points ($|x| \le 10^9$): returns
+ *  triangles t[3i], t[3i+1], t[3i+2], each CCW; none if all points are collinear.
+ * Usage: vector<pll> t = triangulate(pts);
+ * Time: O(N \log N)
+ * Status: stress-tested against brute force
  */
-/* Delaunay Triangulation:
-   Given a sets of points on 2D plane, find a
-   triangulation such that no points will strictly
-   inside circumcircle of any triangle. */
-struct Edge {
-  int id; // oidx[id]
-  list<Edge>::iterator twin;
-  Edge(int _id = 0):id(_id) {}
-};
-struct Delaunay { // 0-base
-  int n;
-  vector<int> oidx;
-  vector<list<Edge>> head; // result udir. graph
-  vector<pll> p;
-  Delaunay(int _n, vector<pll> _p): n(_n), oidx(n), head(n), p(n) {
-    iota(all(oidx), 0);
-    for (int i = 0; i < n; ++i) head[i].clear();
-    sort(all(oidx), [&](int a, int b)
-        { return _p[a] < _p[b]; });
-    for (int i = 0; i < n; ++i) p[i] = _p[oidx[i]];
-    divide(0, n - 1);
+typedef struct Quad* Q;
+typedef __int128 lll;
+pll arb(LLONG_MAX, LLONG_MAX); // not equal to any point
+ll cr(pll p, pll a, pll b){ return cross(a - p, b - p); }
+struct Quad {
+  Q rot, o; pll p = arb; bool mark;
+  pll& F(){ return r()->p; } Q& r(){ return rot->rot; }
+  Q prev(){return rot->o->rot;} Q next(){return r()->prev();}
+} *H;
+bool circ(pll p, pll a, pll b, pll c){ // p in circumcircle?
+  lll p2 = abs2(p), A = abs2(a) - p2,
+    B = abs2(b) - p2, C = abs2(c) - p2;
+  return cr(p, a, b)*C + cr(p, b, c)*A + cr(p, c, a)*B > 0;
+}
+Q makeEdge(pll orig, pll dest){
+  Q r = H ? H : new Quad{new Quad{new Quad{new Quad{0}}}};
+  H = r->o; r->r()->r() = r;
+  rep(i,0,4) r = r->rot, r->p = arb, r->o = i&1 ? r : r->r();
+  r->p = orig; r->F() = dest; return r;
+}
+void splice(Q a, Q b){
+  swap(a->o->rot->o, b->o->rot->o); swap(a->o, b->o); }
+Q connect(Q a, Q b){
+  Q q = makeEdge(a->F(), b->p);
+  splice(q, a->next()); splice(q->r(), b); return q;
+}
+pair<Q, Q> rec(const vector<pll>& s){
+  if(sz(s) <= 3){
+    Q a = makeEdge(s[0], s[1]), b = makeEdge(s[1], s.back());
+    if(sz(s) == 2) return {a, a->r()};
+    splice(a->r(), b);
+    ll side = cr(s[0], s[1], s[2]);
+    Q c = side ? connect(b, a) : 0;
+    return {side < 0 ? c->r() : a, side < 0 ? c : b->r()};
   }
-  void addEdge(int u, int v) {
-    head[u].push_front(Edge(v));
-    head[v].push_front(Edge(u));
-    head[u].begin()->twin = head[v].begin();
-    head[v].begin()->twin = head[u].begin();
-  }
-  void divide(int l, int r) {
-    if (l == r) return;
-    if (l + 1 == r) return addEdge(l, l + 1);
-    int mid = (l + r) >> 1, nw[2] = {l, r};
-    divide(l, mid), divide(mid + 1, r);
-    auto gao = [&](int t) {
-      pll pt[2] = {p[nw[0]], p[nw[1]]};
-      for (auto it : head[nw[t]]) {
-        int v = ori(pt[1], pt[0], p[it.id]);
-        if (v > 0 || (v == 0 && abs2(pt[t ^ 1] - p[it.id]) < abs2(pt[1] - pt[0])))
-          return nw[t] = it.id, true;
-      }
-      return false;
-    };
-    while (gao(0) || gao(1));
-    addEdge(nw[0], nw[1]); // add tangent
-    while (true) {
-      pll pt[2] = {p[nw[0]], p[nw[1]]};
-      int ch = -1, sd = 0;
-      for (int t = 0; t < 2; ++t)
-        for (auto it : head[nw[t]])
-          if (ori(pt[0], pt[1], p[it.id]) > 0 && (ch == -1 || in_cc({pt[0], pt[1], p[ch]}, p[it.id])))
-            ch = it.id, sd = t;
-      if (ch == -1) break; // upper common tangent
-      for (auto it = head[nw[sd]].begin(); it != head[nw[sd]].end(); )
-        if (seg_strict_intersect(pt[sd], p[it->id], pt[sd ^ 1], p[ch]))
-          head[it->id].erase(it->twin), head[nw[sd]].erase(it++);
-        else ++it;
-      nw[sd] = ch, addEdge(nw[0], nw[1]);
+#define H(e) e->F(), e->p
+#define valid(e) (cr(e->F(), H(base)) > 0)
+  Q A, B, ra, rb; int half = sz(s) / 2;
+  tie(ra, A) = rec({s.begin(), s.end() - half});
+  tie(B, rb) = rec({s.end() - half, s.end()});
+  while((cr(B->p, H(A)) < 0 && (A = A->next())) ||
+        (cr(A->p, H(B)) > 0 && (B = B->r()->o)));
+  Q base = connect(B->r(), A);
+  if(A->p==ra->p) ra = base->r(); if(B->p==rb->p) rb = base;
+#define DEL(e, init, dir) Q e = init->dir; if(valid(e)) \
+    while(circ(e->dir->F(), H(base), e->F())){ \
+      Q t = e->dir; \
+      splice(e, e->prev()); splice(e->r(), e->r()->prev()); \
+      e->o = H; H = e; e = t; \
     }
+  for(;;){
+    DEL(LC, base->r(), o); DEL(RC, base, prev());
+    if(!valid(LC) && !valid(RC)) break;
+    if(!valid(LC) || (valid(RC) && circ(H(RC), H(LC))))
+      base = connect(RC, base->r());
+    else base = connect(base->r(), LC->r());
   }
-};
+  return {ra, rb};
+}
+#undef H
+#undef valid
+#undef DEL
+vector<pll> triangulate(vector<pll> pts){
+  sort(all(pts)); assert(unique(all(pts)) == pts.end());
+  if(sz(pts) < 2) return {};
+  Q e = rec(pts).first;
+  vector<Q> q = {e}; int qi = 0;
+  while(cr(e->o->F(), e->F(), e->p) < 0) e = e->o;
+#define ADD { Q c = e; do { c->mark = 1; pts.pb(c->p); \
+  q.pb(c->r()); c = c->next(); } while(c != e); }
+  ADD; pts.clear();
+  while(qi < sz(q)) if(!(e = q[qi++])->mark) ADD;
+  return pts;
+}
+#undef ADD

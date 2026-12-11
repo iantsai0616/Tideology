@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.8.28)  1 DEC 2026 16:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.8.28)  8 DEC 2026 01:26
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -702,12 +702,7 @@ runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/data-structures/Lichao.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp
-Underfull \hbox (badness 10000) in paragraph at lines 6--6
-\OT1/cmr/bx/n/7 Usage: \OT1/pcr/m/n/7 LiChao tr(xs); tr.add(\OMS/cmsy/m/n/7 f\OT1/pcr/m/n/7 m, b\OMS/cmsy/m/n/7 g\OT1/pcr/m/n/7 ); tr.add(\OMS/cmsy/m/n/7 f\OT1/pcr/m/n/7 m, b\OMS/cmsy/m/n/7 g\OT1/pcr/m/n/7 , l, r);
- []
-
-)
+ (./build/kactl.tmp)
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/data-structures/Treap.h" -o build/kactl.tmp )...executed.
@@ -717,12 +712,7 @@ runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/data-structures/pre-seg.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp
-Underfull \hbox (badness 10000) in paragraph at lines 6--6
-\OT1/cmr/bx/n/7 Usage: \OT1/pcr/m/n/7 Seg st(n); int root2=st.modify(root1, p, x);
- []
-
-)
+ (./build/kactl.tmp)
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/data-structures/FenwickSearch.h" -o build/kactl.tmp )...executed.
@@ -732,14 +722,18 @@ Underfull \hbox (badness 6380) in paragraph at lines 8--8
 \OT1/cmr/bx/n/7 Description: \OT1/cmr/m/n/7 Fen-wick tree with bi-nary search on pre-fix sums.
  []
 
+)
 runsystem(python3 content/tex/preprocessor.py --print-header "FenwickSearch.h|FenwickSearch.h" -o build/header2.tmp)...executed.
 
-(./build/header2.tmp) [3])
+ (./build/header2.tmp) [3]
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/data-structures/MoQueries.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp)
+ (./build/kactl.tmp
+LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <7> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 9.
+)
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/data-structures/SqrtSum.h" -o build/kactl.tmp )...executed.
@@ -780,7 +774,7 @@ runsystem(python3 content/tex/preprocessor.py -i "content/numerical/Operation.h"
 
  (./build/kactl.tmp
 LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <7> not available
-(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 73.
+(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 80.
 runsystem(python3 content/tex/preprocessor.py --print-header "|Operation.h" -o build/header2.tmp)...executed.
 
  (./build/header2.tmp) [5])
@@ -798,10 +792,7 @@ runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/numerical/Simplex.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp
-LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <7> not available
-(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 6.
-)
+ (./build/kactl.tmp)
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/numerical/Determinant.h" -o build/kactl.tmp )...executed.
@@ -839,10 +830,10 @@ runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/numerical/FastFourierTransformMod.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp)
+ (./build/kactl.tmp
 runsystem(python3 content/tex/preprocessor.py --print-header "FastFourierTransformMod.h|FastFourierTransformMod.h" -o build/header2.tmp)...executed.
 
- (./build/header2.tmp) [7]
+ (./build/header2.tmp) [7])
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/numerical/NumberTheoreticTransform.h" -o build/kactl.tmp )...executed.
@@ -889,7 +880,7 @@ runsystem(rm -f build/kactl.tmp)...executed.
 runsystem(python3 content/tex/preprocessor.py -i "content/number-theory/ModSqrt.h" -o build/kactl.tmp )...executed.
 
  (./build/kactl.tmp
-runsystem(python3 content/tex/preprocessor.py --print-header "ModSqrt.h|ModSqrt.h" -o build/header2.tmp)...executed.
+runsystem(python3 content/tex/preprocessor.py --print-header "ModMulLL.h|ModSqrt.h" -o build/header2.tmp)...executed.
 
  (./build/header2.tmp) [8])
 runsystem(rm -f build/kactl.tmp)...executed.
@@ -937,7 +928,7 @@ runsystem(rm -f build/kactl.tmp)...executed.
 runsystem(python3 content/tex/preprocessor.py -i "content/number-theory/ContinuedFractions.h" -o build/kactl.tmp )...executed.
 
  (./build/kactl.tmp
-runsystem(python3 content/tex/preprocessor.py --print-header "ContinuedFractions.h|ContinuedFractions.h" -o build/header2.tmp)...executed.
+runsystem(python3 content/tex/preprocessor.py --print-header "phiFunction.h|phiFunction.h" -o build/header2.tmp)...executed.
 
  (./build/header2.tmp) [9])
 runsystem(rm -f build/kactl.tmp)...executed.
@@ -976,61 +967,27 @@ runsystem(rm -f build/kactl.tmp)...executed.
 runsystem(python3 content/tex/preprocessor.py -i "content/graph/KShortestWalk.h" -o build/kactl.tmp )...executed.
 
  (./build/kactl.tmp)
+runsystem(python3 content/tex/preprocessor.py --print-header "KShortestWalk.h|KShortestWalk.h" -o build/header2.tmp)...executed.
+
+ (./build/header2.tmp) [11]
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/graph/PushRelabel.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp
-runsystem(python3 content/tex/preprocessor.py --print-header "KShortestWalk.h|KShortestWalk.h" -o build/header2.tmp)...executed.
-
- (./build/header2.tmp) [11])
+ (./build/kactl.tmp)
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/graph/MinCostMaxFlow.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp
-Underfull \hbox (badness 10000) in paragraph at lines 11--11
-\OT1/cmr/bx/n/7 Usage: \OT1/pcr/m/n/7 Prefer when the number of augmentations is small, or
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 11--11
-\OT1/pcr/m/n/7 a large bottleneck flow. Usually the simplest and fastest
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 11--11
-\OT1/pcr/m/n/7 Initial negative edges need setpi; negative cycles need the
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 11--11
-\OT1/pcr/m/n/7 described below, or CostScalingMCMF. PBDS requires GNU
- []
-
-)
+ (./build/kactl.tmp)
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/graph/MinCostMaxFlowCostScaling.h" -o build/kactl.tmp )...executed.
 
  (./build/kactl.tmp
-Underfull \hbox (badness 10000) in paragraph at lines 11--11
-\OT1/pcr/m/n/7 edges/cycles, or min-cost circulation. SSP is usually faster
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 11--11
-\OT1/pcr/m/n/7 Not suitable for floating-point costs. For pure circulation,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 11--11
-\OT1/pcr/m/n/7 and run only the cost-scaling phase; do not invent s, t or run
- []
-
 runsystem(python3 content/tex/preprocessor.py --print-header "MinCostMaxFlowCostScaling.h|MinCostMaxFlowCostScaling.h" -o build/header2.tmp)...executed.
 
-(./build/header2.tmp) [12])
+ (./build/header2.tmp) [12])
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/graph/Dinic.h" -o build/kactl.tmp )...executed.
@@ -1045,10 +1002,10 @@ runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/graph/GlobalMinCut.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp
+ (./build/kactl.tmp)
 runsystem(python3 content/tex/preprocessor.py --print-header "GlobalMinCut.h|GlobalMinCut.h" -o build/header2.tmp)...executed.
 
- (./build/header2.tmp) [13])
+ (./build/header2.tmp) [13]
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/graph/GomoryHu.h" -o build/kactl.tmp )...executed.
@@ -1147,10 +1104,10 @@ runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/graph/LinkCutTree.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp
+ (./build/kactl.tmp)
 runsystem(python3 content/tex/preprocessor.py --print-header "LinkCutTree.h|LinkCutTree.h" -o build/header2.tmp)...executed.
 
- (./build/header2.tmp) [17])
+ (./build/header2.tmp) [17]
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/graph/DirectedMST.h" -o build/kactl.tmp )...executed.
@@ -1270,10 +1227,10 @@ runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/geometry/PolyUnion.cpp" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp)
+ (./build/kactl.tmp
 runsystem(python3 content/tex/preprocessor.py --print-header "PolyUnion.cpp|PolyUnion.cpp" -o build/header2.tmp)...executed.
 
- (./build/header2.tmp) [21]
+ (./build/header2.tmp) [21])
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/geometry/TangentPointToHull.cpp" -o build/kactl.tmp )...executed.
@@ -1310,14 +1267,14 @@ runsystem(python3 content/tex/preprocessor.py -i "content/geometry/ClosestPair.c
 
  (./build/kactl.tmp)) (./content/strings/chapter.tex
 Chapter 9.
+runsystem(python3 content/tex/preprocessor.py --print-header "ClosestPair.cpp|ClosestPair.cpp" -o build/header2.tmp)...executed.
+
+(./build/header2.tmp) [22]
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/strings/Hashing.h" -o build/kactl.tmp )...executed.
 
-(./build/kactl.tmp
-runsystem(python3 content/tex/preprocessor.py --print-header "ClosestPair.cpp|Hashing.h" -o build/header2.tmp)...executed.
-
- (./build/header2.tmp) [22])
+ (./build/kactl.tmp)
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/strings/KMP.h" -o build/kactl.tmp )...executed.
@@ -1389,12 +1346,7 @@ runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/various/ConstantIntervals.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp
-Underfull \hbox (badness 10000) in paragraph at lines 7--7
-\OT1/cmr/bx/n/7 Usage: \OT1/pcr/m/n/7 constantIntervals(0, sz(v), [&](int x)\OMS/cmsy/m/n/7 f\OT1/pcr/m/n/7 return v[x];\OMS/cmsy/m/n/7 g\OT1/pcr/m/n/7 ,
- []
-
-)
+ (./build/kactl.tmp)
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/various/TernarySearch.h" -o build/kactl.tmp )...executed.
@@ -1409,7 +1361,12 @@ runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/various/SimulatedAnnealing.h" -o build/kactl.tmp )...executed.
 
- (./build/kactl.tmp)
+ (./build/kactl.tmp
+Underfull \hbox (badness 10000) in paragraph at lines 5--5
+\OT1/cmr/bx/n/7 Description: \OT1/cmr/m/n/7 Min-i-miz-ing; ac-cepts neigh-bor value nw w.p.
+ []
+
+)
 runsystem(rm -f build/kactl.tmp)...executed.
 
 runsystem(python3 content/tex/preprocessor.py -i "content/various/KnuthDP.h" -o build/kactl.tmp )...executed.
@@ -1441,18 +1398,18 @@ Package rerunfilecheck Info: File `kactl.out' has not changed.
 (rerunfilecheck)             Checksum: 48F200D2860AEDD3FD93319FD738F5DF;913.
  ) 
 Here is how much of TeX's memory you used:
- 20719 strings out of 473190
- 315020 string characters out of 5715800
- 2345770 words of memory out of 5000000
- 39556 multiletter control sequences out of 15000+600000
+ 20749 strings out of 473190
+ 315419 string characters out of 5715800
+ 2515770 words of memory out of 5000000
+ 39569 multiletter control sequences out of 15000+600000
  575537 words of font info for 98 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,16n,93p,563b,2497s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfti0700.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrro8a.pfb>
-Output written on build//kactl.pdf (26 pages, 975106 bytes).
+Output written on build//kactl.pdf (26 pages, 980531 bytes).
 PDF statistics:
- 5102 PDF objects out of 5155 (max. 8388607)
- 4903 compressed objects within 50 object streams
- 3816 named destinations out of 4296 (max. 500000)
+ 5123 PDF objects out of 5155 (max. 8388607)
+ 4924 compressed objects within 50 object streams
+ 3833 named destinations out of 4296 (max. 500000)
  86 words of extra memory for PDF output out of 10000 (max. 10000000)
 

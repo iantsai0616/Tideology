@@ -1,6 +1,7 @@
 /**
- * Description: Computes the indices of the strict convex hull of a set of 2D points.
- * Collinear points on hull edges are discarded. Use pll for exact integer hulls.
+ * Description: Strict convex hull (collinear points dropped) as indices into pts, CCW from the min
+ *  (x, y) point. Duplicates are fine.
+ * Usage: vi h = getConvexHull(pts); // vector<pll> pts
  * Time: O(N \log N)
  */
 template<class P> vector<int> getConvexHull(vector<P>& pts){

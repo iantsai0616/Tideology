@@ -1,6 +1,6 @@
 /**
- * Description: Basic 3D point and vector operations, including dot and cross products,
- * signed volume, spherical angles, projection onto a plane, and rotation around an axis.
+ * Description: area = 2$\times$triangle, volume = 6$\times$signed tetrahedron ($> 0$ if abc is CCW
+ *  seen from d). rotate\_around: right-hand rule, axis via origin.
  * Time: O(1) per operation
  */
 struct Point {

@@ -2,10 +2,11 @@
  * Author: Tideology
  * Source: design of 8BQube / kiseki palindromic tree, rewritten
  * License: CC0
- * Description: Palindromic tree. Node 0 is the odd root (len -1), node 1 the even root (len 0);
- * other nodes are the distinct palindromes in order of first occurrence.
- * After add(c), last is the longest palindromic suffix. count() makes cnt[v] = number of occurrences.
- * For $n = 10^6$ call reserve(n + 2) on the vectors first.
+ * Description: Palindromic tree on 'a'..'z'. Node 0: odd root (len $-1$), 1: even root
+ *  (len 0), then each distinct palindrome; link = longest proper palindromic suffix,
+ *  nx[v][c] = cvc. For $n = 10^6$ reserve(n+2) the vectors.
+ * Usage: Eertree t; t.add(c); // t.last = longest pal. suffix
+ *  t.count(); // once at end: cnt[v] = \#occurrences
  * Time: O(n) amortized, $O(n \sigma)$ memory
  * Status: stress-tested, Library Checker eertree
  */

@@ -3,8 +3,8 @@
  * Date: 2009-09-28
  * License: CC0
  * Source: folklore
- * Description: Operators for modular arithmetic. You need to set {\tt mod} to
- * some number first and then you can use the structure.
+ * Description: Ops mod global mod (mod$^2$ fits ll); / needs gcd(b, mod) = 1.
+ * Usage: Mod a = -5, b = (a ^ 10) / a; // b.x; parenthesize ^
  */
 #pragma once
 

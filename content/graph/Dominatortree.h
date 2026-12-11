@@ -3,7 +3,9 @@
  * Date: 2017-04-20
  * License: CC0
  * Source: own work
- * Description: Immediate dominators from source s. Unreachable nodes get -1.
+ * Description: Dominator tree of a directed graph from s, 0-based: after build(s), dom[v] =
+ *  immediate dominator, dom[s] = s, -1 if unreachable.
+ * Usage: DominatorTree d(n); d.add_edge(u, v); d.build(s);
  * Time: O((V+E) alpha(V))
  * Status: stress-tested against the definition
  */

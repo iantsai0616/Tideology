@@ -3,10 +3,9 @@
  * Date: 2016-03-22
  * License: CC0
  * Source: hacKIT, NWERC 2015
- * Description: A set (not multiset!) with support for finding the n'th
- * For multiset, change less to less\_equal, but lower\_bound will become upper\_bound and you can only erase iterator
- * element, and finding the index of an element.
- * To get a map, change \texttt{null\_type}.
+ * Description: pb\_ds set. find\_by\_order(k): iterator to k-th smallest
+ *  (0-indexed, else end()); order\_of\_key(x): \#elements $< x$. Map: replace
+ *  null\_type. Multiset: less\_equal (lower/upper\_bound swap, erase iterators).
  * Time: O(\log N)
  */
 #pragma once

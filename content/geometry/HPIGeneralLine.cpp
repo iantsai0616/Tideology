@@ -1,6 +1,6 @@
 /**
- * Description: Exact integer-line helpers for half-plane intersection. Lines are stored
- * as $ax + by + c \leq 0$, while intersections are returned as floating-point points.
+ * Description: Lines $ax+by+c \le 0$ (LN(S, T): left of $S \to T$). In halfPlaneInter use LN as
+ *  Line, x.dir() for x.Y - x.X, sort by cmp(a, b). $|a|, |b| \le 10^9$.
  * Time: O(1) per operation
  */
 // replace corresponding functions in vector HPI

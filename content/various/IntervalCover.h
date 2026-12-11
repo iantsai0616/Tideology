@@ -1,9 +1,9 @@
 /**
  * Author: Johan Sannemo
  * License: CC0
- * Description: Compute indices of smallest set of intervals covering another interval.
- * Intervals should be [inclusive, exclusive). To support [inclusive, inclusive],
- * change (A) to add \texttt{|| R.empty()}. Returns empty set on failure (or if G is empty).
+ * Description: cover(G, I) = indices into I of a minimum set of intervals covering G,
+ *  left to right. Intervals half-open [l, r), any T. Empty if impossible or G empty. For
+ *  closed intervals add \texttt{|| R.empty()} at (A).
  * Time: O(N \log N)
  * Status: Tested on kattis:intervalcover
  */

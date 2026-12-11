@@ -70,7 +70,7 @@
 \contentsline {subsection}{\texttt {ModLog.h}\hspace {0.2em}}{8}{lstnumber.5.3.9}%
 \contentsline {subsection}{\texttt {ModSum.h}\hspace {0.2em}}{8}{lstnumber.5.4.11}%
 \contentsline {subsection}{\texttt {ModMulLL.h}\hspace {0.2em}}{8}{lstnumber.5.5.16}%
-\contentsline {subsection}{\texttt {ModSqrt.h}\hspace {0.2em}}{8}{lstnumber.5.6.10}%
+\contentsline {subsection}{\texttt {ModSqrt.h}\hspace {0.2em}}{9}{lstnumber.5.6.10}%
 \contentsline {section}{\numberline {5.2}Primality}{9}{section.5.2}%
 \contentsline {subsection}{\texttt {FastEratosthenes.h}\hspace {0.2em}}{9}{section.5.2}%
 \contentsline {subsection}{\texttt {PrimeCount.h}\hspace {0.2em}}{9}{lstnumber.5.8.20}%
@@ -82,8 +82,8 @@
 \contentsline {subsection}{\texttt {CRT.h}\hspace {0.2em}}{9}{lstnumber.5.13.5}%
 \contentsline {subsection}{\numberline {5.3.1}Bézout's identity}{9}{subsection.5.3.1}%
 \contentsline {subsection}{\texttt {phiFunction.h}\hspace {0.2em}}{9}{subsection.5.3.1}%
-\contentsline {section}{\numberline {5.4}Fractions}{9}{section.5.4}%
-\contentsline {subsection}{\texttt {ContinuedFractions.h}\hspace {0.2em}}{9}{section.5.4}%
+\contentsline {section}{\numberline {5.4}Fractions}{10}{section.5.4}%
+\contentsline {subsection}{\texttt {ContinuedFractions.h}\hspace {0.2em}}{10}{section.5.4}%
 \contentsline {subsection}{\texttt {FracBinarySearch.h}\hspace {0.2em}}{10}{lstnumber.5.16.21}%
 \contentsline {section}{\numberline {5.5}Pythagorean Triples}{10}{section.5.5}%
 \contentsline {section}{\numberline {5.6}Primes}{10}{section.5.6}%
@@ -157,7 +157,7 @@
 \ttl@starttoc {chapters@8}
 \contentsline {section}{\numberline {8.1}Geometry}{18}{section.8.1}%
 \contentsline {subsection}{\texttt {GeometryTemplate.cpp}\hspace {0.2em}}{18}{section.8.1}%
-\contentsline {subsection}{\texttt {CycTsearch.cpp}\hspace {0.2em}}{18}{lstnumber.8.1.60}%
+\contentsline {subsection}{\texttt {CycTsearch.cpp}\hspace {0.2em}}{18}{lstnumber.8.1.62}%
 \contentsline {subsection}{\texttt {ConvexHull.cpp}\hspace {0.2em}}{18}{lstnumber.8.2.10}%
 \contentsline {subsection}{\texttt {HullDiameter.cpp}\hspace {0.2em}}{19}{lstnumber.8.3.20}%
 \contentsline {subsection}{\texttt {PolarAngleComp.cpp}\hspace {0.2em}}{19}{lstnumber.8.4.9}%
@@ -175,7 +175,7 @@
 \contentsline {subsection}{\texttt {3DPoint.cpp}\hspace {0.2em}}{20}{lstnumber.8.16.23}%
 \contentsline {subsection}{\texttt {ConvexHull3D.cpp}\hspace {0.2em}}{20}{lstnumber.8.17.47}%
 \contentsline {subsection}{\texttt {DelaunayTriangulation.cpp}\hspace {0.2em}}{21}{lstnumber.8.18.65}%
-\contentsline {subsection}{\texttt {VoronoiDiagram.cpp}\hspace {0.2em}}{21}{lstnumber.8.19.60}%
+\contentsline {subsection}{\texttt {VoronoiDiagram.cpp}\hspace {0.2em}}{21}{lstnumber.8.19.75}%
 \contentsline {subsection}{\texttt {PolyUnion.cpp}\hspace {0.2em}}{21}{lstnumber.8.20.12}%
 \contentsline {subsection}{\texttt {TangentPointToHull.cpp}\hspace {0.2em}}{22}{lstnumber.8.21.36}%
 \contentsline {subsection}{\texttt {Heart.cpp}\hspace {0.2em}}{22}{lstnumber.8.22.9}%
@@ -184,7 +184,7 @@
 \contentsline {subsection}{\texttt {ConvexHullDP.cpp}\hspace {0.2em}}{22}{lstnumber.8.25.10}%
 \contentsline {subsection}{\texttt {CountPointsInTriangle.cpp}\hspace {0.2em}}{22}{lstnumber.8.26.33}%
 \contentsline {subsection}{\texttt {ClosestPair.cpp}\hspace {0.2em}}{22}{lstnumber.8.27.25}%
-\contentsline {chapter}{\numberline {9}Strings}{22}{chapter.9}%
+\contentsline {chapter}{\numberline {9}Strings}{23}{chapter.9}%
 \ttl@stoptoc {chapters@8}
 \ttl@starttoc {chapters@9}
 \contentsline {section}{\texttt {Hashing.h}\hspace {0.2em}}{23}{chapter.9}%

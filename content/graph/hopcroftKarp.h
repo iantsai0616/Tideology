@@ -1,5 +1,7 @@
 /**
- * Description: Maximum bipartite matching. r[v] is the left match of right v.
+ * Description: Max bipartite matching, left [0, N), right [0, M). calc() returns
+ *  \{size, r\}: r[v] = left match of right v or -1; l[u] likewise.
+ * Usage: HopcroftKarp g(N, M); g.addEdge(u, v); g.calc();
  * Time: O(E sqrt(V))
  * Status: stress-tested
  */

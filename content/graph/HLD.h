@@ -3,13 +3,12 @@
  * Date: 2020-01-12
  * License: CC0
  * Source: https://codeforces.com/blog/entry/53170, https://github.com/bqi343/USACO/blob/master/Implementations/content/graphs%20(12)/Trees%20(10)/HLD%20(10.3).h
- * Description: Decomposes a tree into vertex disjoint heavy paths and light
- * edges such that the path from any leaf to the root contains at most log(n)
- * light edges. Code does additive modifications and max queries, but can
- * support commutative segtree modifications/queries on paths and subtrees.
- * Takes as input the full adjacency list. VALS\_EDGES being true means that
- * values are stored in the edges, as opposed to the nodes. All values
- * initialized to the segtree default. Root must be 0.
+ * Description: Heavy-light decomposition, root 0, adj = undirected adjacency list (recursive).
+ *  Path/subtree add and max query; VALS\_EDGES: edge (v, par[v]) is stored at v.
+ *  Needs segtree Node (not printed): new Node(0, N), add(l, r, x), query(l, r) = max on
+ *  [l, r), const inf.
+ * Usage: HLD<false> h(adj); h.tree->set(0, n, 0); // init 0
+ *  modifyPath(u, v, x); queryPath(u, v); querySubtree(v);
  * Time: O((\log N)^2)
  * Status: stress-tested against old HLD
  */

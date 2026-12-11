@@ -3,14 +3,10 @@
  * Date: 2009-04-17
  * License: CC0
  * Source: Numeriska algoritmer med matlab, Gerd Eriksson, NADA, KTH
- * Description: Finds the argument minimizing the function $f$ in the interval $[a, b]$
- * assuming $f$ is unimodal on the interval, i.e. has only one local minimum and no local
- * maximum. The maximum error in the result is $eps$. Works equally well for maximization
- * with a small change in the code. See TernarySearch.h in the Various chapter for a
- * discrete version.
- * Usage:
-  double func(double x){ return 4+x+.3*x*x; }
-  double xmin = gss(-1000, 1000, func);
+ * Description: Minimizes unimodal f on $[a, b]$ (error 1e-7); for max flip the < in code. f is a function
+ *  pointer, so no capturing lambdas.
+ * Usage: double func(double x){ return 4+x+.3*x*x; }
+ *  double xmin = gss(-1000, 1000, func); // -1.667
  * Time: O(\log((b-a) / \epsilon))
  * Status: tested
  */
