@@ -83,7 +83,6 @@ struct MCMF{
     return {totflow, totcost / 2};
   } // 910e06
   // Negative edges: run setpi(s); rerun after changing source or flow.
-  // Negative cycles: use CostScalingMCMF.
   void setpi(int s){
     fill(all(pi), MCMF_INF);
     pi[s] = 0;

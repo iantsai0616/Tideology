@@ -1,4 +1,5 @@
 #include "../utilities/template.h"
+#include <bits/extc++.h>
 #include "../../content/graph/MinCostMaxFlowCostScaling.h"
 
 struct E {int a, b, cap, cost;};

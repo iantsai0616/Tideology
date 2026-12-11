@@ -2,7 +2,7 @@
  * Author: dacin21, adapted to Tideology style
  * Source: https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/master/Graph/MaxFlow/MinCostMaxFlowPR.h
  * Description: Min-cost max-flow by Dinic + cost-scaling push-relabel; negative costs and
- *  cycles OK, good for large flow. Needs $N \max|c|$ to fit in ll.
+ *  cycles OK (finite caps), good for large flow. Needs $N \max|c|$ to fit in ll. Reuses MCMF.
  * Usage: CostScalingMCMF g(n); g.addEdge(u, v, cap, cost);
  *  auto [flow, cost] = g.maxflow(s, t);
  *  // min-cost circulation: maxflow(0, 0)
@@ -10,29 +10,17 @@
  * Status: Stress-tested against brute force
  */
 #pragma once
-const ll CS_INF = numeric_limits<ll>::max() / 4;
-struct CostScalingMCMF{
-  struct edge{
-    int from, to, rev;
-    ll cap, cost, flow;
-  };
-  int N;
-  vector<vector<edge>>ed;
-  vector<ll>excess, pi;
-  vi ptr, inq;
-  CostScalingMCMF(int N_) : N(N_), ed(N_), excess(N_), pi(N_), ptr(N_), inq(N_){}
-  // Supports negative edges/cycles with finite capacities.
-  // No negative-cost self-loops or unbounded instances.
+
+#include "MinCostMaxFlow.h"
+
+struct CostScalingMCMF : MCMF {
+  vector<ll> excess; vi ptr, inq;
+  CostScalingMCMF(int n) : MCMF(n), excess(n), ptr(n), inq(n){}
   void addEdge(int from, int to, ll cap, ll cost){
-    if(from == to){
-      assert(cost >= 0);
-      return;
-    }
-    assert(-CS_INF / N <= cost && cost <= CS_INF / N);
-    cost *= N;
-    ed[from].push_back(edge{from, to, sz(ed[to]), cap, cost, 0});
-    ed[to].push_back(edge{to, from, sz(ed[from]) - 1, 0, -cost, 0});
-  } // b29956
+    assert(from != to || cost >= 0);
+    assert(abs(cost) <= MCMF_INF / N);
+    MCMF::addEdge(from, to, cap, cost * N);
+  } // 87f2bc
   ll residual(edge &e){
     return e.cap - e.flow;
   }
@@ -46,7 +34,7 @@ struct CostScalingMCMF{
     return residual(e) > 0 && pi[e.from] + e.cost - pi[e.to] < 0;
   }
   void relabel(int v, ll eps){
-    ll best = -CS_INF;
+    ll best = -MCMF_INF;
     ptr[v] = -1;
     rep(i, 0, sz(ed[v])){
       edge &e = ed[v][i];
@@ -57,7 +45,7 @@ struct CostScalingMCMF{
     }
     assert(ptr[v] != -1);
     pi[v] = best - eps;
-  } // 58a2d2
+  } // 0ce8d9
   void refine(ll eps){
     fill(all(excess), 0);
     fill(all(ptr), 0);
@@ -130,10 +118,10 @@ struct CostScalingMCMF{
     ll flow = 0;
     while(bfs()){
       fill(all(work), 0);
-      while(ll fl = dfs(dfs, s, CS_INF)) flow += fl;
+      while(ll fl = dfs(dfs, s, MCMF_INF)) flow += fl;
     }
     return flow;
-  } // 1ad4e2
+  } // 8f3ffa
   pair<ll, ll> maxflow(int s, int t){
     // Find any max flow, then reduce cost by circulation.
     ll totflow = s == t ? 0 : maxFlow(s, t);
