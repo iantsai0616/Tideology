@@ -1,11 +1,17 @@
+#include <cassert>
 #include "../utilities/template.h"
-#include "../../content/various/SimulatedAnnealing.h"
+
 int main(){
-  mt19937 rng(10), ref = rng;
-  rep(i, 1, 100000){
-    assert(acceptMove(i, i-1, 1, rng));
-    double u = uniform_real_distribution<>(0, 1)(ref);
-    assert(acceptMove(0, i, 1e4, rng) == (log(u) < -i/1e4));
+  double ans = 0, nw = 100, expected = 0;
+  mt19937 rnd(10), ref(10);
+  // The printed skeleton belongs inside the solver.
+  #include "../../content/various/SimulatedAnnealing.h"
+  double t = 100000;
+  rep(i, 0, 1000000){
+    double u = double(ref() % 1000000000) / 1000000000;
+    if(log(u) <= (expected - nw) / t) expected = nw;
+    t *= 0.99995;
   }
+  assert(ans == expected && factor == t && rnd == ref);
   cout << "Tests passed!\n";
 }

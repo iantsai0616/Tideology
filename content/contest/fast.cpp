@@ -1,31 +1,26 @@
-// Optional on AVX2 judges only:
-// #pragma GCC optimize("O3,unroll-loops")
-// #pragma GCC target("popcnt,avx2")
-// ASCII integers, do not mix with cin/cout.
-inline int RC(){
-  static unsigned char b[65536];
-  static int i, n;
-  if(i == n) i = 0, n = fread(b, 1, sizeof b, stdin);
-  return i < n ? b[i++] : -1;
-}
-inline ll R(){ // 0 on EOF
-  int c = RC();
-  while(c != -1 && c <= ' ') c = RC();
-  bool neg = c == '-';
-  if(neg || c == '+') c = RC();
-  unsigned long long x = 0;
-  while('0' <= c && c <= '9') x = x*10 + c-'0', c = RC();
-  return neg ? -x : x;
-}
+#pragma GCC optimize("Ofast,no-stack-protector")
+#pragma GCC optimize("no-math-errno,unroll-loops")
+#pragma GCC target("sse,sse2,sse3,ssse3,sse4")
+#pragma GCC target("popcnt,abm,mmx,avx,arch=skylake")
+// in main: __builtin_ia32_ldmxcsr(__builtin_ia32_stmxcsr()|0x8040);
+#include<unistd.h>
 char OB[65536]; int OP;
-void flushOut(){ fwrite(OB, 1, OP, stdout); OP = 0; }
-struct Fl{ ~Fl(){ flushOut(); } } fl_;
-inline void W(ll n, char sep = 0){
-  if(OP > 65500) flushOut();
-  unsigned long long u = n;
-  if(n < 0) OB[OP++] = '-', u = -u;
-  int i = OP;
-  do OB[OP++] = '0' + u%10, u /= 10; while(u);
-  reverse(OB+i, OB+OP);
-  if(sep) OB[OP++] = sep;
+struct Fl{ ~Fl(){ write(1, OB, OP); } } fl_;
+inline int RC() {
+  static char buf[65536], *p = buf, *q = buf;
+  return p==q && (q=(p=buf)+read(0,buf,65536))==buf ? -1 : *p++;
+}
+inline int R() {
+  int c = RC(), s = 1; unsigned long long a = 0;
+  while(c != '-' && c < '0' && c != -1) c = RC();
+  if(c == '-') s = -1, c = RC();
+  for(; c >= '0'; c = RC()) a = a * 10 + (c ^ '0');
+  return a * s;
+}
+inline void W(int n) {
+  static char buf[20]; int p = 0; unsigned long long u = n;
+  if (n < 0) OB[OP++] = '-', u = -u;
+  do buf[p++] = '0' + u % 10, u /= 10; while (u);
+  while (p) OB[OP++] = buf[--p];
+  if (OP > 65500) write(1, OB, OP), OP = 0;
 }

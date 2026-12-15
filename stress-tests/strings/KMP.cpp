@@ -32,8 +32,8 @@ int main(){
   mt19937 rng(1);
   rep(it, 0, 20000){
     string s(rng()%35, 0), t(rng()%9, 0);
-    for(char& c : s) c = rng()%3;
-    for(char& c : t) c = rng()%3;
+    for(char& c : s) c = 1+rng()%3;
+    for(char& c : t) c = 1+rng()%3;
     vi want;
     rep(i, 0, sz(s)+1) if(s.substr(i, sz(t)) == t) want.pb(i);
     assert(match(s, t) == want);

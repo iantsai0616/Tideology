@@ -29,9 +29,9 @@ class StressScriptTest(unittest.TestCase):
                                     text=True, capture_output=True, timeout=10)
             self.assertEqual(result.returncode, 9)
             self.assertFalse((root / 'out1').exists())
-            self.assertEqual(result.stdout, '')
+            self.assertEqual(result.stdout, '1\n')
 
-    def test_equal_cases_continue_without_progress_output(self):
+    def test_prints_each_seed_before_generation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'gen.cpp').write_text(
@@ -45,10 +45,20 @@ class StressScriptTest(unittest.TestCase):
                                     text=True, capture_output=True, timeout=10)
             self.assertEqual(result.returncode, 13)
             self.assertEqual((root / 'count').read_text(), '3')
-            self.assertEqual(result.stdout, '')
+            self.assertEqual(result.stdout, '1\n2\n3\n4\n')
             self.assertEqual(result.stderr, '')
 
-    def test_compiles_and_prints_only_difference(self):
+    def test_bad_program_failure_prints_reason(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ['gen', 'good', 'bad']:
+                code = 9 if name == 'bad' else 0
+                (root / (name + '.cpp')).write_text(f'int main(){{ return {code}; }}')
+            result = subprocess.run(['bash', str(SCRIPT)], cwd=root,
+                                    text=True, capture_output=True, timeout=10)
+            self.assertEqual(result.stdout, '1\nRE/TLE\n')
+
+    def test_prints_seed_and_difference(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'gen.cpp').write_text('#include <cstdio>\nint main(){ puts("7"); }')
@@ -59,7 +69,7 @@ class StressScriptTest(unittest.TestCase):
             result = subprocess.run(['bash', str(SCRIPT)], cwd=root,
                                     text=True, capture_output=True, timeout=10)
             self.assertEqual(result.stderr, '')
-            self.assertEqual(result.stdout, '1c1\n< 7\n---\n> 8\n')
+            self.assertEqual(result.stdout, '1\n1c1\n< 7\n---\n> 8\n')
             self.assertEqual((root / 'in').read_text(), '7\n')
             for name in ['gen', 'good', 'bad']:
                 self.assertTrue((root / name).is_file())

@@ -12,7 +12,7 @@
 #pragma once
 
 struct GSAM {
-  vector<array<signed, 26>> ch{{}, {}};
+  vector<array<int32_t, 26>> ch{{}, {}};
   vi len{0, 0}, fa{0, 0}, cnt{0, 0}, ord;
   int add(int p, int c){
     int q = ch[p][c], l = len[p] + 1, u = sz(len);
@@ -35,4 +35,4 @@ struct GSAM {
     for(int i = sz(ord); --i > 1;)
       cnt[fa[ord[i]]] += cnt[ord[i]];
   }
-}; // 87ff87
+}; // 37ff6e

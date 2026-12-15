@@ -7,7 +7,7 @@
  *  Sqrt (\{-1\} if none), PolyPow(a, k) (ll $k \ge 0$, may be huge) return the result mod $x^{|a|}$.
  *  Divide(a, b) = \{Q, R\} with $a = bQ + R$, b.back() $\ne 0$. Evaluate(a, x) = \{$a(x_i)$\}.
  *  Interpolate(x, y) passes through $(x_i, y_i)$, x distinct. TaylorShift(a, c) = $a(x + c)$.
- *  Sqrt needs sqrt from ModSqrt.h.
+ *  TaylorShift needs factorials fac and inverse factorials facp through $|a|-1$. Sqrt needs sqrt from ModSqrt.h.
  *  Mul needs $|a|+|b|-1 \le N$, otherwise lengths $\le N/2$ ($d < N/2$ for kthTerm).
  * Time: O(n \log n); Evaluate, Interpolate O(n \log^2 n)
  */
@@ -20,7 +20,7 @@ typedef vector<ll> Poly;
 Poly Mul(Poly a, Poly b, int bound = N) {
   if(a.empty() || b.empty()) return {};
   int m = sz(a) + sz(b) - 1, n = 1;
-  if(min(sz(a), sz(b)) <= 32){
+  if(min(sz(a), sz(b)) <= 48){
     Poly c(min(m, bound));
     rep(i, 0, sz(a)) rep(j, 0, min(sz(b), sz(c)-i))
       c[i+j] = add(c[i+j], mul(a[i], b[j]));
@@ -32,7 +32,7 @@ Poly Mul(Poly a, Poly b, int bound = N) {
   rep(i, 0, n) a[i] = mul(a[i], b[i]);
   ntt(a, true), a.resize(min(m, bound));
   return a;
-} // 046f37
+} // d12025
 ll kthTerm(Poly a, Poly c, ll k) { // Bostan-Mori
   int d = sz(c);
   Poly Q(d + 1), P; Q[0] = 1;
@@ -189,16 +189,16 @@ Poly Interpolate(const Poly& x, const Poly& y){
   }
   return d[1];
 } // fe80ba
-Poly TaylorShift(Poly a, ll c) {
-  // return sum a_i(x + c)^i;
+extern ll fac[], facp[];
+inline Poly TaylorShift(Poly a, ll c) {
   int n = sz(a); if(!n) return {};
-  Poly b(n), inv(n); ll f = 1, w = 1;
-  rep(i, 0, n) a[i] = mul(a[i], f), f = mul(f, i+1);
-  f = Pow(f, mod-2);
-  for(int i = n; i--;) inv[i] = f = mul(f, i+1);
-  rep(i, 0, n) b[i] = mul(inv[i], w), w = mul(w, c);
+  Poly b(n); ll w = 1;
+  rep(i, 0, n){
+    a[i] = mul(a[i], fac[i]);
+    b[i] = mul(facp[i], w), w = mul(w, c);
+  }
   reverse(all(a));
   a = Mul(a, b, n), reverse(all(a));
-  rep(i, 0, n) a[i] = mul(a[i], inv[i]);
+  rep(i, 0, n) a[i] = mul(a[i], facp[i]);
   return a;
-} // a8a618
+} // b5d3d5

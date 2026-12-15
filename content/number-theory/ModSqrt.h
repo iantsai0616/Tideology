@@ -10,27 +10,30 @@
  */
 #pragma once
 
-#include "ModMulLL.h"
-
 ll sqrt(ll a, ll p){
   a %= p; if(a < 0) a += p;
-  if(a == 0) return 0;
-  assert(modpow(a, (p-1)/2, p) == 1); // else no solution
-  if(p % 4 == 3) return modpow(a, (p+1)/4, p);
+  if(!a || p == 2) return a;
+  auto pw = [&](ll x, ll e){
+    ll r = 1;
+    for(; e; e >>= 1, x = x*x%p) if(e&1) r = r*x%p;
+    return r;
+  };
+  assert(pw(a, (p-1)/2) == 1); // else no solution
+  if(p % 4 == 3) return pw(a, (p+1)/4);
   ll s = p - 1, n = 2;
   int r = 0, m;
   while(s % 2 == 0)
     ++r, s /= 2;
   /// find a non-square mod p
-  while(modpow(n, (p - 1) / 2, p) != p - 1) ++n;
-  ll x = modpow(a, (s + 1) / 2, p);
-  ll b = modpow(a, s, p), g = modpow(n, s, p);
+  while(pw(n, (p - 1) / 2) != p - 1) ++n;
+  ll x = pw(a, (s + 1) / 2);
+  ll b = pw(a, s), g = pw(n, s);
   for(;; r = m){
     ll t = b;
     for(m = 0; m < r && t != 1; ++m)
       t = t * t % p;
     if(m == 0) return x;
-    ll gs = modpow(g, 1LL << (r - m - 1), p);
+    ll gs = pw(g, 1LL << (r - m - 1));
     g = gs * gs % p;
     x = x * gs % p;
     b = b * g % p;

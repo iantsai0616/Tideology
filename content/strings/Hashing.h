@@ -10,6 +10,11 @@
  */
 #pragma once
 
+// Arithmetic mod 2^64-1. 2x slower than mod 2^64 and more
+// code, but works on evil test data (e.g. Thue-Morse, where
+// ABBA... and BAAB... of length 2^10 hash the same mod 2^64).
+// "typedef ull H;" instead if you think test data is random,
+// or work mod 10^9+7 if the Birthday paradox is not a problem.
 typedef uint64_t ull;
 struct H {
   ull x; H(ull x_=0) : x(x_){}
@@ -26,7 +31,7 @@ static const H C = (ll)1e11+3; // (order ~ 3e9; random also ok)
 H sym(char c){ return 1 + (unsigned char)c; }
 struct HashInterval {
   vector<H> ha, pw;
-  HashInterval(string_view str) : ha(sz(str)+1), pw(ha){
+  HashInterval(const string& str) : ha(sz(str)+1), pw(ha){
     pw[0] = 1;
     rep(i, 0, sz(str))
       ha[i+1] = ha[i] * C + sym(str[i]),
@@ -35,13 +40,13 @@ struct HashInterval {
   H hashInterval(int a, int b) const { // hash [a, b)
     return ha[b] - ha[a] * pw[b - a];
   }
-}; // 632d16
+}; // 9c8afe
 
-H hashString(string_view s){
+H hashString(const string& s){
   H h{}; for(char c:s) h=h*C+sym(c); return h;
 }
 
-vector<H> getHashes(string_view str, int length){
+vector<H> getHashes(const string& str, int length){
   if(sz(str) < length) return {};
   H h = 0, pw = 1;
   rep(i, 0, length)
@@ -51,4 +56,4 @@ vector<H> getHashes(string_view str, int length){
     ret.pb(h = h*C + sym(str[i]) - pw*sym(str[i-length]));
   }
   return ret;
-} // f25ea8
+} // 5ed728

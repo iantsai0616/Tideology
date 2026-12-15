@@ -12,7 +12,12 @@ ll at(const Poly& a,ll x){
   for(int i=sz(a);i--;) r=(r*x+a[i])%mod;
   return r;
 }
+ll fac[513], facp[513];
 int main(){
+  fac[0] = 1;
+  rep(i,1,513) fac[i] = mul(i, fac[i-1]);
+  rep(i,0,513) facp[i] = Pow(fac[i], mod-2);
+  assert(TaylorShift({}, 1).empty());
   mt19937 rng(1);
   assert(Mul({},{}).empty() && Mul({1,2},{}).empty());
   assert(Sqrt({3})==Poly{-1} && Sqrt({0,1})==Poly{-1});

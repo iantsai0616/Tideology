@@ -5,7 +5,7 @@
  * Usage: cyc_tsearch(n, [\&](int a, int b){return f(a)>f(b);})
  * Time: O(\log N)
  */
-template<class F> int cyc_tsearch(int n, F pred) {
+int cyc_tsearch(int n, auto pred) {
   if (n == 1) return 0;
   int l = 0, r = n; bool rv = pred(1, 0);
   while (r - l > 1) {

@@ -7,7 +7,7 @@ int min_rotation2(string& v){
   string w = v; w.insert(w.end(), all(v));
   int j = 0;
   rep(i, 1, n){
-    if(w.substr(i,n) < w.substr(j,n)) j = i;
+    if(lexicographical_compare(w.begin()+i,w.begin()+i+n,w.begin()+j,w.begin()+j+n,less<char>())) j = i;
   }
   return j;
 }

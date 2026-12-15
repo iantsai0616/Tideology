@@ -39,5 +39,18 @@ int main(){
       target[i & j] = (int)((target[i & j] + (ll)a[i]*b[j]) % mod);
     assert(conv(a, b, mod) == target);
   }
+  for(char op : {'&','|','^'}) for(int m : {0,1,2,15,998244353,INT_MAX}){
+    if(op == '^' && m == 2) continue;
+    rep(k,0,10){
+      vi a(1<<k), b=a, want=a;
+      for(auto v : {&a,&b}) for(int& x : *v) x = m ? rand()%m : rand()%9-4;
+      rep(i,0,sz(a)) rep(j,0,sz(b)){
+        int z = op=='&' ? i&j : op=='|' ? i|j : i^j;
+        ll t = want[z]+(ll)a[i]*b[j];
+        want[z] = m ? t%m : t;
+      }
+      assert(conv(a,b,m,op)==want);
+    }
+  }
   cout<<"Tests passed!"<<endl;
 }

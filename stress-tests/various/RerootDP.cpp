@@ -16,9 +16,9 @@ int main(){
     rep(i, 0, n){
       a[i].n = rng()%10;
       if(i){
-        int p = rng()%i;
-        g[p].pb({i, int(rng()%100)});
-        g[i].pb({p, int(rng()%100)});
+        int p = rng()%i, w = rng()%100;
+        g[p].pb({i, w});
+        g[i].pb({p, w});
       }
     }
     for(auto& v : g) shuffle(all(v), rng);

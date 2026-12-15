@@ -51,10 +51,13 @@ int main(){
     }
     assert(lcs(a,b) == d.back());
     assert(lcs(b,a) == d.back());
+    auto lt = [](const string& x, const string& y){
+      return lexicographical_compare(all(x), all(y), less<char>());
+    };
     string joined, prev;
     for(auto w : duval(a)){
-      assert(!w.empty() && (prev.empty() || prev >= w));
-      rep(j, 1, sz(w)) assert(w < w.substr(j));
+      assert(!w.empty() && (prev.empty() || !lt(prev,w)));
+      rep(j, 1, sz(w)) assert(lt(w,w.substr(j)));
       joined += w;
       prev = w;
     }

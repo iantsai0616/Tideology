@@ -3,6 +3,7 @@
 #include "../../content/data-structures/OrderStatisticTree.h"
 
 int main(){
+  example();
   mt19937 rng(47);
   Tree<pii> t;
   vector<pii> a;

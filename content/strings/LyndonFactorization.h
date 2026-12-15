@@ -10,11 +10,10 @@
 #pragma once
 
 vector <string> duval(const string &s) {
-  vector<string> ans;
-  auto at = [&](int i){ return (unsigned char)s[i]; };
+  vector <string> ans;
   for (int n = sz(s), i = 0, j, k; i < n; ) {
-    for (j = i + 1, k = i; j < n && at(k) <= at(j); j++)
-      k = (at(k) < at(j) ? i : k + 1);
+    for (j = i + 1, k = i; j < n && s[k] <= s[j]; j++)
+      k = (s[k] < s[j] ? i : k + 1);
     for (; i <= k; i += j - k)
       ans.pb(s.substr(i, j - k));
   }

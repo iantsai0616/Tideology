@@ -1,5 +1,5 @@
 /**
- * Description: bash run A debugs A.cpp (tsao), bash hash A checks typing.
+ * Description: ./run debugs (defines tsao); ./hash template checks typing.
  */
 #include <bits/stdc++.h> /// keep-include
 #include <bits/extc++.h> /// keep-include

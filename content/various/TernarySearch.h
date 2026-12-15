@@ -4,7 +4,7 @@
  * License: CC0
  * Source: own work
  * Description: Smallest i in [a, b] maximizing f, if $f(a) < \dots < f(i) \ge \dots \ge f(b)$.
- *  For min use >. For the rightmost max use <= (strict decrease after it).
+ *  For min: < to > at (A), (B). Non-strict left side instead: (A) to <=, use <= at (B).
  * Usage: ternSearch(0, n-1, [\&](int i){return a[i];});
  * Time: O(\log(b-a))
  * Status: tested
@@ -13,10 +13,12 @@
 
 template<class F>
 int ternSearch(int a, int b, F f){
-  while(a < b){
-    int m = a + ((unsigned long long)b - a) / 2;
-    if(f(m) < f(m+1)) a = m+1;
-    else b = m;
+  assert(a <= b);
+  while((unsigned long long)b - a >= 5){
+    int mid = a + ((unsigned long long)b - a) / 2;
+    if(f(mid) < f(mid+1)) a = mid; // (A)
+    else b = mid+1;
   }
+  for(int i = a; i < b; ) if(f(a) < f(++i)) a = i; // (B)
   return a;
 }
