@@ -1,82 +1,39 @@
 /**
- * Author: Takanori Maehara
- * Source: Library Checker
+ * Author: Astra (Milmon's blog)
+ * Source: https://qoj.ac/blog/milmon/blog/9836
  * Description: Max matching in a general undirected graph, 0-based. calc() returns \{size, mt\},
- *  mt[v] = partner or -1.
+ *  mt[v] = partner or -1. Internally 1-based, 0 = unmatched.
  * Usage: GeneralMatching g(n); g.addEdge(u, v); g.calc();
  * Time: O(N^3)
- * Status: stress-tested, Library Checker
+ * Status: stress-tested
  */
 #pragma once
 
 struct GeneralMatching {
-  int n, st; vector<vi> g;
-  vi mt, even, gb; vector<pii> nx;
-  GeneralMatching(int N): n(N), g(N), mt(N), even(N), gb(N),
-    nx(N){}
-  void addEdge(int a, int b){
-    g[a].pb(b); g[b].pb(a);
+  int n; vector<vi> g; vi m, l, r;
+  GeneralMatching(int n): n(n), g(n+1), m(n+1), l(n+1), r(n+1){}
+  void addEdge(int a, int b){ g[++a].pb(++b), g[b].pb(a); }
+  void flip(int x, int y){
+    int z = exchange(m[x], y);
+    if(m[z] == x) flip(l[x], r[x]), flip(r[x], l[x]);
   }
-  int group(int x){
-    if(gb[x] == -1 || even[gb[x]] != st) return gb[x];
-    return gb[x] = group(gb[x]);
-  }
-  void rematch(int p, int b){
-    int d = mt[p]; mt[p] = b;
-    if(d == -1 || mt[d] != p) return;
-    if(nx[p].S == -1){
-      mt[d] = nx[p].F;
-      rematch(nx[p].F, d);
-    }else{
-      rematch(nx[p].F, nx[p].S);
-      rematch(nx[p].S, nx[p].F);
-    }
-  } // 03a666
-  bool augment(){
-    even[st] = st; gb[st] = -1; nx[st] = {-1, -1};
-    queue<int> q; q.push(st);
-    while(!q.empty()){
-      int a = q.front(); q.pop();
-      for(int b : g[a]){
-        if(b == st) continue;
-        if(mt[b] == -1){
-          mt[b] = a; rematch(a, b);
-          return 1;
-        }
-        if(even[b] == st){
-          int x = group(a), y = group(b), z = -1;
-          if(x == y) continue;
-          while(x != -1 || y != -1){
-            if(y != -1) swap(x, y);
-            if(nx[x] == pii(a, b)){
-              z = x;
-              break;
-            }
-            nx[x] = {a, b};
-            x = group(nx[mt[x]].F);
-          }
-          for(int v : {group(a), group(b)}){
-            while(v != z){
-              q.push(v); even[v] = st; gb[v] = z;
-              v = group(nx[mt[v]].F);
-            }
-          }
-        }else if(even[mt[b]] != st){
-          even[mt[b]] = st; nx[b] = {-1, -1};
-          nx[mt[b]] = {a, -1}; gb[mt[b]] = b;
-          q.push(mt[b]);
-        }
+  bool aug(int s){
+    vi b(n + 1), q{0, s}; b[s] = 1;
+    rep(i, 1, sz(q)){ int x = q[i];
+      for(int y : g[x]) while(b[y] ? b[x] != b[y] : !b[m[y]]){
+        int k = b[y] ? max(b[x], b[y]) : 0, u = k ? q[k] : y;
+        int z = m[u];
+        if(!z) return flip(x, y), m[y] = x, 1;
+        l[z] = x, r[z] = y, b[z] = k ? k : sz(q), q.pb(z);
+        if(k) replace(all(b), k, b[l[u]]);
       }
     }
     return 0;
-  } // 42d081
-  pair<int, vi> calc(){
-    fill(all(mt), -1); fill(all(even), -1); fill(all(gb), 0);
-    int ans = 0;
-    rep(i, 0, n){
-      st = i;
-      if(mt[i] == -1) ans += augment();
-    }
-    return {ans, mt};
   }
-}; // 5b4ee9
+  pair<int, vi> calc(){
+    fill(all(m), 0); int c = 0; vi mt(n);
+    rep(i, 1, n + 1) if(!m[i]) c += aug(i);
+    rep(i, 0, n) mt[i] = m[i + 1] - 1;
+    return {c, mt};
+  }
+}; // 8c71e6

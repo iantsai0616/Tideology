@@ -2,7 +2,7 @@
  * Author: dacin21, adapted to Tideology style
  * Source: https://github.com/ngthanhtrung23/ACM_Notebook_new/blob/master/Graph/MaxFlow/MinCostMaxFlowPR.h
  * Description: Min-cost max-flow by Dinic + cost-scaling push-relabel; negative costs and
- *  cycles OK (finite caps), good for large flow. Needs $N \max|c|$ to fit in ll. Reuses MCMF.
+ *  cycles OK (finite caps), good for large flow. Keep $N^2 \max|c|$ well below $2^{61}$. Reuses MCMF.
  * Usage: CostScalingMCMF g(n); g.addEdge(u, v, cap, cost);
  *  auto [flow, cost] = g.maxflow(s, t);
  *  // min-cost circulation: maxflow(0, 0)
@@ -17,10 +17,9 @@ struct CostScalingMCMF : MCMF {
   vector<ll> excess; vi ptr, inq;
   CostScalingMCMF(int n) : MCMF(n), excess(n), ptr(n), inq(n){}
   void addEdge(int from, int to, ll cap, ll cost){
-    assert(from != to || cost >= 0);
-    assert(abs(cost) <= MCMF_INF / N);
-    MCMF::addEdge(from, to, cap, cost * N);
-  } // 87f2bc
+    assert(abs(cost) <= MCMF_INF / (N + 1));
+    MCMF::addEdge(from, to, cap, cost * (N + 1));
+  } // 8e8501
   ll residual(edge &e){
     return e.cap - e.flow;
   }
@@ -126,22 +125,16 @@ struct CostScalingMCMF : MCMF {
     // Find any max flow, then reduce cost by circulation.
     ll totflow = s == t ? 0 : maxFlow(s, t);
     ll eps = 0;
-    rep(i, 0, N){
-      for(edge &e : ed[i]){
-        eps = max(eps, abs(e.cost));
-      }
-    }
+    rep(i, 0, N) for(edge &e : ed[i])
+      eps = max(eps, abs(e.cost));
     while(eps > 0){
       refine(eps);
       if(eps == 1) break;
       eps = max(1LL, eps / 4);
     }
     __int128 totcost = 0;
-    rep(i, 0, N){
-      for(edge &e : ed[i]){
-        totcost += (__int128)e.cost * e.flow;
-      }
-    }
-    return {totflow, (ll)(totcost / 2 / N)};
+    rep(i, 0, N) for(edge &e : ed[i])
+      if(e.cap) totcost += (__int128)e.cost * e.flow;
+    return {totflow, (ll)(totcost / (N + 1))};
   }
-}; // 169ff7
+}; // 2140a3

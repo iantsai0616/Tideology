@@ -1,41 +1,62 @@
 #include "../utilities/template.h"
 #include "../../content/numerical/Operation.h"
 
-FPS naive(FPS a, FPS b, int n=1000){
-  FPS c(min(n, a.n()+b.n()-1));
-  rep(i, 0, a.n()) rep(j, 0, b.n()) if(i+j<n)
-    c[i+j]=(c[i+j]+a[i]*b[j])%ntt_mod;
+Poly naive(const Poly& a, const Poly& b, int n){
+  Poly c(n);
+  rep(i,0,sz(a)) rep(j,0,min(sz(b),n-i))
+    c[i+j]=(c[i+j]+a[i]*b[j])%mod;
   return c;
+}
+ll at(const Poly& a,ll x){
+  ll r=0;
+  for(int i=sz(a);i--;) r=(r*x+a[i])%mod;
+  return r;
 }
 int main(){
   mt19937 rng(1);
-  rep(it, 0, 2000){
-    int n=rng()%40+1; FPS a(n), b(n);
-    for(ll &x:a) x=rng()%ntt_mod;
-    for(ll &x:b) x=rng()%ntt_mod;
-    assert(a.Mul(b)==naive(a, b));
-    if(!a[0]) a[0]=1;
-    FPS one=naive(a, a.Inv(n), n); one.resize(n);
-    assert(one[0]==1); rep(i, 1, n) assert(one[i]==0);
-    FPS f(n); rep(i, 1, n) f[i]=rng()%ntt_mod;
-    assert(f.Exp(n).Ln(n)==f);
-    int k=rng()%6; FPS p(n); p[0]=1;
-    rep(z, 0, k) p=naive(p, f, n), p.resize(n);
-    assert(f.Pow(k, n)==p);
-    while(!b.back()) b.back()=1;
-    auto [q, r]=a.DivMod(b);
-    FPS got=b.Mul(q); got.iadd(r); got.resize(a.n());
+  assert(Mul({},{}).empty() && Mul({1,2},{}).empty());
+  assert(Sqrt({3})==Poly{-1} && Sqrt({0,1})==Poly{-1});
+  assert(PolyPow({0,1},LLONG_MAX)==Poly(2));
+  assert(Evaluate({}, {0,1})==Poly(2));
+  assert(Interpolate({},{}).empty());
+  rep(it,0,2000){
+    int n=it<3 ? 513 : rng()%80+1, m=rng()%n+1;
+    Poly a(n),b(m),x(n),y(n);
+    for(ll& z:a) z=rng()%mod;
+    for(ll& z:b) z=rng()%mod;
+    assert(Mul(a,b)==naive(a,b,n+m-1));
+    if(!b.back()) b.back()=1;
+    auto [q,r]=Divide(a,b);
+    Poly got=naive(q,b,n);
+    assert(sz(r)<m);
+    rep(i,0,sz(r)) got[i]=add(got[i],r[i]);
     assert(got==a);
-    assert(r.n()<b.n() or (b.n()==1 and r==FPS{0}));
-  }
-  for(int n : {61, 128, 513}){
-    FPS a(n), f(n);
-    a[0] = 1;
-    rep(i, 1, n) a[i] = rng() % ntt_mod, f[i] = rng() % ntt_mod;
-    FPS one = a.Mul(a.Inv(n)).cut(n);
-    assert(one[0] == 1);
-    rep(i, 1, n) assert(one[i] == 0);
-    assert(f.Exp(n).Ln(n) == f);
+    iota(all(x),0); shuffle(all(x),rng);
+    rep(i,0,n) y[i]=at(a,x[i]);
+    assert(Evaluate(a,x)==y && Interpolate(x,y)==a);
+    x.resize(m); y.resize(m);
+    assert(Evaluate(a,x)==y);
+    ll c=rng()%mod;
+    Poly shift=TaylorShift(a,c);
+    for(ll z:x) assert(at(shift,z)==at(a,add(z,c)));
+    a[0]=1;
+    Poly one(n); one[0]=1;
+    assert(naive(a,Inverse(a),n)==one);
+    a[0]=0;
+    Poly e=Exp(a);
+    assert(e[0]==1 && Ln(e)==a);
+    rep(i,1,n){
+      ll s=0;
+      rep(j,1,i+1) s=add(s,mul(j,mul(a[j],e[i-j])));
+      assert(mul(i,e[i])==s);
+    }
+    if(it%3) a[0]=rng()%mod;
+    if(it%5==0) fill_n(a.begin(),m,0);
+    int k=rng()%6;
+    rep(i,0,k) one=naive(one,a,n);
+    assert(PolyPow(a,k)==one);
+    Poly sq=naive(a,a,n), root=Sqrt(sq);
+    assert(sz(root)==n && naive(root,root,n)==sq);
   }
   cout<<"Tests passed!\n";
 }

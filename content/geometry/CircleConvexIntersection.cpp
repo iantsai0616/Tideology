@@ -3,29 +3,21 @@
  * Usage: double a = areaPolyCircle(poly, O, r); // vector<pdd>
  * Time: O(N)
  */
-const double PI = acos(-1);
-double _area(pdd pa, pdd pb, double r){	
-  if(abs(pa)<abs(pb)) swap(pa, pb);
-  if(abs(pb)<eps) return 0;
-  double S, h, theta;
-  double a=abs(pb),b=abs(pa),c=abs(pb-pa);
-  double B = acos(clamp(dot(pb,pb-pa) / a / c, -1.0, 1.0));
-  double C = acos(clamp(dot(pa,pb) / a / b, -1.0, 1.0));
-  if(a > r){
-    S = (C/2)*r*r;
-    h = a*b*sin(C)/c;
-    if(h < r && B < PI/2) S -= acos(h/r)*r*r - h*sqrt(r*r-h*h);
+double areaPolyCircle(const vector<pdd>& p, pdd O, double r){
+  double S = 0, R = r*r;
+  auto arc = [&](pdd a, pdd b){
+    return R * atan2(cross(a, b), dot(a, b)); };
+  rep(i, 0, sz(p)){
+    pdd a = p[i]-O, b = p[(i+1)%sz(p)]-O, d = b-a;
+    double h = cross(a, b), l = abs2(d);
+    if(!h) continue;
+    double t = -dot(a,d)/l, s = sqrt(max(0., R*l-h*h))/l;
+    double x = max(0., t-s), y = min(1., t+s);
+    if(x >= y) S += arc(a,b);
+    else {
+      pdd u = a+d*x, v = b-d*(1-y);
+      S += arc(a,u) + h*(y-x) + arc(v,b);
+    }
   }
-  else if(b > r){
-    theta = PI - B - asin(sin(B)/r*a);
-    S = .5*a*r*sin(theta) + (C-theta)/2*r*r;
-  }
-  else S = .5*sin(C)*a*b;
-  return S;
-}
-double areaPolyCircle(const vector<pdd>& poly, pdd O, double r){
-  double S=0; int n=sz(poly);
-  rep(i, 0, n){ pdd p = poly[i], q = poly[(i+1)%n];
-    S += _area(p-O, q-O, r)*ori(O, p, q); }
-  return fabs(S);
+  return fabs(S)/2;
 }

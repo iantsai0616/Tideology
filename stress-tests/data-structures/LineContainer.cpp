@@ -75,6 +75,26 @@ int ra(){
 }
 
 int main(){
+  LineContainer parallel;
+  parallel.add(0, 0), parallel.add(0, 1);
+  assert(parallel.query(LLONG_MIN) == 1);
+  // Even if only the winning result fits ll, intersections stay exact.
+  mt19937_64 gen(52);
+  rep(it, 0, 20000){
+    LineContainer hull;
+    vector<pair<ll, ll>> lines;
+    rep(i, 0, 12){
+      ll k = gen(), m = gen();
+      lines.emplace_back(k, m);
+      hull.add(k, m);
+      for(ll x : {-1LL, 0LL, 1LL}){
+        __int128 z = -(__int128(1) << 100);
+        for(auto [a, b] : lines) z = max(z, (__int128)a*x+b);
+        if(z >= LLONG_MIN && z <= LLONG_MAX) assert(hull.query(x) == z);
+      }
+    }
+  }
+
   LineContainer mh;
   other::HullDynamic mh2;
   rep(it, 0, 10000000){

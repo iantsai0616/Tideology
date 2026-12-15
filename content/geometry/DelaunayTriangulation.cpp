@@ -3,7 +3,7 @@
  * Date: 2016
  * License: MIT
  * Source: https://github.com/Bathlamos/delaunay-triangulation/, KACTL FastDelaunay
- * Description: Delaunay triangulation of distinct points ($|x| \le 10^9$), returned as points (not indices):
+ * Description: Delaunay triangulation of points ($|x| \le 10^9$), returned as points (not indices):
  *  triangle i = t[3i], t[3i+1], t[3i+2], each CCW. All collinear: empty.
  * Usage: vector<pll> t = triangulate(pts);
  * Time: O(N \log N)
@@ -23,9 +23,14 @@ bool circ(pll p, pll a, pll b, pll c){ // p in circumcircle?
     B = abs2(b) - p2, C = abs2(c) - p2;
   return cr(p, a, b)*C + cr(p, b, c)*A + cr(p, c, a)*B > 0;
 } // 43cdd4
+deque<array<Quad, 4>> pool;
 Q makeEdge(pll orig, pll dest){
-  Q r = H ? H : new Quad{new Quad{new Quad{new Quad{0}}}};
-  H = r->o; r->r()->r() = r;
+  Q r = H;
+  if(H) H = H->o;
+  else {
+    r = pool.emplace_back().data();
+    rep(i,0,4) r[i].rot = r + (i+1)%4;
+  }
   rep(i,0,4) r = r->rot, r->p = arb, r->o = i&1 ? r : r->r();
   r->p = orig; r->F() = dest; return r;
 }
@@ -34,12 +39,12 @@ void splice(Q a, Q b){
 Q connect(Q a, Q b){
   Q q = makeEdge(a->F(), b->p);
   splice(q, a->next()); splice(q->r(), b); return q;
-} // 1418aa
+} // ec3513
 pair<Q, Q> rec(const vector<pll>& s){
   if(sz(s) <= 3){
-    Q a = makeEdge(s[0], s[1]), b = makeEdge(s[1], s.back());
+    Q a = makeEdge(s[0], s[1]);
     if(sz(s) == 2) return {a, a->r()};
-    splice(a->r(), b);
+    Q b = makeEdge(s[1], s[2]); splice(a->r(), b);
     ll side = cr(s[0], s[1], s[2]);
     Q c = side ? connect(b, a) : 0;
     return {side < 0 ? c->r() : a, side < 0 ? c : b->r()};
@@ -51,7 +56,7 @@ pair<Q, Q> rec(const vector<pll>& s){
   tie(B, rb) = rec({s.end() - half, s.end()});
   while((cr(B->p, H(A)) < 0 && (A = A->next())) ||
         (cr(A->p, H(B)) > 0 && (B = B->r()->o)));
-  Q base = connect(B->r(), A); // e8baa9
+  Q base = connect(B->r(), A); // a87a00
   if(A->p==ra->p) ra = base->r(); if(B->p==rb->p) rb = base;
 #define DEL(e, init, dir) Q e = init->dir; if(valid(e)) \
     while(circ(e->dir->F(), H(base), e->F())){ \
@@ -72,7 +77,8 @@ pair<Q, Q> rec(const vector<pll>& s){
 #undef valid
 #undef DEL
 vector<pll> triangulate(vector<pll> pts){
-  sort(all(pts)); assert(unique(all(pts)) == pts.end());
+  H = 0; pool.clear(); sort(all(pts));
+  pts.erase(unique(all(pts)), pts.end());
   if(sz(pts) < 2) return {};
   Q e = rec(pts).first;
   vector<Q> q = {e}; int qi = 0;
@@ -82,5 +88,5 @@ vector<pll> triangulate(vector<pll> pts){
   ADD; pts.clear();
   while(qi < sz(q)) if(!(e = q[qi++])->mark) ADD;
   return pts;
-} // 0b0615
+} // 0318b4
 #undef ADD

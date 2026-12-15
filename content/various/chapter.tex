@@ -18,7 +18,7 @@
 	% \kactlimport{DivideAndConquerDP.h}
 	\kactlimport{RerootDP.h}
 	\subsection{Aliens trick (WQS)}
-		$f$ concave, $g(p) = \max_k f(k) - kp$, \texttt{calc}$(p)$ = \textbf{leftmost} argmax. Find the \textbf{smallest}
+		$f$ integer concave, $K$ interior, integer $p$, $g(p) = \max_k f(k) - kp$, \texttt{calc}$(p)$ = \textbf{leftmost} argmax. Find the \textbf{smallest}
 		$p$ with \texttt{calc}$(p) \le K$ (\verb@if(calc(m)<=K) r=m;@ \verb@else l=m+1;@), answer $g(p) + Kp$.
 		Not the largest $p$ with \texttt{calc}$(p) \ge K$: wrong when $f$ is linear around $K$.
 
@@ -32,7 +32,7 @@
 	\subsection{Bit hacks}
 		\begin{itemize}
 			\item \verb@for (int x = m; x; ) { --x &= m; ... }@ loops over all subset masks of \texttt{m} (except \texttt{m} itself).
-			\item \verb@c = x&-x, r = x+c; (((r^x) >> 2)/c) | r@ is the next number after \texttt{x} with the same number of bits set.
+			\item \verb@c = x&-x, r = x+c; (((r^x) >> 2)/c) | r@ (unsigned, $x,r>0$) gives the next number after \texttt{x} with the same number of bits set.
 			% \item \verb@rep(b,0,K) rep(i,0,(1 << K))@ \\ \verb@  if (i & 1 << b) D[i] += D[i^(1 << b)];@ computes all sums of subsets.
 		\end{itemize}
 	% \subsection{Pragmas}

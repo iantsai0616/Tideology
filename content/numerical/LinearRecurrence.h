@@ -15,9 +15,9 @@ const ll mod = 5; /** exclude-line */
 
 typedef vector<ll> Poly;
 ll linearRec(Poly S, Poly tr, ll k){
-  int n = sz(tr);
+  int n = sz(tr); if(!n) return 0;
 
-  auto combine = [&](Poly a, Poly b){
+  auto combine = [&](const Poly& a, const Poly& b){
     Poly res(n * 2 + 1);
     rep(i, 0, n+1) rep(j, 0, n+1)
       res[i + j] = (res[i + j] + a[i] * b[j]) % mod;
@@ -30,8 +30,8 @@ ll linearRec(Poly S, Poly tr, ll k){
   Poly pol(n + 1), e(pol);
   pol[0] = e[1] = 1;
 
-  for(++k; k; k /= 2){
-    if(k % 2) pol = combine(pol, e);
+  for(auto t = k + 1ULL; t; t /= 2){
+    if(t % 2) pol = combine(pol, e);
     e = combine(e, e);
   }
 

@@ -3,21 +3,20 @@
  * Date: 2016-08-31
  * License: CC0
  * Source: http://eli.thegreenplace.net/2009/03/07/computing-modular-square-roots-in-python/
- * Description: sqrt(a, p): x with $x^2 \equiv a \pmod p$ ($p - x$ is the other), p prime, any a; asserts if a
- *  is a non-residue (check $a^{(p-1)/2} \equiv 1$ first).
+ * Description: sqrt(a, p): x with $x^2 \equiv a \pmod p$ ($p - x$ is the other), prime $p<2^{31}$;
+ *  asserts if $a^{(p-1)/2} \equiv -1$ for odd p.
  * Time: O(\log^2 p) worst case, O(\log p) for most $p$
  * Status: Tested for all a, p <= 10000
  */
 #pragma once
 
-#include "ModPow.h"
+#include "ModMulLL.h"
 
 ll sqrt(ll a, ll p){
   a %= p; if(a < 0) a += p;
   if(a == 0) return 0;
   assert(modpow(a, (p-1)/2, p) == 1); // else no solution
   if(p % 4 == 3) return modpow(a, (p+1)/4, p);
-  // a^(n+3)/8 or 2^(n+3)/8 * 2^(n-1)/4 works if p % 8 == 5
   ll s = p - 1, n = 2;
   int r = 0, m;
   while(s % 2 == 0)

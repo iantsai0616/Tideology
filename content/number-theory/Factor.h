@@ -40,11 +40,6 @@
  *   from the start, and that can result in continual failures if all cycles
  *   have the same size for all prime factors. E.g. fixing f(x) = x^2 + 1 would
  *   loop infinitely for n = 352523 * 352817, where all cycles have size 821.
- * - we operate on residues in [i, n + i) which modmul is not designed to
- *   handle, but specifically modmul(x, x) still turns out to work for small
- *   enough i. (With reference to the proof in modmul-proof.tex, the argument
- *   for "S is in [-c, 2c)" goes through unchanged, while S < 2^63 now follows
- *   from S < 2c and S = x^2 (mod c) together implying S < c + i^2.)
  */
 #pragma once
 
@@ -53,7 +48,7 @@
 
 ull pollard(ull n){
   ull x = 0, y = 0, t = 30, prd = 2, i = 1, q;
-  auto f = [&](ull v){ return modmul(v, v, n) + i; };
+  auto f = [&](ull v){ return (ull)(((__uint128_t)v*v+i)%n); };
   while(t++ % 40 || __gcd(prd, n) == 1){
     if(x == y) x = ++i, y = f(x);
     if((q = modmul(prd, max(x, y) - min(x, y), n))) prd = q;

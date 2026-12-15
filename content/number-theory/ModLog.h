@@ -3,8 +3,7 @@
  * Date: 2020-06-03
  * License: CC0
  * Source: own work
- * Description: Smallest $x > 0$ with $a^x \equiv b \pmod m$, or -1; $0 \le a, b < m$, a and m need not be
- *  coprime. modLog(a, 1, m) is the order of a.
+ * Description: Smallest $x > 0$ with $a^x \equiv b \pmod m$, or -1; $0 \le a, b < m$, $m^2$ fits ll, gcd unrestricted. modLog(a, 1, m) is the order of a.
  * Time: $O(\sqrt m)$
  * Status: tested for all 0 <= a, x < 500 and 0 < m < 500.
  *

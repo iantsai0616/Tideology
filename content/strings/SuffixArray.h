@@ -7,7 +7,7 @@
  * Description: Includes the empty suffix: sa, lcp have size n+1, sa[0] = n; sa[i] =
  *  start of the i-th smallest suffix, lcp[i] = LCP(sa[i-1], sa[i]), lcp[0] = 0. No nul
  *  chars. For vi input: values in [1, lim), drop the (unsigned char) cast.
- * Usage: SuffixArray S(s); int i = S.sa[1]; // least non-empty
+ * Usage: LCP(sa[i],sa[j]) = min(lcp[i+1..j]) for i < j
  * Time: O(n \log n)
  * Status: stress-tested, yosupo
  */
@@ -20,10 +20,10 @@ struct SuffixArray {
     vi x(n), y(n), ws(max(n, lim));
     rep(i, 0, n) x[i] = (unsigned char)s[i];
     sa = lcp = y, iota(all(sa), 0);
-    for(int j = 0, p = 0; p < n; j = max<int>(1, j * 2), lim = p){
-      p = j, iota(all(y), n - j);
+    for(int j=0, p=0; p<n; j=max<int>(1, j*2), lim=p){
+      p = j, iota(y.begin(), y.begin()+j, n-j);
       rep(i, 0, n) if(sa[i] >= j) y[p++] = sa[i] - j;
-      fill(all(ws), 0);
+      fill_n(ws.begin(), lim, 0);
       rep(i, 0, n) ws[x[i]]++;
       rep(i, 1, lim) ws[i] += ws[i - 1];
       for(int i = n; i--;) sa[--ws[x[y[i]]]] = y[i];

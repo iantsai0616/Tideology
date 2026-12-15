@@ -3,6 +3,8 @@
 #include "../../content/various/TernarySearch.h"
 
 int main(){
+  for(int x : {INT_MIN, -1, 0, 1, INT_MAX})
+    assert(ternSearch(INT_MIN, INT_MAX, [&](int i){return -abs((ll)i-x);}) == x);
   mt19937 rng(123);
   rep(n, 1, 1000) rep(it, 0, 100){
     int l = rng()%n, r = l+rng()%(n-l); vi a(n);

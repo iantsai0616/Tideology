@@ -13,24 +13,26 @@
 #pragma once
 
 struct Eertree {
-  vector<array<int32_t, 26>> nx; vector<int32_t> len, link, par, cnt;
+  vector<array<signed, 26>> nx; vector<signed> len, link, par, cnt;
   string s; int last = 1;
   Eertree(){ node(-1, 0, -1), node(0, 0, -1); }
   int node(int l, int k, int p){
-    nx.push_back({}), len.push_back(l), link.push_back(k);
-    par.push_back(p), cnt.push_back(0); return sz(len) - 1;
+    nx.pb({}), len.pb(l), link.pb(k);
+    par.pb(p), cnt.pb(0); return sz(len) - 1;
   }
   int get(int v, int i){
-    while(i - len[v] < 1 || s[i - len[v] - 1] != s[i]) v = link[v];
+    while(i <= len[v] || s[i-len[v]-1] != s[i]) v = link[v];
     return v;
   }
   void add(char ch){
-    s += ch; int i = sz(s) - 1, c = ch - 'a', v = get(last, i);
+    s += ch; int i = sz(s)-1, c = ch-'a', v = get(last,i);
     if(!nx[v][c]){
       int k = v ? nx[get(link[v], i)][c] : 1;
       int u = node(len[v] + 2, k, v); nx[v][c] = u;
     }
     cnt[last = nx[v][c]]++;
   }
-  void count(){ for(int v = sz(len) - 1; v > 1; v--) cnt[link[v]] += cnt[v]; }
+  void count(){
+    for(int v = sz(len); --v > 1;) cnt[link[v]] += cnt[v];
+  }
 };

@@ -5,6 +5,14 @@
 
 const double eps = 1e-8;
 int main(){
+  rep(n,1,100) rep(m,1,40){
+    vd a(n), b(m), expected(n+m-1);
+    for(double& x:a) x = rand()%10;
+    for(double& x:b) x = rand()%10;
+    rep(i,0,n) rep(j,0,m) expected[i+j] += a[i]*b[j];
+    vd got = conv(a,b);
+    rep(i,0,n+m-1) assert(abs(expected[i]-got[i])<eps);
+  }
   int n = 8;
   vector<C> a(n);
   rep(i, 0, n) a[i] = C(rand() % 10 - 5, rand() % 10 - 5);

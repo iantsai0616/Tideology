@@ -1,5 +1,5 @@
 // ./itr in: secret in file argv[1]; exit 0 = AC. Ex: guess n
-int main(int, char** v){
+signed main(signed, char** v){
   ifstream in(v[1]); ll n, x; in >> n;
   string t;
   for(int q = 0; cin >> t >> x; ){

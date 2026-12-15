@@ -11,5 +11,12 @@ int main(){
     for(ull a:{0ULL, 1ULL, m-1}) for(ull b:{0ULL, 1ULL, m-1})
       assert(modmul(a%m, b%m, m)==(ull)((__uint128_t)(a%m)*(b%m)%m));
   assert(modpow(2, 63, 1000000007)==291172004);
+  rep(m, 1, 100) rep(a, 0, 120){
+    ull r = 1 % m;
+    rep(e, 0, 100){
+      assert(modpow(a, e, m) == r);
+      r = r * a % m;
+    }
+  }
   cout<<"Tests passed!\n";
 }

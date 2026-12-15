@@ -31,9 +31,8 @@ void fft(vector<C>& a){
   rep(i, 0, n) if(i < rev[i]) swap(a[i], a[rev[i]]);
   for(int k = 1; k < n; k *= 2)
     for(int i = 0; i < n; i += 2 * k) rep(j, 0, k){
-      // C z = rt[j+k] * a[i+j+k]; // (25% faster if hand-rolled)  /// include-line
-      auto x = (double *)&rt[j+k], y = (double *)&a[i+j+k];        /// exclude-line
-      C z(x[0]*y[0] - x[1]*y[1], x[0]*y[1] + x[1]*y[0]);           /// exclude-line
+      auto x = (double *)&rt[j+k], y = (double *)&a[i+j+k];
+      C z(x[0]*y[0] - x[1]*y[1], x[0]*y[1] + x[1]*y[0]);
       a[i + j + k] = a[i + j] - z;
       a[i + j] += z;
     }
@@ -41,7 +40,7 @@ void fft(vector<C>& a){
 vd conv(const vd& a, const vd& b){
   if(a.empty() || b.empty()) return {};
   vd res(sz(a) + sz(b) - 1);
-  int L = 32 - __builtin_clz(sz(res)), n = 1 << L;
+  int n = 1; while(n < sz(res)) n *= 2;
   vector<C> in(n), out(n);
   copy(all(a), begin(in));
   rep(i, 0, sz(b)) in[i].imag(b[i]);
@@ -51,4 +50,4 @@ vd conv(const vd& a, const vd& b){
   fft(out);
   rep(i, 0, sz(res)) res[i] = imag(out[i]) / (4 * n);
   return res;
-} // 873509
+} // 76d50f

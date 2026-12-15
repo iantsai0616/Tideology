@@ -1,7 +1,4 @@
 #include "../utilities/template.h"
-#include "../../content/numerical/NumberTheoreticTransform.h"
-ll QuadraticResidue(ll, ll){ return -1; } // Sqrt / TaylorShift not tested here
-vector<ll> fac(1, 1), facp(1, 1);
 #include "../../content/numerical/Operation.h"
 
 ll naiveRec(Poly S, Poly tr, ll k){ // LinearRecurrence.h, mod 998244353

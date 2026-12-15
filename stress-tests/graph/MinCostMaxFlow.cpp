@@ -202,6 +202,9 @@ void testNeg(){
 }
 
 int main(){
+  MCMF f(2);
+  f.addEdge(0, 1, 5'000'000'000LL, 1'000'000'000);
+  assert(f.maxflow(0, 1).second == 5'000'000'000'000'000'000LL);
   testMatching();
   testNeg();
 }

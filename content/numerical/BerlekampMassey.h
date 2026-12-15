@@ -3,7 +3,7 @@
  * Date: 2017-10-31
  * License: CC0
  * Source: Wikipedia
- * Description: Shortest c with $s_i = \sum_j c_j s_{i-j-1}$, modulo the prime global mod (ModPow.h);
+ * Description: Shortest c with $s_i = \sum_j c_j s_{i-j-1}$, prime mod, $mod^2$ fits ll. Use ModPow.h or NTT Pow with normalized base.
  *  $2n$ terms suffice for order $n$. Feed c to linearRec as tr.
  * Usage: berlekampMassey({0, 1, 1, 3, 5, 11}) // {1, 2}
  * Time: O(N^2)

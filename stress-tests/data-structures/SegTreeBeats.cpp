@@ -4,7 +4,7 @@
 int main(){
   mt19937 rng(11);
   rep(it, 0, 4000){
-    int n = rng()%20+1, R = rng()%2 ? 5 : 1000000000;
+    int n = rng()%21, R = rng()%2 ? 5 : 1000000000;
     vector<ll> a(n); for(ll& v : a) v = (ll)(rng()%(2*R+1)) - R;
     Beats t(a);
     rep(q, 0, 300){

@@ -3,7 +3,7 @@
  * Date: 2017-03-14
  * Source: folklore
  * Description: Implicit treap. split(t, k) $\to$ (first k nodes, rest); merge(l, r)
- *  concatenates; ins(t, n, i) puts n at index i; each(t, f) visits in order.
+ *  concatenates; ins(t, n, i) puts n at index i; each(t, f) visits in order in $O(n)$.
  * Usage: Node* t = 0; t = ins(t, new Node(x), i);
  * Time: O(\log N) expected
  * Status: stress-tested
@@ -20,9 +20,9 @@ struct Node {
 int cnt(Node* n){ return n ? n->c : 0; }
 void Node::recalc(){ c = cnt(l) + cnt(r) + 1; }
 
-template<class F> void each(Node* n, F f){
+template<class Fn> void each(Node* n, Fn&& f){
   if(n){ each(n->l, f); f(n->val); each(n->r, f); }
-} // 38c284
+} // 9feaaa
 
 pair<Node*, Node*> split(Node* n, int k){
   if(!n) return {};
@@ -56,7 +56,7 @@ Node* ins(Node* t, Node* n, int pos){
   return merge(merge(l, n), r);
 }
 
-// Example application: move the range [l, r) to index k
+// Insert [l, r) before original k (k <= l or k >= r)
 void move(Node*& t, int l, int r, int k){
   Node *a, *b, *c;
   tie(a, b) = split(t, l); tie(b, c) = split(b, r - l);

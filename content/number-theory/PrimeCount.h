@@ -18,10 +18,10 @@ ll countPrimes(ll N){
   for(int p = 3; p <= sq; p += 2) if(!skip[p]){
     for(int j = p; j <= sq; j += 2 * p) skip[j] = 1;
     rep(j, 0, min((ll)sz(big), (N / p / p + 1) / 2)){
-      ll prod = (ll)(2 * j + 1) * p;
-      big[j] -= (prod > sq ? small[(ll)((double)N / prod)] : big[prod / 2]) - pc;
+      ll d = (ll)(2 * j + 1) * p;
+      big[j] -= (d>sq ? small[ll(double(N)/d)] : big[d/2]) - pc;
     }
-    for(int j = sq, q = sq / p; q >= p; --q) for(; j >= q * p; --j)
+    for(int j = sq, q = sq/p; q >= p; --q) for(; j >= q*p; --j)
       small[j] -= small[q] - pc;
     ++pc;
   }

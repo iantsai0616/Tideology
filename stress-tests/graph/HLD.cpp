@@ -124,8 +124,11 @@ void testAgainstBrute(int n, int iters, int queries){
       } else if(rng == 1){
         int a = rand() % n;
         int b = rand() % n;
-        hld.queryPath(a, b);
-        hld2.queryPath(a, b);
+        vi vis(n);
+        for(int u = a; u != -1; u = hld2.pars[u]) vis[u] = 1;
+        int l = b;
+        while(!vis[l]) l = hld2.pars[l];
+        assert(hld.lca(a, b) == l);
         assert(hld.queryPath(a, b) == hld2.queryPath(a, b));
       } else if(rng == 2){
         int a = rand() % n;

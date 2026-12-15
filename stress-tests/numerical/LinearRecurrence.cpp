@@ -14,6 +14,8 @@ void gen(vector<ll>& v, int at, F f){
 }
 
 int main(){
+  assert(linearRec({}, {}, 1) == 0);
+  assert(linearRec({1}, {2}, LLONG_MAX) == 3);
   rep(n, 1, 5){
     vector<ll> start(n);
     vector<ll> coef(n);

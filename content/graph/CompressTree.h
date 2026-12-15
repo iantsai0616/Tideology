@@ -4,9 +4,9 @@
  * License: CC0
  * Description: Virtual tree of node set S: S plus pairwise LCAs, edges compressed.
  *  Returns ret[i] = (index in ret of the parent, original node); ret[0] = (0, root).
- *  Needs LCA (not printed): time[v] = preorder index, lca(a, b).
+ *  Needs preorder time[v] and lca(a, b). With HLD replace LCA by HLD<false> and time by pos.
  * Usage: vector<pii> t = compressTree(lca, S);
- * Time: $O(|S| \log |S|)$
+ * Time: $O(|S| \log |S|)$ + $O(|S|)$ LCA calls, $O(N)$ first resize
  * Status: Tested at CodeForces
  */
 #pragma once

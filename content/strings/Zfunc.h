@@ -2,7 +2,7 @@
  * Author: chilli
  * License: CC0
  * Description: z[i] = LCP of s[i..] and s, z[0] = 0 (abacaba $\to$ 0010301).
- * Usage: Z(p+'\#'+s)[i] == sz(p) iff p occurs at i-sz(p)-1
+ * Usage: Z(p+'\#'+s)[i] == sz(p) at i-sz(p)-1; fresh sep.
  * Time: O(n)
  * Status: stress-tested
  */

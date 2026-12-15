@@ -3,7 +3,7 @@
  * Description: Segment tree beats on [0, n): upd(l, r, ty, v) does $a_i = \min(a_i, v)$ (ty 0),
  *  $\max(a_i, v)$ (ty 1) or $a_i + v$ (ty 2) on [l, r); sum(l, r). A node keeps max, its count and
  *  the strict 2nd max; the min side is the same on $-a$. chmin stops where 2nd max $< v <$ max,
- *  changing only the max copies. Children take the parent's max / min as implicit tags.
+ *  changing only the max copies. All intermediates must fit ll; exclude LLONG\_MIN.
  * Usage: Beats t(a); t.upd(l, r, 0, v); t.sum(l, r);
  * Time: O(\log N) amortized for chmin/chmax only, $O(\log^2 N)$ with add
  * Status: stress-tested
@@ -15,7 +15,9 @@ struct Beats {
   struct S { ll m, m2, c; }; // max, strict 2nd max, count
   struct Nd { ll s, lz; S d[2]; }; // d[1] is on -a (the min)
   int n; vector<Nd> t;
-  Beats(vector<ll>& a) : n(sz(a)), t(4 * n){ build(a, 1, 0, n); }
+  Beats(const vector<ll>& a) : n(sz(a)), t(4*n){
+    if(n) build(a, 1, 0, n);
+  }
   static S mg(S a, S b){
     if(a.m < b.m) swap(a, b);
     if(a.m > b.m) return {a.m, max(a.m2, b.m), a.c};
@@ -25,12 +27,12 @@ struct Beats {
     Nd &a = t[2*x], &b = t[2*x+1];
     t[x] = {a.s+b.s, 0, {mg(a.d[0],b.d[0]), mg(a.d[1],b.d[1])}};
   }
-  void build(vector<ll>& a, int x, int l, int r){
+  void build(const vector<ll>& a, int x, int l, int r){
     if(r - l == 1)
       return void(t[x] = {a[l], 0, {{a[l],NO,1},{-a[l],NO,1}}});
     int m = (l + r) / 2;
     build(a, 2*x, l, m), build(a, 2*x+1, m, r), pull(x);
-  } // 99b0a1
+  } // 76425a
   void add(int x, int len, ll v){
     Nd& o = t[x]; o.s += v * len, o.lz += v;
     rep(k, 0, 2){

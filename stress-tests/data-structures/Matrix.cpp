@@ -3,6 +3,21 @@
 #include "../../content/data-structures/Matrix.h"
 
 int main(){
+  Matrix<ll, 1> large;
+  large.d[0][0] = 2;
+  assert((large^62).d[0][0] == (1LL << 62));
+  mt19937 rng(51);
+  rep(iter, 0, 2000){
+    Matrix<ll, 3> m;
+    array<ll, 3> x;
+    for(auto& row : m.d) for(ll& v : row) v = int(rng()%5)-2;
+    for(ll& v : x) v = int(rng()%7)-3;
+    auto y = x;
+    rep(k, 0, 16){
+      assert((m^k)*x == y);
+      y = m*y;
+    }
+  }
   Matrix<ll, 2> a; a.d = {{{{1, 1}}, {{1, 0}}}};
   array<ll, 2> v = {1, 0};
   vector<ll> fib = {0, 1};

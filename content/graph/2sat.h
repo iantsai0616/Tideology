@@ -13,6 +13,8 @@
  */
 #pragma once
 
+#include "SCC.h"
+
 struct TwoSat {
   int N;
   vector<vi> gr;
@@ -48,33 +50,16 @@ struct TwoSat {
   } // 10f2ea
 
   bool solve(){
-    vector<vi> rg(2*N); vi vis(2*N), ord, comp(2*N, -1);
-    rep(i, 0, 2*N) for(int j : gr[i]) rg[j].pb(i);
-    rep(s, 0, 2*N) if(!vis[s]){
-      vector<pii> st = {{s, 0}}; vis[s] = 1;
-      while(!st.empty()){
-        int u = st.back().F;
-        if(st.back().S < sz(gr[u])){
-          int v = gr[u][st.back().S++];
-          if(!vis[v]) vis[v] = 1, st.pb({v, 0});
-        }else ord.pb(u), st.pop_back();
-      }
-    } // 2f615b
-    int c = 0;
-    for(int oi = sz(ord); oi--;){
-      int s = ord[oi]; if(comp[s] != -1) continue;
-      vi st = {s}; comp[s] = c;
-      while(!st.empty()){
-        int u = st.back(); st.pop_back();
-        for(int v : rg[u]) if(comp[v]<0) comp[v] = c, st.pb(v);
-      }
-      ++c;
-    }
+    SCC s(2*N);
+    s.g.swap(gr);
+    rep(i, 0, 2*N) for(int j : s.g[i]) s.rg[j].pb(i);
+    s.build(); s.g.swap(gr);
+    auto &comp = s.sccid;
     values.resize(N);
     rep(i, 0, N){
       if(comp[2*i] == comp[2*i+1]) return 0;
-      values[i] = comp[2*i] < comp[2*i+1];
+      values[i] = comp[2*i] > comp[2*i+1];
     }
     return 1;
   }
-}; // e4e70e
+}; // eb8596

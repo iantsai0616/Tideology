@@ -3,6 +3,18 @@
 #include "../../content/numerical/FastSubsetTransform.h"
 
 int main(){
+  rep(k,0,9){
+    vi a(1<<k), b;
+    for(int& x : a) x = rand();
+    b = a; FST(b, false, INT_MAX);
+    rep(i,0,sz(a)){
+      ll z = 0;
+      rep(j,0,sz(a)) if((i&j)==i) z += a[j];
+      assert(b[i] == z%INT_MAX);
+    }
+    FST(b, true, INT_MAX);
+    assert(a == b);
+  }
   rep(k, 0, 10){
     vi a(1 << k), b = a, c = a, target = a;
     for(auto &x: a) x = rand() % 6 - 2;

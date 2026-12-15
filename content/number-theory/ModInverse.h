@@ -1,6 +1,6 @@
 /**
  * Author: Simon Lindholm
- * Description: inverses(n, mod)[i] $= i^{-1}$ for $1 \le i < n$; mod prime, $n \le$ mod.
+ * Description: inverses(n, mod)[i] $= i^{-1}$ for $1 \le i < n$; prime mod $<2^{31}$, $n \le$ mod.
  * Time: O(n)
  * Status: stress-tested
  */

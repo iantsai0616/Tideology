@@ -12,23 +12,9 @@
 struct MinimumVertexCover : HopcroftKarp{
   using HopcroftKarp::HopcroftKarp;
   vi cover(){
-    auto [cnt, mt] = calc();
-    vector<bool>left(n, 1), seen(m);
-    for(int u : mt) if(u != -1) left[u] = 0;
-    vi st, ans;
-    rep(i, 0, n) if(left[i]) st.pb(i);
-    while(sz(st)){
-      int u = st.back();
-      st.pop_back();
-      left[u] = 1;
-      for(int v : g[u]) if(!seen[v] and mt[v] != -1){
-        seen[v] = 1;
-        st.pb(mt[v]);
-      }
-    }
-    rep(i, 0, n) if(!left[i]) ans.pb(i);
-    rep(i, 0, m) if(seen[i]) ans.pb(n + i);
-    assert(sz(ans) == cnt);
+    calc(); vi ans; // d[u] marks reachable left vertices
+    rep(u, 0, n) if(!d[u]) ans.pb(u);
+    rep(v, 0, m) if(r[v] != -1 && d[r[v]]) ans.pb(n + v);
     return ans;
   }
 };

@@ -17,13 +17,13 @@ struct AhoCorasick {
   enum {alpha = 26, first = 'A'}; // change this!
   struct Node {
     // (nmatches is optional)
-    int back, start = -1, end = -1, nmatches = 0;
+    int back = 0, start = -1, end = -1, nmatches = 0;
     signed next[alpha]; // not ll: memory
     Node(int v){ memset(next, v, sizeof(next)); }
   };
   vector<Node> N;
   vi backp;
-  void insert(string& s, int j){
+  void insert(const string& s, int j){
     assert(!s.empty());
     int n = 0;
     for(char c : s){
@@ -32,11 +32,11 @@ struct AhoCorasick {
       else n = m;
     }
     if(N[n].end == -1) N[n].start = j;
-    backp.push_back(N[n].end);
+    backp.pb(N[n].end);
     N[n].end = j;
     N[n].nmatches++;
-  } // b7457f
-  AhoCorasick(vector<string>& pat) : N(1, -1){
+  } // 3e1b06
+  AhoCorasick(const vector<string>& pat) : N(1, -1){
     rep(i, 0, sz(pat)) insert(pat[i], i);
     N[0].back = sz(N);
     N.emplace_back(0);
@@ -56,27 +56,28 @@ struct AhoCorasick {
         }
       }
     }
-  } // 5978d4
-  vi find(string word){
+  } // 00dbb1
+  vi find(const string& word){
     int n = 0;
-    vi res; // ll count = 0;
+    vi res; res.reserve(sz(word)); // ll count = 0;
     for(char c : word){
       n = N[n].next[c - first];
-      res.push_back(N[n].end);
+      res.pb(N[n].end);
       // count += N[n].nmatches;
     }
     return res;
   }
-  vector<vi> findAll(vector<string>& pat, string word){
+  vector<vi> findAll(const vector<string>& pat,
+      const string& word){
     vi r = find(word);
     vector<vi> res(sz(word));
     rep(i, 0, sz(word)){
       int ind = r[i];
       while(ind != -1){
-        res[i - sz(pat[ind]) + 1].push_back(ind);
+        res[i - sz(pat[ind]) + 1].pb(ind);
         ind = backp[ind];
       }
     }
     return res;
   }
-}; // cc6196
+}; // 370928

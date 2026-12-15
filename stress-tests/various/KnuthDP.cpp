@@ -14,7 +14,7 @@ int main(){
       slow[l][r] = INT_MAX;
       rep(k, l+1, r) slow[l][r] = min(slow[l][r], slow[l][k]+slow[k][r]+cost);
       fast[l][r] = INT_MAX;
-      rep(k, opt[l][r-1], opt[l+1][r]+1){
+      rep(k, opt[l][r-1], min(r, opt[l+1][r]+1)){
         int val = fast[l][k]+fast[k][r]+cost;
         if(val < fast[l][r]) fast[l][r] = val, opt[l][r] = k;
       }

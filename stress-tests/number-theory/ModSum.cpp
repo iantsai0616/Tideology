@@ -61,6 +61,15 @@ void compare2(){
 }
 
 int main(){
+  mt19937_64 rng(2);
+  rep(it, 0, 10000){
+    ull m = rng() | (1ULL<<63), c = rng(), k = rng(), s = 0;
+    rep(i, 0, 40){
+      assert(divsum(i, c, k, m) == s);
+      s += ((__uint128_t)i * k + c) / m;
+    }
+  }
+  assert(modsum(1, LLONG_MAX-1, LLONG_MAX-1, LLONG_MAX) == LLONG_MAX-1);
   compare(); compare2();
   assert(modsum((ll)1e18, 1, 2, 3) == (ll)1e18);
   rep(i, 0, 1000){

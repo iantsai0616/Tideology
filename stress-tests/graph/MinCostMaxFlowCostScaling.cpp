@@ -9,7 +9,7 @@ int main(){
     int n=rng()%4+2, s=0, t=n-1, m=rng()%7; vector<E> es;
     CostScalingMCMF f(n);
     rep(i, 0, m){
-      int a=rng()%n, b=rng()%n;if(a==b)continue;
+      int a=rng()%n, b=rng()%n;
       E e{a, b, (int)(rng()%3), (int)(rng()%11)-5}; es.pb(e);
       f.addEdge(e.a, e.b, e.cap, e.cost);
     }

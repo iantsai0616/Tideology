@@ -2,6 +2,8 @@
 #include "../../content/various/MinPlusConvex.h"
 
 int main(){
+  assert(minPlus({}, {}).empty());
+  assert(minPlus({1}, {}).empty());
   mt19937 rng(9);
   rep(it, 0, 50000){
     int n = rng()%12+1, m = rng()%12+1, R = rng()%2 ? 3 : 1000;

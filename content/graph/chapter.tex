@@ -20,13 +20,13 @@
 		$S \to v$ cap $ex(v)$ if $>0$, else $v \to T$ cap $-ex(v)$. Feasible circulation iff maxflow$(S, T)$ fills every
 		$S$ edge; $f_e = l + $ flow. With $s, t$: add $t \to s$ cap $\infty$, check feasibility, let $F$ = flow on $t \to s$,
 		delete that edge; max $= F + $ maxflow$(s, t)$, min $= F - $ maxflow$(t, s)$ (never use the $S, T$ edges).
-		\textbf{Negative costs / cycles}: saturate each $u \to v$ with $w < 0$: cost $\mathrel{+}= c w$, add $v \to u$ (cap $c$, cost $-w$),
-		$ex(v) \mathrel{+}= c$, $ex(u) \mathrel{-}= c$ (excess as above), add $t \to s$ $(\infty, 0)$, MCMF$(S, T)$ (all costs $\ge 0$).
+		\textbf{Min-cost circulation / optional flow}: saturate each $u \to v$ with $w < 0$: cost $\mathrel{+}= c w$, add $v \to u$ (cap $c$, cost $-w$),
+		$ex(v) \mathrel{+}= c$, $ex(u) \mathrel{-}= c$ (as above), only for optional flow add $t \to s$ $(\infty, 0)$, MCMF$(S, T)$ (all costs $\ge 0$).
 		\textbf{Closure}: profit $p_v > 0$: $s \to v$ cap $p_v$, else $v \to t$ cap $-p_v$; $u$ needs $v$: $u \to v$ cap $\infty$
 		(or a penalty $w$ if $u$ is taken without $v$: cap $w$). Best $= \sum_{p_v > 0} p_v - $ mincut, take the $s$ side.
-		\textbf{Max density} $\frac{\sum w_e + \sum w_v}{|V'|}$: guess $g$, $K = \sum w$; $s \to v$ cap $K$,
+		\textbf{Max density} $\frac{\sum w_e + \sum w_v}{|V'|}$: for $w,g \ge 0$, $K = 2\sum w$; $s \to v$ cap $K$,
 		$v \to t$ cap $K + 2g - \deg_w(v) - 2 w_v$, each edge both ways cap $w_e$; density $> g$ exists iff mincut $< K n$.
-		\textbf{Min weight edge cover} (bipartite): $\mu(v)$ = cheapest edge at $v$; answer $= \sum_v \mu(v) - $ max weight
+		\textbf{Min weight edge cover} (bipartite, $w \ge 0$, no isolates): $\mu(v)$ = cheapest edge at $v$; answer $= \sum_v \mu(v) - $ max weight
 		matching with weights $\mu(u) + \mu(v) - w(u, v)$ (keep only positive ones).
 		\textbf{Dual}: for $\sum_u b_u = 0$, $\min_{p \in \mathbb{Z}^n} \sum_u b_u p_u + \sum_{u \to v} c_{uv} \max(0, p_v - p_u - w_{uv})$
 		$= -$(min cost flow where $u$ sends out $b_u$ net, edges $u \to v$ cap $c_{uv}$ cost $w_{uv}$); $c = \infty$ forces
@@ -47,7 +47,8 @@
 	\kactlimport{SCC.h}
 	\kactlimport{EBCC.h}
 	\kactlimport{Dominatortree.h}
-	\kactlimport{BiconnectedComponents.h}
+	% \kactlimport{BiconnectedComponents.h}
+	\kactlimport{BlockCutTree.h}
 	\kactlimport{2sat.h}
 	% \kactlimport{EulerWalk.h}
 
@@ -64,6 +65,7 @@
 	% \kactlimport{BinaryLifting.h}
 	% \kactlimport{LCA.h}
 	% \kactlimport{VirtualTree.h}
+	\kactlimport{Centroid.h}
 	\kactlimport{CompressTree.h}
 	\kactlimport{HLD.h}
 	\kactlimport{LinkCutTree.h}

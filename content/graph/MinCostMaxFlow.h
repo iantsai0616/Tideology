@@ -23,10 +23,10 @@ struct MCMF{
   vector<edge*>par;
   MCMF(int n) : N(n), ed(n), seen(n), dist(n), pi(n), par(n){}
   void addEdge(int from, int to, ll cap, ll cost){
-    if(from == to) return;
-    ed[from].push_back({from, to, sz(ed[to]), cap, cost, 0});
+    int r = sz(ed[to]) + (from == to);
+    ed[from].pb({from, to, r, cap, cost, 0});
     ed[to].push_back({to, from, sz(ed[from])-1, 0, -cost, 0});
-  } // c28b84
+  } // 02c478
   void path(int s){
     fill(all(seen), 0); fill(all(par), nullptr);
     fill(all(dist), MCMF_INF); dist[s] = 0;
@@ -62,8 +62,8 @@ struct MCMF{
     }
   } // d487e4
   pair<ll, ll> maxflow(int s, int t){
-    ll totflow = 0, totcost = 0;
-    while(path(s), seen[t]){
+    ll totflow = 0; __int128 totcost = 0;
+    while(s != t && (path(s), seen[t])){
       ll fl = MCMF_INF;
       for(edge *x = par[t]; x; x = par[x->from]){
         fl = min(fl, x->cap - x->flow);
@@ -74,13 +74,10 @@ struct MCMF{
         ed[x->to][x->rev].flow -= fl;
       }
     }
-    rep(i, 0, N){
-      for(edge &e : ed[i]){
-        totcost += e.cost * e.flow;
-      }
-    }
-    return {totflow, totcost / 2};
-  } // 910e06
+    rep(i, 0, N) for(edge &e : ed[i])
+      if(e.cap) totcost += (__int128)e.cost * e.flow;
+    return {totflow, (ll)totcost};
+  } // 665022
   // Negative edges: run setpi(s); rerun after changing source or flow.
   void setpi(int s){
     fill(all(pi), MCMF_INF);

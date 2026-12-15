@@ -1,64 +1,41 @@
 /**
- * Author: Simon Lindholm
- * Date: 2017-04-20
- * License: CC0
- * Source: own work
+ * Author: Astra (Milmon's blog)
+ * Source: https://qoj.ac/blog/milmon/blog/9836
  * Description: Dominator tree of a directed graph from s, 0-based: after build(s), dom[v] =
- *  immediate dominator, dom[s] = s, -1 if unreachable.
+ *  immediate dominator, dom[s] = s, -1 if unreachable. Build once.
  * Usage: DominatorTree d(n); d.add_edge(u, v); d.build(s);
- * Time: O((V+E) alpha(V))
+ * Time: O((V+E) \log V)
  * Status: stress-tested against the definition
  */
 #pragma once
+
 struct DominatorTree {
-  int n, id;
-  vector <vector <int>> g, rg, bucket;
-  vector <int> sdom, dom, vis, rev, pa, rt, mn, res;
-  // dom[s] = s, dom[v] = -1 if s -> v not exists
-  int query(int v, int x){
-    if(rt[v] == v) return x ? -1 : v;
-    int p = query(rt[v], 1);
-    if(p == -1) return x ? rt[v] : mn[v];
-    if(sdom[mn[v]] > sdom[mn[rt[v]]])
-      mn[v] = mn[rt[v]];
-    rt[v] = p;
-    return x ? p : mn[v];
+  int n, t = 0; vector<vi> g, r, b;
+  vi a{0}, d, p, s, w, id, dom;
+  DominatorTree(int n) : n(n), g(n+1), r(n+1), b(n+1), dom(n){
+    d = p = s = w = id = vi(n + 1); }
+  void add_edge(int u, int v){ g[u + 1].pb(v + 1); }
+  int get(int x, int u = 0){
+    int &y = p[x], &z = w[x];
+    if(!d[x]){
+      d[x] = s[x] = ++t, z = x, y = u, a.pb(x);
+      for(int v : g[x]) r[v].pb(x), get(v, x);
+    } else if(d[y] > t){
+      int v = get(y);
+      if(s[v] < s[z]) z = v;
+      y = p[y];
+    }
+    return z;
   }
-  void dfs(int v){
-    vis[v] = id, rev[id] = v;
-    rt[id] = mn[id] = sdom[id] = id, id++;
-    for(int u : g[v]){
-      if(vis[u] == -1) dfs(u), pa[vis[u]] = vis[v];
-      rg[vis[u]].pb(vis[v]);
+  void build(int root){
+    for(get(root + 1); t; --t){
+      int x = a[t];
+      for(int y : r[x]) s[x] = min(s[x], s[get(y)]);
+      for(int y : b[t]) id[y] = get(y);
+      b[s[x]].pb(x);
     }
-  } // 4835fa
-  void build(int s){
-    id = 0;
-    for(auto &v : rg) v.clear();
-    for(auto &v : bucket) v.clear();
-    fill(all(vis), -1); fill(all(dom), -1);
-    dfs(s);
-    for(int i = id - 1; ~i; --i){
-      for(int u : rg[i])
-        sdom[i] = min(sdom[i], sdom[query(u, 0)]);
-      if(i) bucket[sdom[i]].pb(i);
-      for(int u : bucket[i]){
-        int p = query(u, 0);
-        dom[u] = sdom[p] == i ? i : p;
-      }
-      if(i) rt[i] = pa[i];
-    }
-    fill(all(res), -1);
-    for(int i = 1; i < id; ++i){
-      if(dom[i] != sdom[i]) dom[i] = dom[dom[i]];
-    }
-    for(int i = 1; i < id; ++i)
-      res[rev[i]] = rev[dom[i]];
-    res[s] = s;
-    for(int i = 0; i < n; ++i) dom[i] = res[i];
-  } // bb516c
-  void add_edge(int u, int v){ g[u].pb(v); }
-  DominatorTree (int _n) : n(_n), id(0), g(n), rg(n),
-    bucket(n), sdom(n), dom(n, -1), vis(n, -1),
-    rev(n), pa(n), rt(n), mn(n), res(n){}
-}; // ff87d9
+    for(int x : a) id[x] = id[x] == x ? a[s[x]] : id[id[x]];
+    rep(v, 0, n) dom[v] = id[v + 1] - 1;
+    dom[root] = root;
+  }
+}; // 7f62eb

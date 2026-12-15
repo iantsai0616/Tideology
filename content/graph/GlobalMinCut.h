@@ -3,7 +3,7 @@
  * Date: 2021-01-09
  * License: CC0
  * Source: https://en.wikipedia.org/wiki/Stoer%E2%80%93Wagner_algorithm
- * Description: Stoer-Wagner global min cut; mat = symmetric weight matrix.
+ * Description: Stoer-Wagner global min cut; mat = symmetric, nonnegative, $n \ge 2$.
  *  Returns \{weight, one side\}.
  * Usage: auto [w, side] = globalMinCut(mat); // vector<vi>
  * Time: O(V^3)
@@ -12,7 +12,7 @@
 #pragma once
 
 pair<int, vi> globalMinCut(vector<vi> mat){
-  pair<int, vi> best = {LLONG_MAX, {}};
+  pair<int, vi> best = {numeric_limits<int>::max(), {}};
   int n = sz(mat);
   vector<vi> co(n);
   rep(i, 0, n) co[i] = {i};
@@ -20,15 +20,16 @@ pair<int, vi> globalMinCut(vector<vi> mat){
     vi w = mat[0];
     size_t s = 0, t = 0;
     rep(it, 0, n-ph){ // O(V^2) -> O(E log V) with prio. queue
-      w[t] = LLONG_MIN;
+      w[t] = numeric_limits<int>::min();
       s = t, t = max_element(all(w)) - w.begin();
       rep(i, 0, n) w[i] += mat[t][i];
     }
-    best = min(best, {w[t] - mat[t][t], co[t]});
+    int cut = w[t] - mat[t][t];
+    if(ph == 1 || cut < best.F) best = {cut, co[t]};
     co[s].insert(co[s].end(), all(co[t]));
     rep(i, 0, n) mat[s][i] += mat[t][i];
     rep(i, 0, n) mat[i][s] = mat[s][i];
-    mat[0][t] = LLONG_MIN;
+    mat[0][t] = numeric_limits<int>::min();
   }
   return best;
 }

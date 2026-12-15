@@ -1,78 +1,67 @@
 /**
- * Author: chilli, Takanori MAEHARA, Benq, Simon Lindholm
+ * Author: chilli, Takanori MAEHARA, Benq, Simon Lindholm; Astra (reconstruction)
  * Date: 2019-05-10
  * License: CC0
- * Source: https://github.com/spaghetti-source/algorithm/blob/master/graph/arborescence.cc
- * and https://github.com/bqi343/USACO/blob/42d177dfb9d6ce350389583cfa71484eb8ae614c/Implementations/content/graphs%20(12)/Advanced/DirectedMST.h for the reconstruction
+ * Source: https://github.com/spaghetti-source/algorithm/blob/master/graph/arborescence.cc,
+ *  https://qoj.ac/blog/milmon/blog/9836
  * Description: Min-cost arborescence rooted at r; edge \{a, b, w\} is $a \to b$. Returns
- *  \{cost, par\} (par[r] = -1), \{-1, \{\}\} if none. Needs RollbackUF (not printed):
- *  find (no path compression), join, time(), rollback(t).
+ *  \{cost, par\} (par[r] = -1), \{-1, \{\}\} if none. Cycles become new nodes n, n+1, ...
+ *  (fa = contraction tree), in[x] = chosen edge into x, fixed top-down at the end.
  * Usage: auto [cost, par] = dmst(n, r, g); // vector<Edge> g
  * Time: O(E \log V)
- * Status: Stress-tested, also tested on NWERC 2018 fastestspeedrun
+ * Status: stress-tested
  */
 #pragma once
 
-#include "../data-structures/UnionFindRollback.h"
-
 struct Edge { int a, b; ll w; };
 struct Hp { /// lazy skew heap node
-  Edge key;
-  Hp *l, *r;
-  ll delta;
+  Edge key; Hp *l, *r; ll delta; int id;
   void prop(){
     key.w += delta;
     if(l) l->delta += delta;
     if(r) r->delta += delta;
     delta = 0;
   }
-  Edge top(){ prop(); return key; }
-};
-Hp *merge(Hp *a, Hp *b){
+}; // 63a11a
+Hp* merge(Hp* a, Hp* b){
   if(!a || !b) return a ?: b;
   a->prop(), b->prop();
   if(a->key.w > b->key.w) swap(a, b);
   swap(a->l, (a->r = merge(b, a->r)));
   return a;
-} // cc0a8e
+} // ce009a
 void pop(Hp*& a){ a->prop(); a = merge(a->l, a->r); }
-
 pair<ll, vi> dmst(int n, int r, vector<Edge>& g){
-  RollbackUF uf(n);
-  vector<Hp*> heap(n); vector<Hp> pool(sz(g));
-  rep(i, 0, sz(g)) heap[g[i].b] =
-    merge(heap[g[i].b], &(pool[i] = {g[i], 0, 0, 0}));
-  ll res = 0;
-  vi seen(n, -1), path(n), par(n);
-  seen[r] = r;
-  vector<Edge> Q(n), in(n, {-1, -1, 0});
-  deque<tuple<int, int, vector<Edge>>> cycs; // 91af38
-  rep(s, 0, n){
-    int u = s, qi = 0, w;
-    while(seen[u] < 0){
-      if(!heap[u]) return {-1, {}};
-      Edge e = heap[u]->top();
-      heap[u]->delta -= e.w, pop(heap[u]);
-      Q[qi] = e, path[qi++] = u, seen[u] = s;
-      res += e.w, u = uf.find(e.a);
-      if(seen[u] == s){ /// found cycle, contract
-        Hp* cyc = 0;
-        int end = qi, time = uf.time();
-        do cyc = merge(cyc, heap[w = path[--qi]]);
-        while(uf.join(u, w));
-        u = uf.find(u), heap[u] = cyc, seen[u] = -1;
-        cycs.push_front({u, time, {&Q[qi], &Q[end]}});
-      }
+  int k = n; ll res = 0;
+  vi uf(2 * n), fa(2 * n, -1), seen(2 * n, -1), in(2 * n, -1);
+  iota(all(uf), 0);
+  auto find = [&](int x){
+    while(uf[x] != x) x = uf[x] = uf[uf[x]];
+    return x; };
+  vector<Hp*> h(2 * n); vector<Hp> pool(sz(g));
+  rep(i, 0, sz(g)) pool[i] = {g[i], 0, 0, 0, i},
+    h[g[i].b] = merge(h[g[i].b], &pool[i]);
+  seen[r] = n;
+  rep(s, 0, n) for(int u = find(s); seen[u] < 0;){
+    seen[u] = s;
+    while(h[u] && find(h[u]->key.a) == u) pop(h[u]); // loop
+    if(!h[u]) return {-1, {}};
+    Hp* e = h[u]; e->prop(), in[u] = e->id, res += e->key.w;
+    e->delta -= e->key.w, pop(h[u]);
+    int v = find(e->key.a);
+    if(seen[v] != s){ u = v; continue; }
+    Hp* c = 0; /// found cycle, contract into k
+    for(int x = u; x != k;){
+      int y = find(g[in[x]].a);
+      fa[x] = uf[x] = k, c = merge(c, h[x]), x = find(y);
     }
-    rep(i, 0, qi) in[uf.find(Q[i].b)] = Q[i];
-  } // 6425a8
-
-  for(auto& [u, t, comp] : cycs){ // restore sol (optional)
-    uf.rollback(t);
-    Edge inEdge = in[u];
-    for(auto& e : comp) in[uf.find(e.b)] = e;
-    in[uf.find(inEdge.b)] = inEdge;
+    h[k] = c, u = k++;
   }
-  rep(i, 0, n) par[i] = in[i].a;
+  vi par(n, -1);
+  for(int i = k; i--;) if(in[i] >= 0){
+    auto e = g[in[i]]; par[e.b] = e.a;
+    // This edge replaces all choices below i on its path.
+    for(int v = e.b; v != i; v = fa[v]) in[v] = -1;
+  }
   return {res, par};
-} // 5b3437
+} // 387d44

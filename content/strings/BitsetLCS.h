@@ -8,20 +8,20 @@
  */
 #pragma once
 
-typedef unsigned long long ull;
+typedef uint64_t ull;
 int lcs(const string& a, const string& b){
-  int W = sz(b) / 64 + 1, res = sz(b);
+  int W = (sz(b)+63) / 64, res = 0;
   vector<vector<ull>> M(256, vector<ull>(W));
-  rep(j, 0, sz(b)) M[(unsigned char)b[j]][j >> 6] |= 1ULL << (j & 63);
+  rep(j, 0, sz(b)) M[(unsigned char)b[j]][j/64] |= 1ULL<<(j%64);
   vector<ull> V(W, ~0ULL); // V = (V + (V & M[c])) | (V & ~M[c])
   for(unsigned char c : a){
-    unsigned __int128 carry = 0;
+    __uint128_t carry = 0;
     rep(w, 0, W){
       ull u = V[w] & M[c][w];
-      carry += (unsigned __int128)V[w] + u;
+      carry += (__uint128_t)V[w] + u;
       V[w] = (ull)carry | (V[w] - u), carry >>= 64;
     }
   }
-  rep(j, 0, sz(b)) res -= V[j >> 6] >> (j & 63) & 1;
+  for(ull v : V) res += __builtin_popcountll(~v);
   return res;
 }

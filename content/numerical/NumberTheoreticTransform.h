@@ -18,15 +18,16 @@ const ll mod = 998244353, G = 3;
 ll mul(ll a, ll b){ return a * b % mod; }
 ll add(ll a, ll b){ return a + b < mod ? a + b : a + b - mod; }
 ll sub(ll a, ll b){ return a < b ? a - b + mod : a - b; }
-ll Pow(ll a, ll e){ ll r = 1; for(; e; e >>= 1, a = mul(a, a)) if(e & 1) r = mul(r, a); return r; }
+
 
 template<ll P = mod, ll R = G> struct NTT {
-  ll w[N];
-  static ll pw(ll a, ll e){ ll r = 1; for(; e; e >>= 1, a = a * a % P) if(e & 1) r = r * a % P; return r; }
+  static_assert((P-1)%N == 0); vector<ll> w = vector<ll>(N);
+  static ll pw(ll a, ll e){ ll r = 1; for(; e; e/=2, a = a*a%P){
+    if(e & 1) r = r * a % P; } return r; }
   NTT() { // w[k + j] = (2k-th root)^j
     for (int k = 1; k < N; k <<= 1) {
       ll dw = pw(R, (P - 1) / (2 * k)); w[k] = 1;
-      for (int j = 1; j < k; ++j) w[k + j] = w[k + j - 1] * dw % P;
+      for (int j = 1; j < k; ++j) w[k+j] = w[k+j-1] * dw % P;
     }
   } // 0 <= a[i] < P
   void operator()(vector<ll>& a, bool inv = false) {
@@ -34,7 +35,7 @@ template<ll P = mod, ll R = G> struct NTT {
     for (int j = 1, x = 0; j < n - 1; ++j) {
       for (int k = n >> 1; (x ^= k) < k; k >>= 1);
       if (j < x) swap(a[x], a[j]);
-    } // 5d9266
+    } // 86ce0b
     for (int L = 2; L <= n; L <<= 1) {
       int dl = L >> 1;
       for (int i = 0; i < n; i += L) {
@@ -48,9 +49,9 @@ template<ll P = mod, ll R = G> struct NTT {
     if (inv) {
       reverse(1 + all(a));
       ll invn = pw(n, P - 2);
-      for (int i = 0; i < n; ++i)
-        a[i] = a[i] * invn % P;
+      for (ll& x : a) x = x * invn % P;
     }
   }
 };
-NTT<> ntt; // a080ef
+ll Pow(ll a, ll e){ return NTT<>::pw(a, e); }
+NTT<> ntt; // 942999

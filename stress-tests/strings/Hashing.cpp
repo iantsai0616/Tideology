@@ -4,6 +4,19 @@
 
 #include <sys/time.h>
 int main(){
+  string bytes;
+  rep(i, 0, 256) bytes += char(i);
+  HashInterval full(bytes);
+  set<H> keys{hashString(string())};
+  rep(i, 0, 256){
+    H h = full.hashInterval(i, i+1);
+    assert(h == hashString(bytes.substr(i, 1)));
+    assert(keys.insert(h).second);
+  }
+  rep(k, 0, 257){
+    auto v = getHashes(bytes, k);
+    rep(i, 0, sz(v)) assert(v[i] == full.hashInterval(i, i+k));
+  }
   assert((H(1)*2+1-3).get() == 0);
 
   rep(it, 0, 10000){

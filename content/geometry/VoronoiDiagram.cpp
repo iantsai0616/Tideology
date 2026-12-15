@@ -11,7 +11,7 @@ void build_voronoi_line(int n, vector<pll> &pts) {
   rep(i, 0, sz(t)) {
     pll a = t[i], b = t[i / 3 * 3 + (i + 1) % 3];
     for (auto [u, v] : {pair(a, b), pair(b, a)}) {
-      pll m = (u + v) / 2LL, d = perp(v - u);
+      pll m = (u + v) / 2LL, d = perp(v - u) / 2LL;
       vec[id[u]].pb(Line(m, m + d));
     }
   }

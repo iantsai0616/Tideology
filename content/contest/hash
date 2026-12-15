@@ -1,2 +1,5 @@
-cpp -w -dD -P -fpreprocessed $1.cpp | tr -d '[:space:]' | md5sum | cut -c-6
-# part hash: code after the previous part hash up to it
+set -eo pipefail
+c=cpp; command -v cpp-16 >/dev/null && c=cpp-16
+$c -w -dD -P -fpreprocessed "$1.cpp" | tr -d '[:space:]' |
+  md5sum | cut -c-6
+# part hash: code since previous hash, GNU cpp

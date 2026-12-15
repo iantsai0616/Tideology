@@ -11,18 +11,18 @@
 #pragma once
 
 const ll mod = 998244353; /** exclude-line */
-typedef ll T;
+typedef ll T; typedef vector<T> V;
 T gmul(T a, T b){ return a * b % mod; }
-T gsub(T a, T f, T b){ return ((a - f * b) % mod + mod) % mod; } // a - f*b
-T ginv(T a){ T r = 1; for(ll e = mod - 2; e; e /= 2, a = gmul(a, a)) if(e & 1) r = gmul(r, a); return r; }
+T gsub(T a, T f, T b){ return ((a - f * b) % mod + mod) % mod; }
+T ginv(T a){ T r = 1; for(ll e=mod-2; e; e/=2, a = gmul(a, a)){
+  if(e & 1) r = gmul(r, a); } return r; }
 double gw(T a){ return a != 0; } // pivot weight, 0 means zero
 
-vector<vector<T>> gaussSolve(vector<vector<T>> A, vector<T> b, int m){
+vector<V> gaussSolve(vector<V> A, V b, int m){
   int n = sz(A), r = 0; vi piv;
   rep(i, 0, n) A[i].pb(b[i]);
   rep(c, 0, m){
-    if(r == n) break;
-    int p = r;
+    int p = r; if(r == n) break;
     rep(i, r, n) if(gw(A[i][c]) > gw(A[p][c])) p = i;
     if(!gw(A[p][c])) continue;
     swap(A[r], A[p]);
@@ -35,11 +35,11 @@ vector<vector<T>> gaussSolve(vector<vector<T>> A, vector<T> b, int m){
     piv.pb(c), r++;
   }
   rep(i, r, n) if(gw(A[i][m])) return {};
-  vector<vector<T>> res(1, vector<T>(m));
+  vector<V> res(1, V(m));
   vector<bool> isp(m);
   rep(i, 0, r) res[0][piv[i]] = A[i][m], isp[piv[i]] = 1;
   rep(c, 0, m) if(!isp[c]){
-    vector<T> d(m); d[c] = 1;
+    V d(m); d[c] = 1;
     rep(i, 0, r) d[piv[i]] = gsub(0, A[i][c], 1);
     res.pb(d);
   }

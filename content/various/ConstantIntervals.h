@@ -5,7 +5,7 @@
  * Source: me
  * Description: Calls g(lo, hi, val) per maximal [lo, hi) with f = val; f monotone.
  * Usage: constantIntervals(0, n, [\&](int x){return v[x];}, g);
- * Time: O(k \log(n/k))
+ * Time: O(k \log(1+n/k))
  * Status: tested
  */
 #pragma once
@@ -17,7 +17,7 @@ void rec(int from, int to, F& f, G& g, int& i, T& p, T q){
     g(i, to, p);
     i = to; p = q;
   }else{
-    int mid = (from + to) >> 1;
+    int mid = from + ((unsigned long long)to - from) / 2;
     rec(from, mid, f, g, i, p, f(mid));
     rec(mid+1, to, f, g, i, p, q);
   }

@@ -102,6 +102,14 @@ int Directed_MST(int root, int NV, int NE){
 
 int adj[105][105];
 int main(){
+  { // Nested cycles, every entering edge ends at vertex 1.
+    int n = 100000;
+    vector<Edge> g{{0, 1, n}};
+    rep(i, 2, n) g.pb({1, i, 0}), g.pb({i, 1, i});
+    auto [cost, p] = dmst(n, 0, g);
+    assert(cost == n && p[1] == 0);
+    rep(i, 2, n) assert(p[i] == 1);
+  }
   rep(it, 0, 50000){
     bumpalloc.reset();
     int n = (rand()%20)+1;

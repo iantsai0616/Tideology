@@ -23,6 +23,7 @@ int main(){
     auto [cnt, mt] = gm.calc();
     assert(cnt == brute(g, (1 << n) - 1));
     assert(sz(mt) == n);
+    assert(gm.calc().F == cnt);
     rep(i, 0, n) if(mt[i] != -1){
       assert(mt[mt[i]] == i);
       assert(find(all(g[i]), mt[i]) != g[i].end());
