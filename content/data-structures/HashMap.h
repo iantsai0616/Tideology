@@ -1,26 +1,18 @@
 /**
- * Author: Simon Lindholm, chilli
- * Date: 2018-07-23
+ * Author: Simon Lindholm, chilli, Tideology
  * License: CC0
  * Source: http://codeforces.com/blog/entry/60737
- * Description: Faster unordered\_map<ll, int> (\tilde{}3x): h[k], find,
- *  erase. Capacity: power of 2. Anti-hash: xor x with a random seed in chash.
+ * Description: GNU hash map for ll keys. Initial capacity must be a power of two.
+ * Usage: h[x]++; h.find(x) != h.end(); h.erase(x);
+ * Time: O(1) expected
  */
 #pragma once
 
-// To use most bits rather than just the lowest ones:
-struct chash { // large odd number for C
-  const uint64_t C = (ll)(4e18 * acos(0)) | 71;
-  ll operator()(ll x) const { return __builtin_bswap64(x*C); }
+struct chash {
+  size_t operator()(uint64_t x) const {
+    static const auto seed = chrono::steady_clock::now()
+      .time_since_epoch().count();
+    return __builtin_bswap64((x^seed)*11995408973635179863ULL);
+  }
 };
 __gnu_pbds::gp_hash_table<ll, int, chash> h({}, {}, {}, {}, {1<<16});
-
-/** For CodeForces, or other places where hacking might be a problem:
-
-const int RANDOM = chrono::high_resolution_clock::now().time_since_epoch().count();
-struct chash { // To use most bits rather than just the lowest ones:
-  const uint64_t C = ll(4e18 * acos(0)) | 71; // large odd number
-  ll operator()(ll x) const { return __builtin_bswap64((x^RANDOM)*C); }
-};
-__gnu_pbds::gp_hash_table<ll, int, chash> h({}, {}, {}, {}, {1 << 16});
-*/

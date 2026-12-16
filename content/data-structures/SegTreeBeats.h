@@ -15,7 +15,7 @@ struct Beats {
   struct S { ll m, m2, c; }; // max, strict 2nd max, count
   struct Nd { ll s, lz; S d[2]; }; // d[1] is on -a (the min)
   int n; vector<Nd> t;
-  Beats(const vector<ll>& a) : n(sz(a)), t(4*n){
+  Beats(const vector<ll>& a) : n(sz(a)), t(2*bit_ceil(a.size())){
     if(n) build(a, 1, 0, n);
   }
   static S mg(S a, S b){
@@ -32,7 +32,7 @@ struct Beats {
       return void(t[x] = {a[l], 0, {{a[l],NO,1},{-a[l],NO,1}}});
     int m = (l + r) / 2;
     build(a, 2*x, l, m), build(a, 2*x+1, m, r), pull(x);
-  } // 76425a
+  } // e2d611
   void add(int x, int len, ll v){
     Nd& o = t[x]; o.s += v * len, o.lz += v;
     rep(k, 0, 2){

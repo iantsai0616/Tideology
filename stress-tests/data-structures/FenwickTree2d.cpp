@@ -29,5 +29,15 @@ int main(){
       }
     }
   }
+  vector<pii> pts{{0,-8},{0,-8},{2,1000000000},{1,4}};
+  FT2 ft(3,pts);
+  ft.update(0,-8,1LL<<40);
+  ft.update(0,-8,-7);
+  ft.update(1,4,-11);
+  ft.update(2,1000000000,20);
+  assert(ft.query(1,-8)==0);
+  assert(ft.query(1,-7)==(1LL<<40)-7);
+  assert(ft.query(3,1000000000)==(1LL<<40)-18);
+  assert(ft.query(3,1000000001)==(1LL<<40)+2);
   cout<<"Tests passed!"<<endl;
 }

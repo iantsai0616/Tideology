@@ -9,8 +9,8 @@
  * Status: stress-tested, Library Checker count\_points\_in\_triangle
  */
 struct TriCount {
-  vector<pll> A, B; vector<vector<int32_t>> lo, on; vi eq;
-  TriCount(const vector<pll>& a, vector<pll> b) : A(a), B(b),
+  vector<pll> A; vector<vector<int32_t>> lo, on; vi eq;
+  TriCount(const vector<pll>& a, vector<pll> B) : A(a),
       lo(sz(a), vector<int32_t>(sz(a))), on(lo), eq(sz(a)) {
     sort(all(B));
     rep(i, 0, sz(A)){

@@ -14,18 +14,18 @@ struct LF {
 struct LiChao {
   const ll INF = 4e18;
   vector<ll> x; vector<LF> st; bool mn;
-  LiChao(vector<ll> x_, bool mn_=true) : x(x_), mn(mn_){
+  LiChao(vector<ll> x_, bool mn_=true) : x(move(x_)), mn(mn_){
     sort(all(x)); x.erase(unique(all(x)), x.end());
     assert(sz(x));
-    st.assign(4*sz(x), {0, mn?INF:-INF});
-  } // 7b7a21
+    st.assign(2*bit_ceil(x.size()), {0, mn?INF:-INF});
+  } // 0bcefe
   bool cmp(LF a, LF b, int p){
     ll u=a(x[p]), v=b(x[p]); return mn ? u<v : u>v; }
   void add(LF f, int l, int r, int p){
-    int m=(l+r)/2; bool a=cmp(f, st[p], l), b=cmp(f, st[p], m);
-    if(b) swap(f, st[p]);
+    int m=(l+r)/2; if(cmp(f,st[p],m)) swap(f,st[p]);
     if(r-l==1) return;
-    if(a!=b) add(f, l, m, p*2); else add(f, m, r, p*2+1);
+    if(cmp(f,st[p],l)) add(f, l, m, p*2);
+    else if(cmp(f,st[p],r-1)) add(f, m, r, p*2+1);
   }
   void add(LF f){ add(f, 0, sz(x), 1); }
   void add(LF f, int a, int b, int l, int r, int p){
@@ -33,7 +33,7 @@ struct LiChao {
     if(a<=l and r<=b) return add(f, l, r, p);
     int m=(l+r)/2;
     add(f, a, b, l, m, p*2); add(f, a, b, m, r, p*2+1);
-  } // fb1af2
+  } // 1f13b0
   void add(LF f, ll l, ll r){ // x in [l, r]
     int a=lower_bound(all(x), l)-x.begin();
     int b=upper_bound(all(x), r)-x.begin();

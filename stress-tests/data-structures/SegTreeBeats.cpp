@@ -17,5 +17,17 @@ int main(){
     }
     rep(i, 0, n) assert(t.sum(i, i+1) == a[i]);
   }
+  for(int n : {31,32,33,127,128,129,511,512,513}){
+    vector<ll> a(n);
+    Beats t(a);
+    rep(i, 0, 5000){
+      int l=rng()%n, r=l+1+rng()%(n-l), op=rng()%3;
+      ll x=(int)(rng()%101)-50;
+      t.upd(l,r,op,x);
+      rep(j,l,r) a[j]=op==0 ? min(a[j],x) : op==1 ? max(a[j],x) : a[j]+x;
+      assert(t.sum(l,r)==accumulate(a.begin()+l,a.begin()+r,0LL));
+    }
+    rep(i,0,n) assert(t.sum(i,i+1)==a[i]);
+  }
   cout << "Tests passed!\n";
 }

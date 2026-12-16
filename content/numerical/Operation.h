@@ -36,38 +36,31 @@ Poly Mul(Poly a, Poly b, int bound = N) {
 ll kthTerm(Poly a, Poly c, ll k) { // Bostan-Mori
   int d = sz(c);
   Poly Q(d + 1), P; Q[0] = 1;
-  rep(i, 0, d) Q[i + 1] = (mod - c[i]) % mod;
+  rep(i, 0, d) Q[i + 1] = sub(0, c[i]);
   for (P = Mul(a, Q, d); k; k >>= 1) {
     Poly R = Q; // Q(-x)
-    for (int i = 1; i < sz(R); i += 2) R[i] = (mod - R[i]) % mod;
+    for (int i = 1; i < sz(R); i += 2) R[i] = sub(0, R[i]);
     Poly U = Mul(P, R), V = Mul(Q, R);
-    P.clear(), Q.clear();
-    for (int i = (int)(k & 1); i < sz(U); i += 2) P.pb(U[i]);
-    for (int i = 0; i < sz(V); i += 2) Q.pb(V[i]);
+    rep(i, 0, sz(P)) P[i] = U[2*i + (k&1)];
+    rep(i, 0, sz(Q)) Q[i] = V[2*i];
   }
   return P.empty() ? 0 : P[0];
-} // 99a87f
-Poly Inverse(Poly a) {
-  // O(NlogN), a[0] != 0
-  int n = sz(a);
-  Poly res(1, Pow(a[0], mod - 2));
-  for (int m = 1; m < n; m <<= 1) {
-    if (n < m * 2) a.resize(m * 2);
-    Poly v1(a.begin(), a.begin() + m * 2), v2 = res;
-    v1.resize(m * 4), v2.resize(m * 4);
-    ntt(v1), ntt(v2);
-    rep(i, 0, m * 4)
-      v1[i] = mul(mul(v1[i], v2[i]), v2[i]);
-    ntt(v1, true);
-    res.resize(m * 2);
-    rep(i, 0, m)
-      res[i] = add(res[i], res[i]);
-    rep(i, 0, m * 2)
-      res[i] = sub(res[i], v1[i]);
-  }
-  res.resize(n);
-  return res;
-} // d0cdd2
+} // 8f3443
+void extend(const Poly& a, Poly& b){ // double inverse precision
+  int m = sz(b), n = 2*m;
+  Poly v(a.begin(), a.begin()+min(n, sz(a))), w = b;
+  v.resize(n), w.resize(n); ntt(v), ntt(w);
+  rep(i, 0, n) v[i] = mul(v[i], w[i]);
+  ntt(v, true); fill_n(v.begin(), m, 0); ntt(v);
+  rep(i, 0, n) v[i] = mul(v[i], w[i]);
+  ntt(v, true); b.resize(n);
+  rep(i, m, n) b[i] = sub(0, v[i]);
+}
+Poly Inverse(const Poly& a){
+  Poly b{Pow(a[0], mod-2)};
+  while(sz(b) < sz(a)) extend(a, b);
+  b.resize(sz(a)); return b;
+} // 981efb
 pair <Poly, Poly> Divide(Poly a, Poly b) {
   // a = bQ + R, O(NlogN), b.back() != 0
   int n = sz(a), m = sz(b), k = n - m + 1;
@@ -99,12 +92,10 @@ Poly Sqrt(Poly a) {
   q.resize(n); return q;
 } // b86435
 Poly Derivative(Poly a) {
-  int n = sz(a);
-  Poly res(n - 1);
-  rep(i, 0, n - 1)
-    res[i] = mul(a[i + 1], i + 1);
-  return res;
-} // 1d43f2
+  rep(i, 1, sz(a)) a[i-1] = mul(a[i], i);
+  if(!a.empty()) a.pop_back();
+  return a;
+} // 2c6f17
 Poly Integral(Poly a) {
   int n = sz(a);
   Poly res(n + 1);
@@ -121,22 +112,19 @@ Poly Ln(Poly a) {
   a.pop_back();
   return Integral(Mul(d, Inverse(a), n - 1));
 } // 377d20
-Poly Exp(Poly a) {
-  // O(NlogN), a[0] = 0
-  int n = sz(a);
-  Poly q(1, 1);
-  a[0] = add(a[0], 1);
-  for (int m = 1; m < n; m <<= 1) {
-    if (n < m * 2) a.resize(m * 2);
-    Poly g(a.begin(), a.begin() + m * 2), h(all(q));
-    h.resize(m * 2), h = Ln(h);
-    rep(i, 0, m * 2)
-      g[i] = sub(g[i], h[i]);
-    q = Mul(g, q, m * 2);
+Poly Exp(Poly a){
+  int n = sz(a); Poly q{1}, r{1}; a[0] = 1;
+  for(int m = 1; m < n; m *= 2){
+    if(n < 2*m) a.resize(2*m);
+    if(m > 1) extend(q, r);
+    Poly v = r; extend(q, v);
+    q.resize(2*m);
+    Poly h = Integral(Mul(Derivative(q), v, 2*m-1));
+    rep(i, 0, 2*m) h[i] = sub(a[i], h[i]);
+    q.resize(m); q = Mul(h, q, 2*m);
   }
-  q.resize(n);
-  return q;
-} // d64cce
+  q.resize(n); return q;
+} // ebacae
 Poly PolyPow(Poly a, ll k) {
   int n = sz(a), m = 0; if (!n) return a;
   Poly ans(n, 0);
@@ -144,18 +132,15 @@ Poly PolyPow(Poly a, ll k) {
   if (k && m && (k >= n || k * m >= n)) return ans;
   if (m == n || !k) return ans[0] = 1, ans;
   int lead = m * k;
-  Poly b(a.begin() + m, a.end());
+  Poly b(a.begin()+m, a.begin()+m+(n-lead));
   ll base = Pow(b[0], k), inv = Pow(b[0], mod - 2);
-  rep(i, 0, n - m)
-    b[i] = mul(b[i], inv);
+  for(ll& x : b) x = mul(x, inv);
   b = Ln(b);
-  rep(i, 0, n - m)
-    b[i] = mul(b[i], k % mod);
+  for(ll& x : b) x = mul(x, k % mod);
   b = Exp(b);
-  for (int i = lead; i < n; ++i)
-    ans[i] = mul(b[i - lead], base);
+  rep(i, lead, n) ans[i] = mul(b[i-lead], base);
   return ans;
-} // 0142a7
+} // 540f5a
 struct ProductTree {
   int n; vector<Poly> up;
   ProductTree(const Poly& x): n(sz(x)), up(2*n){

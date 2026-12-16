@@ -1,8 +1,12 @@
 /**
  * Description: Persistent segment tree on [0, n): point assign, sum of [l, r). modify
  *  returns a new root, old roots stay valid; root 0 = all zeros.
+ *  kth(u, v, k): k-th smallest index in frequency difference v minus u (nonnegative
+ *  at each index, k starts at 1). Use prefix roots for range $[l,r)$.
  * Usage: Seg st(n, q); // reserve for q updates
  *  int v = st.modify(0, p, x); st.query(v, l, r);
+ *  root[i+1] = st.modify(root[i], a[i], ++cnt[a[i]]);
+ *  st.kth(root[l], root[r], k); // compressed a
  * Time: O(\log n) per operation
  * Status: stress-tested
  */
@@ -19,8 +23,7 @@ struct Seg {
     int v = sz(t); t.pb(t[u]);
     if(r-l == 1) return t[v].val=x, v;
     int m=l+(r-l)/2, d=p>=m;
-    if(d) t[v].ch[1]=modify(t[v].ch[1], m, r, p, x);
-    else t[v].ch[0]=modify(t[v].ch[0], l, m, p, x);
+    t[v].ch[d]=modify(t[u].ch[d], d?m:l, d?r:m, p, x);
     t[v].val=t[t[v].ch[0]].val+t[t[v].ch[1]].val;
     return v;
   }
@@ -35,5 +38,17 @@ struct Seg {
   }
   ll query(int root, int l, int r) const {
     return query(root, 0, n, l, r);
+  }
+  int kth(int u, int v, ll k) const {
+    assert(1 <= k && k <= t[v].val-t[u].val);
+    int l=0, r=n;
+    while(r-l > 1){
+      int m=l+(r-l)/2;
+      ll c=t[t[v].ch[0]].val-t[t[u].ch[0]].val;
+      int d=k>c;
+      if(d) l=m, k-=c; else r=m;
+      u=t[u].ch[d], v=t[v].ch[d];
+    }
+    return l;
   }
 };

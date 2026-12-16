@@ -32,7 +32,7 @@ ll linearRec(Poly S, Poly tr, ll k){
 
   for(auto t = k + 1ULL; t; t /= 2){
     if(t % 2) pol = combine(pol, e);
-    e = combine(e, e);
+    if(t > 1) e = combine(e, e);
   }
 
   ll res = 0;

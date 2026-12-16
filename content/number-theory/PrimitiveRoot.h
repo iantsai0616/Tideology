@@ -22,7 +22,7 @@ ull primitiveRoot(ull n){
   q.erase(unique(all(q)), q.end());
   for(ull g = 2;; g++) if(__gcd(g, n) == 1){
     bool ok = 1;
-    for(ull p : q) ok &= modpow(g, ph / p, n) != 1;
+    for(ull p : q) if(modpow(g, ph/p, n) == 1){ ok = 0; break; }
     if(ok) return g;
   }
 }
