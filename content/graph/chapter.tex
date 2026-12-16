@@ -1,4 +1,8 @@
 \chapter{Graph}
+\begingroup
+\renewcommand{\baselinestretch}{0.975}\selectfont
+\setlength{\parskip}{1pt plus 1pt}
+\lstset{aboveskip=1pt,belowskip=1pt}
 
 \section{Fundamentals}
 	\kactlimport{BellmanFord.h}
@@ -22,6 +26,7 @@
 		delete that edge; max $= F + $ maxflow$(s, t)$, min $= F - $ maxflow$(t, s)$ (never use the $S, T$ edges).
 		\textbf{Min-cost circulation / optional flow}: saturate each $u \to v$ with $w < 0$: cost $\mathrel{+}= c w$, add $v \to u$ (cap $c$, cost $-w$),
 		$ex(v) \mathrel{+}= c$, $ex(u) \mathrel{-}= c$ (as above), only for optional flow add $t \to s$ $(\infty, 0)$, MCMF$(S, T)$ (all costs $\ge 0$).
+
 		\textbf{Closure}: profit $p_v > 0$: $s \to v$ cap $p_v$, else $v \to t$ cap $-p_v$; $u$ needs $v$: $u \to v$ cap $\infty$
 		(or a penalty $w$ if $u$ is taken without $v$: cap $w$). Best $= \sum_{p_v > 0} p_v - $ mincut, take the $s$ side.
 		\textbf{Max density} $\frac{\sum w_e + \sum w_v}{|V'|}$: for $w,g \ge 0$, $K = 2\sum w$; $s \to v$ cap $K$,
@@ -44,6 +49,7 @@
 	% \kactlimport{WeightedMatroidIntersection.h}
 
 \section{DFS algorithms}
+	\textbf{Stack:} Dinic, BlockCutTree, Dominatortree, Centroid and TreeHash can recurse $n$ levels on a path.
 	\kactlimport{SCC.h}
 	\kactlimport{EBCC.h}
 	\kactlimport{Dominatortree.h}
@@ -70,9 +76,19 @@
 	\kactlimport{HLD.h}
 	\kactlimport{LinkCutTree.h}
 	\kactlimport{DirectedMST.h}
+	\kactlimport{ManhattanMST.h}
 	\kactlimport{TreeHash.h}
 
 \section{Math}
+	\textbf{Karp (minimum mean cycle)} $d_i(v)$ = min cost to end at $v$ after exactly $i$ edges,
+	$d_0(v)=0$ for all $v$. Answer $\min_v\max_{0\le i<n}(d_n(v)-d_i(v))/(n-i)$.
+	Skip infinities. All $d_n=\infty$ iff DAG.
+
+	\textbf{Steiner tree} ($w\ge0$) $d[S][v]$ = min cost connecting terminals in $S$ and $v$.
+	Init $d[\{i\}][t_i]=0$, rest $\infty$. For increasing $S$, relax with $d[A][v]+d[S\setminus A][v]$
+	for $\emptyset\ne A\subsetneq S$, then multi-source Dijkstra from $d[S]$.
+	Answer $d[\mathrm{all}][t_1]$. $O(3^k n+2^k(m+n)\log n)$.
+
 	\subsection{Number of Spanning Trees}
 		% I.e. matrix-tree theorem.
 		% Source: https://en.wikipedia.org/wiki/Kirchhoff%27s_theorem
@@ -107,3 +123,4 @@
 		\textbf{LGV}: DAG, sources $a_i$, sinks $b_i$, $M_{ij} = \#$paths $a_i \to b_j$ (or weight sum):
 		$\det M = \sum_\sigma \mathrm{sgn}(\sigma) \cdot \#$(vertex-disjoint systems $a_i \to b_{\sigma(i)}$), $=$ the number of
 		disjoint systems when only $\sigma = \mathrm{id}$ is possible (e.g.\ ordered on a grid).
+\endgroup

@@ -29,10 +29,10 @@ struct TwoSat {
   void either(int f, int j){
     f = max(2*f, -1-2*f);
     j = max(2*j, -1-2*j);
-    gr[f].push_back(j^1);
-    gr[j].push_back(f^1);
+    gr[f].pb(j^1);
+    gr[j].pb(f^1);
   }
-  void setValue(int x){ either(x, x); } // cbc333
+  void setValue(int x){ either(x, x); } // 3c6814
 
   void atMostOne(const vi& li){ // (optional)
     if(sz(li) <= 1) return;
@@ -48,8 +48,7 @@ struct TwoSat {
   } // 10f2ea
 
   bool solve(){
-    vector<vi> rg(2*N); vi vis(2*N), ord, comp(2*N, -1);
-    rep(i, 0, 2*N) for(int j : gr[i]) rg[j].pb(i);
+    vi vis(2*N), ord, comp(2*N, -1);
     rep(s, 0, 2*N) if(!vis[s]){
       vector<pii> st = {{s, 0}}; vis[s] = 1;
       while(!st.empty()){
@@ -59,14 +58,15 @@ struct TwoSat {
           if(!vis[v]) vis[v] = 1, st.pb({v, 0});
         }else ord.pb(u), st.pop_back();
       }
-    } // 2f615b
+    } // 941e82
     int c = 0;
     for(int oi = sz(ord); oi--;){
       int s = ord[oi]; if(comp[s] != -1) continue;
       vi st = {s}; comp[s] = c;
       while(!st.empty()){
         int u = st.back(); st.pop_back();
-        for(int v : rg[u]) if(comp[v]<0) comp[v] = c, st.pb(v);
+        for(int y : gr[u^1]) // reverse via contraposition
+          if(comp[y^1]<0) comp[y^1] = c, st.pb(y^1);
       }
       ++c;
     }
@@ -77,4 +77,4 @@ struct TwoSat {
     }
     return 1;
   }
-}; // e4e70e
+}; // 0d4640

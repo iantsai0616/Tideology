@@ -13,7 +13,7 @@
 #pragma once
 
 struct LCT {
-  vector<array<int, 2>> ch; vi p, rev; vector<ll> val, sum;
+  vector<array<int, 2>> ch; vi p, rev, st; vector<ll> val, sum;
   LCT(int n) : ch(n+1), p(n+1), rev(n+1), val(n+1), sum(n+1){}
   bool isRoot(int x){ return ch[p[x]][0]!=x && ch[p[x]][1]!=x; }
   void up(int x){ sum[x] = sum[ch[x][0]]+val[x]+sum[ch[x][1]]; }
@@ -26,9 +26,9 @@ struct LCT {
     p[x] = z, ch[y][d] = ch[x][!d];
     if(ch[x][!d]) p[ch[x][!d]] = y;
     ch[x][!d] = y, p[y] = x, up(y), up(x);
-  } // f4385c
+  } // 98f9c2
   void splay(int x){
-    vi st{x}; for(int y = x; !isRoot(y); y = p[y]) st.pb(p[y]);
+    st.pb(x); for(int y=x; !isRoot(y); y=p[y]) st.pb(p[y]);
     while(sz(st)) push(st.back()), st.pop_back();
     for(int y = p[x]; !isRoot(x); rotate(x), y = p[x])
       if(!isRoot(y))
@@ -40,7 +40,7 @@ struct LCT {
   void makeRoot(int x){ access(x); flip(x); }
   int findRoot(int x){ access(x);
     while(ch[x][0]) push(x), x = ch[x][0];
-    splay(x); return x; } // 2ccf49
+    splay(x); return x; } // 6366bf
   bool connected(int x, int y)
   { return findRoot(x) == findRoot(y); }
   void link(int x, int y){ makeRoot(x); p[x] = y; } // not connected

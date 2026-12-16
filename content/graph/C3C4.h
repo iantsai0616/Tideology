@@ -15,13 +15,12 @@ struct C3C4 {
   C3C4(vector<vi>& G) : n(sz(G)), g(G), h(n){ rep(u, 0, n)
     for(int v : g[u]) if(lt(v, u)) h[u].push_back(v); }
   template<class F> void triangles(F f){
-    vi vis(n);
+    vi vis(n, -1);
     rep(a, 0, n){
-      for(int c : h[a]) vis[c] = 1;
-      for(int b : h[a]) for(int c : h[b]) if(vis[c]) f(a, b, c);
-      for(int c : h[a]) vis[c] = 0;
+      for(int c : h[a]) vis[c] = a;
+      for(int b : h[a]) for(int c : h[b]) if(vis[c] == a) f(a, b, c);
     }
-  } // 843360
+  } // 1054e5
   ll c4(){
     ll r = 0; vi cnt(n);
     rep(a, 0, n){
